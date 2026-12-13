@@ -22,7 +22,7 @@ p{margin:0 0 10px}.mute{color:var(--mute)}a{color:var(--g)}
 </style>
 <h1>ACHPR Drupal demo: progress</h1>
 <p class="mute">A feasibility build: can the functions of africanstandards.org run on Drupal? Not an official page of the African Commission.</p>
-<div class="note"><p class="mute" style="margin:0">Last update: <span id="updated">13 December 2026, 11:35 UTC</span></p><p class="now" id="now" style="margin:4px 0 0">Now: step 5, charts.</p></div>
+<div class="note"><p class="mute" style="margin:0">Last update: <span id="updated">13 December 2026, 12:40 UTC</span></p><p class="now" id="now" style="margin:4px 0 0">Now: step 6, putting it on the server.</p></div>
 
 <style>
 ol.steps{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
@@ -40,8 +40,8 @@ ol.steps small{display:block;color:var(--mute)}
 <li><span class="st done">Done</span><div>2. Content model<small>6 content types and 8 vocabularies; documents, decisions and recommendations translatable</small></div></li>
 <li><span class="st done">Done</span><div>3. Import<small>1,391 records in 9 seconds, 26 of 26 checks passed, a second run creates nothing new</small></div></li>
 <li><span class="st done">Done</span><div>4. Pages and lists<small>Document and decision pages, 4 lists with filters, front page, menu, approval workflow and roles, interface in 4 languages</small></div></li>
-<li><span class="st run">Running</span><div>5. Charts</div></li>
-<li><span class="st wait">To do</span><div>6. Server deploy<small>drupal-demo.africanstandards.org, password protected</small></div></li>
+<li><span class="st done">Done</span><div>5. Charts<small>Analysis page: citation map with click-to-read paragraphs, activity by year, both from live data</small></div></li>
+<li><span class="st run">Running</span><div>6. Server deploy<small>drupal-demo.africanstandards.org, password protected</small></div></li>
 <li><span class="st wait">To do</span><div>7. Search and filters with Meilisearch</div></li>
 <li><span class="st wait">To do</span><div>8. Writing through the API, page caching</div></li>
 <li><span class="st wait">To do</span><div>9. Arabic layout and site basics</div></li>
@@ -65,8 +65,8 @@ td:first-child{white-space:nowrap;color:var(--mute);width:48px}td:last-child{wid
 <tr><td>F7</td><td>Reading page with side navigation</td><td class="st done">Works</td></tr>
 <tr><td>F8</td><td>Recommendations browser</td><td class="st done">Works</td></tr>
 <tr><td>F9</td><td>Case law analyser: click to see the cited paragraph</td><td class="st done">Works</td></tr>
-<tr><td>F10</td><td>Citation bubble chart from live data</td><td class="st wait">To do</td></tr>
-<tr><td>F11</td><td>Performance graph from live data</td><td class="st wait">To do</td></tr>
+<tr><td>F10</td><td>Citation bubble chart from live data</td><td class="st done">Works</td></tr>
+<tr><td>F11</td><td>Performance graph from live data</td><td class="st done">Works</td></tr>
 <tr><td>F12</td><td>Roles and approval</td><td class="st done">Works</td></tr>
 <tr><td>F13</td><td>Creating drafts through the API (for the SharePoint robot)</td><td class="st wait">To do</td></tr>
 <tr><td>F14</td><td>Page caching</td><td class="st wait">To do</td></tr>
@@ -78,8 +78,11 @@ ul.log{list-style:none;margin:0;padding:0}ul.log li{padding:10px 0;border-top:1p
 </style>
 
 <style>.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.shots img{display:block;width:100%;height:auto}.shots figcaption{padding:8px 12px;font-size:14px;color:var(--mute)}</style>
-<h2>Screens from step 4</h2>
+<h2>Screens</h2>
 <div class="shots">
+<figure><img src="shots/citation-map.jpg" alt="Citation map: circles placed by year, one decision selected with its links drawn" loading="lazy"><figcaption>Citation map from live data. Selecting a circle draws its links.</figcaption></figure>
+<figure><img src="shots/citation-read.jpg" alt="The citing paragraph and the cited paragraph shown one above the other" loading="lazy"><figcaption>From the map: the citing paragraph and the paragraph it cites.</figcaption></figure>
+<figure><img src="shots/activity.jpg" alt="Three small bar charts of documents, decisions and recommendations per year" loading="lazy"><figcaption>Activity by year, one chart per count.</figcaption></figure>
 <figure><img src="shots/decision-preview.jpg" alt="A decision page with a preview window showing paragraph 33 of the cited decision" loading="lazy"><figcaption>Decision page: clicking a citation opens the cited paragraph in place.</figcaption></figure>
 <figure><img src="shots/cited-by.jpg" alt="Citation chips under a paragraph and a Cited by list with paragraph links" loading="lazy"><figcaption>Chips under each paragraph for decisions and Charter articles; "Cited by" at the end.</figcaption></figure>
 <figure><img src="shots/document-fr.jpg" alt="A document page in French with a note saying it is a machine translation" loading="lazy"><figcaption>French document page, labelled as a machine translation.</figcaption></figure>
@@ -89,6 +92,7 @@ ul.log{list-style:none;margin:0;padding:0}ul.log li{padding:10px 0;border-top:1p
 
 <h2>Log</h2>
 <ul class="log" id="log">
+<li><time>13 Dec, 12:40 UTC</time>Step 5 done. A new Analysis page with two charts read straight from the site's content. The citation map shows the 14 sample decisions and the 77 older decisions they cite, linked by 295 citations; selecting a circle lists its citations, and a click shows the citing paragraph next to the cited one. Activity by year shows documents, decisions and recommendations in three small charts. Tested live: adding a citation changed the chart at once. Each chart also has a table version for screen readers. Finding for the bid: some paragraphs taken from scanned decisions still carry footnote debris, which the text clean-up stage would fix.</li>
 <li><time>13 Dec, 11:35 UTC</time>Step 4 done. Document pages show their language and say when the text is a fallback or a machine translation; Arabic pages keep English fallback text left to right. Decision pages put chips under each paragraph for the decisions and Charter articles it cites, and a click opens the cited paragraph in place. Four lists with filters (library, news, decisions, recommendations), a front page, a menu in four languages, and an approval workflow: the robot can only create drafts, an approver publishes. Checked on desktop and phone with no errors. Two limits noted for later: the title filter searches English only until Meilisearch arrives in step 7, and the theme folds the menu at laptop width.</li>
 <li><time>13 Dec, 10:25 UTC</time>Step 3 done. The sample imported with Drupal's own import tools: 116 documents (56 with a French version), 14 decisions, 295 citations, 821 references to Charter articles, 138 recommendations, 7 instruments and 396 terms. All 26 checks against the sample files passed, and a second run created nothing new. A French page shows French text and menus; an Arabic page mirrors the layout and falls back to English text where there is no Arabic version.</li>
 <li><time>13 Dec, 10:10 UTC</time>Step 2 done: the content model, saved as configuration files. French, Arabic and Portuguese interface texts downloaded (about 11,900, 7,100 and 10,100 strings).</li>

@@ -1,6 +1,6 @@
 # Status and handover
 
-Updated 13 December 2026, 11:30 UTC. Read WORKPLAN.md first, then this.
+Updated 13 December 2026, 12:40 UTC. Read WORKPLAN.md first, then this.
 
 ## Where things are
 
@@ -13,7 +13,8 @@ Updated 13 December 2026, 11:30 UTC. Read WORKPLAN.md first, then this.
 | Step 2, content model | Done. `tools/drupal/build_model.php` (idempotent). |
 | Step 3, import | Done. Module `achpr_migrate`, 15 migrations. `tools/drupal/check_import.php`: 26 checks pass. Re-import updates, never duplicates. |
 | Step 4, pages and lists | Done, see below. |
-| Steps 5 to 10 | Not started. Next: step 5, charts. |
+| Step 5, charts | Done, see below. |
+| Steps 6 to 10 | Not started. Next: step 6, server deploy. |
 
 ## The Drupal site
 
@@ -37,6 +38,15 @@ Run it: `cd site/web && php -S 127.0.0.1:8899 .ht.router.php`. Drush: `site/vend
 
 Checked with Playwright at 1280px and 390px: all pages 200, no JavaScript errors, no sideways scrolling on phones, French and Arabic pages translated, citation preview opens the right paragraph.
 
+## What step 5 added
+
+- Page `/analysis` (menu "Analysis", 4 languages), `src/Controller/AnalysisController.php`, `js/analysis.js`, `css/analysis.css`. Plain SVG, no outside libraries.
+- Citation map: the 14 sample decisions (blue) and the 77 decisions they cite from outside the sample (grey; year read from the communication number), 295 citations. Circle size = times cited. Hover or keyboard focus draws its links with a tooltip; selecting opens a panel with what it cites and what cites it, grouped by decision, with paragraph chips; a chip shows the citing paragraph and the cited paragraph side by side (when the cited paragraph is known: 33 of 295 citations).
+- Activity by year: three small bar charts (documents, decisions, recommendations), each with its own scale, hover tooltips.
+- Both have a table version under "Show the figures as a table".
+- Data routes `/achpr/data/citations` and `/achpr/data/activity` (JSON), cached with the `node_list` tag: tested that adding a citation shows at once (295, 296, 295 after delete).
+- Finding: some decision paragraphs from scanned PDFs carry footnote debris (e.g. 452/13, paragraph 166). Argument for the text clean-up stage in the bid.
+
 ## Things learned that the next person needs
 
 1. Drupal 11.5's standard install is bare (admin theme as public theme, no content types). Olivero was switched on by hand.
@@ -54,4 +64,4 @@ Artifact "ACHPR Drupal demo: progress", slug f33ca61d-00fd-4bc6-8e8a-68b680a3ef7
 
 ## Next action
 
-Step 5 in WORKPLAN.md: the charts. Port the bubble chart (decisions and what they cite) and the performance graph from `../africanstandards/app.js`, fed from Drupal (a small JSON route in `achpr_site`), on `/decisions` and a new `/analysis` page.
+Step 6 in WORKPLAN.md: deploy to the Hostinger server with Docker Compose (prebuilt images only, no build step), then DNS for drupal-demo.africanstandards.org with HTTPS and a password.
