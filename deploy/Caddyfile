@@ -5,5 +5,8 @@
 	basic_auth {
 		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
 	}
-	reverse_proxy web:80
+	# The demo password stays here; Drupal must not see it as a Drupal login.
+	reverse_proxy web:80 {
+		header_up -Authorization
+	}
 }

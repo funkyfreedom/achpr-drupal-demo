@@ -47,6 +47,7 @@ else
   $DRUSH locale:update >/tmp/step.log 2>&1 && tail -1 /tmp/step.log || echo "(interface translations not downloaded; the site still works)"
 fi
 $DRUSH php:script ../tools/drupal/build_menu.php
+$DRUSH php:script ../tools/drupal/build_accounts.php
 $DRUSH php:script ../tools/drupal/translate_ui.php
 $DRUSH php:script ../tools/drupal/check_import.php
 echo "== search index"

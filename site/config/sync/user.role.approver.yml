@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - filter.format.document_html
     - node.type.decision
     - node.type.document
     - node.type.instrument
@@ -11,6 +12,7 @@ dependencies:
   module:
     - content_moderation
     - content_translation
+    - filter
     - node
     - system
     - toolbar
@@ -28,11 +30,13 @@ permissions:
   - 'edit any instrument content'
   - 'edit any recommendation content'
   - 'translate any entity'
+  - 'translate document node'
   - 'update content translations'
   - 'use editorial transition archive'
   - 'use editorial transition create_new_draft'
   - 'use editorial transition publish'
   - 'use editorial transition submit_for_review'
+  - 'use text format document_html'
   - 'view all revisions'
   - 'view any unpublished content'
   - 'view latest version'

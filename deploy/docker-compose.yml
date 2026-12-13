@@ -57,6 +57,8 @@ services:
       SITE_DOMAIN: ${SITE_DOMAIN:?}
       MEILI_HOST: http://search:7700
       MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:?}
+      ROBOT_PASS: ${ROBOT_PASS:?}
+      APPROVER_PASS: ${APPROVER_PASS:?}
       PHP_MEMORY_LIMIT: 512M
     entrypoint: ["/bin/sh", "-c", "echo 'memory_limit=512M' > /usr/local/etc/php/conf.d/zz-demo.ini && sh /src/deploy/setup.sh"]
     volumes: [src:/src]
@@ -70,6 +72,18 @@ services:
     entrypoint: ["/bin/sh", "-c", "echo 'memory_limit=256M' > /usr/local/etc/php/conf.d/zz-demo.ini && rm -rf /var/www/html && ln -s /src/site/web /var/www/html && exec apache2-foreground"]
     volumes: [src:/src]
     restart: unless-stopped
+
+  robot:
+    image: drupal:11-php8.3-apache
+    depends_on:
+      web: {condition: service_started}
+    environment:
+      DRUPAL_URL: http://web
+      ROBOT_PASS: ${ROBOT_PASS:?}
+      APPROVER_PASS: ${APPROVER_PASS:?}
+    entrypoint: ["php", "/src/tools/robot/robot.php"]
+    volumes: [src:/src:ro]
+    restart: "no"
 
   caddy:
     image: caddy:2

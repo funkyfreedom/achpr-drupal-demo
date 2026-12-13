@@ -42,3 +42,30 @@ achpr_site.search:
     _title: 'Search'
   requirements:
     _permission: 'access content'
+achpr_site.api_translate:
+  path: '/achpr/api/translate/{node}/{langcode}'
+  defaults:
+    _controller: '\Drupal\achpr_site\Controller\ApiController::translate'
+  methods: [POST]
+  requirements:
+    _permission: 'create content translations'
+    _format: 'json'
+    langcode: '[a-z]{2}(-[a-z]{2})?'
+  options:
+    _auth: ['basic_auth']
+    parameters:
+      node:
+        type: entity:node
+achpr_site.api_moderate:
+  path: '/achpr/api/moderate/{node}'
+  defaults:
+    _controller: '\Drupal\achpr_site\Controller\ApiController::moderate'
+  methods: [POST]
+  requirements:
+    _permission: 'access content'
+    _format: 'json'
+  options:
+    _auth: ['basic_auth']
+    parameters:
+      node:
+        type: entity:node

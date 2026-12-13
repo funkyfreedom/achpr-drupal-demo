@@ -3,11 +3,14 @@ langcode: en
 status: true
 dependencies:
   config:
+    - filter.format.document_html
     - node.type.document
     - node.type.recommendation
     - workflows.workflow.editorial
   module:
     - content_moderation
+    - content_translation
+    - filter
     - node
     - system
 id: robot
@@ -16,11 +19,16 @@ weight: 4
 is_admin: false
 permissions:
   - 'access content'
+  - 'create content translations'
   - 'create document content'
   - 'create recommendation content'
   - 'edit any document content'
   - 'edit any recommendation content'
+  - 'translate any entity'
+  - 'translate document node'
   - 'use editorial transition create_new_draft'
   - 'use editorial transition submit_for_review'
+  - 'use text format document_html'
+  - 'view any unpublished content'
   - 'view latest version'
   - 'view own unpublished content'
