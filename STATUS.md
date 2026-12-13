@@ -16,7 +16,7 @@ Updated 13 December 2026, 12:40 UTC. Read WORKPLAN.md first, then this.
 | Step 5, charts | Done, see below. |
 | Step 6, server | Done. https://drupal-demo.africanstandards.org (password; user achpr, password in private/demo-login.txt). Compose project `achpr-demo` on VPS 2270473. All 26 import checks passed on the server. |
 | Step 7, search | Done. /search, Meilisearch, facets, language fallback. All 18 search checks pass on the server. |
-| Steps 8 to 10 | Not started. Next: step 8, API drafts and caching. Phase 2 (steps 11 to 17, year 2025) is in WORKPLAN.md. |
+| Steps 8 to 10 | Not started. Next: step 8, API drafts and caching. Phase 2 (steps 11 to 17, year 2026 to date) is in WORKPLAN.md. |
 
 ## The Drupal site
 

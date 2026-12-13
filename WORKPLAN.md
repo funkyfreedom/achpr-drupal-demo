@@ -124,7 +124,7 @@ Two phases. **Phase 1** proves feasibility on a 116-document sample and feeds th
 ### Phase 2: the full demo (after the bid is in)
 
 **Step 11. One full calendar year of documents**
-- Year: **2025** (decided 13 December) (292 documents in African Standards, 63 decisions on communications, 22 press releases, 234 recommendations, 154 documents with French). Alternative: 2022 (239 documents, 190 with French, 43 decisions). See section 9.
+- Year: **2026** (decided 13 December, replacing 2025): 279 documents to 11 December, 175 with French, 22 decisions on communications, 262 recommendations, 22 press releases; 37 documents and 3 decisions are already in the demo. The year is still running: it stays "2026 to date" and the daily update keeps adding to it, which also lets the demo show new documents arriving. To keep the citation map full despite fewer decisions, the older decisions that the 2026 ones cite come in too.
 - Every document type of that year: resolutions, concluding observations, decisions, mission and activity reports, mechanism reports, soft law, press releases, statements, session documents.
 - Text preparation for the year (requirement A): grade each file, clean text with paragraph numbers, fix scan debris (found in step 5, e.g. 452/13 paragraph 166), official French where it exists, machine French, Portuguese and Arabic for the rest, labelled as such.
 - Recommendations extracted, decisions with their citations and Charter references, the sessions of the year.
@@ -227,7 +227,7 @@ Daniel's list, reordered and completed.
 Done: repository public for the demo period (to be locked again in step 17); Ubuntu 24.04 with Docker in Paris; address `drupal-demo.africanstandards.org`.
 
 Open:
-1. ~~Which year for phase 2~~ Decided 13 December: **2025**.
+1. ~~Which year for phase 2~~ Decided 13 December: **2026** (to date), plus the older decisions it cites.
 2. **Design:** pick one of the options in step 12.
 3. **Updates after locking the repository:** public during each deploy, or a read-only access token on the server (step 17).
 
