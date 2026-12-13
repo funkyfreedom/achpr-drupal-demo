@@ -29,7 +29,8 @@ else
   run() { "$@" >/tmp/step.log 2>&1 || { cat /tmp/step.log; echo "FAILED: $*"; exit 1; }; tail -2 /tmp/step.log; }
   run $DRUSH site:install standard -y --account-name=admin --account-pass="${ADMIN_PASS:?ADMIN_PASS missing}" --site-mail="${SITE_MAIL:-noreply@africanstandards.org}"
   # Make the new site the same site as the saved configuration, then import it.
-  UUID=$(grep '^uuid:' ../config/sync/system.site.yml | awk '{print $2}')
+  UUID=$(grep '^uuid:' config/sync/system.site.yml | awk '{print $2}')
+  [ -n "$UUID" ] || { echo "FAILED: no site id in config/sync/system.site.yml"; exit 1; }
   run $DRUSH config:set system.site uuid "$UUID" -y
   run $DRUSH php:eval 'foreach (["shortcut","shortcut_set"] as $t) { if (\Drupal::entityTypeManager()->hasDefinition($t)) { $s=\Drupal::entityTypeManager()->getStorage($t); $s->delete($s->loadMultiple()); } } \Drupal::languageManager()->getDefaultLanguage();'
   run $DRUSH config:import -y
