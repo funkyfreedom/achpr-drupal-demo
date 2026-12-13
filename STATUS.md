@@ -16,7 +16,8 @@ Updated 13 December 2026, 12:40 UTC. Read WORKPLAN.md first, then this.
 | Step 5, charts | Done, see below. |
 | Step 6, server | Done. https://drupal-demo.africanstandards.org (password; user achpr, password in private/demo-login.txt). Compose project `achpr-demo` on VPS 2270473. All 26 import checks passed on the server. |
 | Step 7, search | Done. /search, Meilisearch, facets, language fallback. All 18 search checks pass on the server. |
-| Steps 8 to 10 | Not started. Next: step 8, API drafts and caching. Phase 2 (steps 11 to 17, year 2026 to date) is in WORKPLAN.md. |
+| Step 8, robot and caching | Done. Robot container creates a draft with a French version through the API; approver publishes; all 14 robot checks pass on the server. |
+| Steps 9 and 10 | Not started. Next: step 9, site basics and Arabic. Phase 2 (steps 11 to 17, year 2026 to date) is in WORKPLAN.md. |
 
 ## The Drupal site
 
@@ -64,6 +65,13 @@ Checked with Playwright at 1280px and 390px: all pages 200, no JavaScript errors
 - Page `/search` (`SearchController`) asks Meilisearch directly with `meilisearch/meilisearch-php`, because the search_api_meilisearch module declares no facet support, so the Drupal facets module cannot be used with it. Language rule in the filter: this language, or the original when there is no version in this language.
 - `tools/drupal/check_search.php` reindexes and runs the F5 and F6 tests; setup runs it on every deploy. Server results: 45 hits for "torture", "tortur" and "torure"; French query finds French text; 5 facets; slowest of 5 queries 59 ms.
 - To tune in step 15: French and other stop words (currently "des" counts), facet labels in French (taxonomy terms not translated), "Anchor" debris in some instrument texts.
+
+## Robot and caching (step 8)
+
+- `tools/robot/robot.php`: a separate program (its own container, `robot` in the compose file) that talks to Drupal only over HTTP with the `robot-demo` account (basic auth, inside the server network at http://web). Input: `content/robot/incoming.json` (one real press release of 25 November 2026, achpr node 4802, with a machine French version).
+- Flow and checks: read through JSON:API; create the English draft (`moderation_state: needs_review`) through JSON:API; add the French version through `/achpr/api/translate/{nid}/fr`; visitors get 403; the robot is refused publishing (403); `approver-demo` publishes both languages through `/achpr/api/moderate/{nid}`; visitors then see both, and the news page lists it at once; visitor pages come from the page cache (X-Drupal-Cache HIT, 12 ms); accounts bypass it. A second run finds the record by its source id and creates nothing.
+- Accounts and permissions: `tools/drupal/build_accounts.php` (setup runs it; passwords ROBOT_PASS and APPROVER_PASS from the environment).
+- Findings for the bid: (1) JSON:API cannot add translations, so a small permission-checked endpoint does it (`ApiController`, about 100 lines); (2) the robot must not use "Full HTML": a "Document text" format allows structure only (paragraph ids, headings, lists, links, tables); (3) with Drupal's basic auth switched on, the front password layer must drop its login header (Caddyfile `header_up -Authorization`); (4) Cloudflare caching in front is for production; the demo record is not proxied so Caddy can get its own certificate.
 
 ## Things learned that the next person needs
 

@@ -22,7 +22,7 @@ p{margin:0 0 10px}.mute{color:var(--mute)}a{color:var(--g)}
 </style>
 <h1>ACHPR Drupal demo: progress</h1>
 <p class="mute">A feasibility build: can the functions of africanstandards.org run on Drupal? Not an official page of the African Commission.</p>
-<div class="note"><p class="mute" style="margin:0">Last update: <span id="updated">13 December 2026, 13:25 UTC</span></p><p class="now" id="now" style="margin:4px 0 0">Now: step 8, drafts through the API, and page caching.</p></div>
+<div class="note"><p class="mute" style="margin:0">Last update: <span id="updated">13 December 2026, 14:40 UTC</span></p><p class="now" id="now" style="margin:4px 0 0">Now: step 9, site basics and Arabic.</p></div>
 
 <style>
 ol.steps{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
@@ -43,8 +43,8 @@ ol.steps small{display:block;color:var(--mute)}
 <li><span class="st done">Done</span><div>5. Charts<small>Analysis page: citation map with click-to-read paragraphs, activity by year, both from live data</small></div></li>
 <li><span class="st done">Done</span><div>6. Server deploy<small>drupal-demo.africanstandards.org, password protected, built from the repository by itself</small></div></li>
 <li><span class="st done">Done</span><div>7. Search and filters with Meilisearch<small>Live search page, 5 filters, in the reader's language, under 60 ms</small></div></li>
-<li><span class="st run">Running</span><div>8. Writing through the API, page caching</div></li>
-<li><span class="st wait">To do</span><div>9. Arabic layout and site basics</div></li>
+<li><span class="st done">Done</span><div>8. Writing through the API, page caching<small>Robot drafts a real press release with French; approver publishes; visible at once</small></div></li>
+<li><span class="st run">Running</span><div>9. Arabic layout and site basics</div></li>
 <li><span class="st wait">To do</span><div>10. Feasibility report</div></li>
 <li><span class="st wait">Phase 2</span><div>11 to 17. Full year 2026 (to date), Commission gold and yellow design, every African Standards page type<small>After the bid; see WORKPLAN.md</small></div></li>
 </ol>
@@ -69,8 +69,8 @@ td:first-child{white-space:nowrap;color:var(--mute);width:48px}td:last-child{wid
 <tr><td>F10</td><td>Citation bubble chart from live data</td><td class="st done">Works</td></tr>
 <tr><td>F11</td><td>Performance graph from live data</td><td class="st done">Works</td></tr>
 <tr><td>F12</td><td>Roles and approval</td><td class="st done">Works</td></tr>
-<tr><td>F13</td><td>Creating drafts through the API (for the SharePoint robot)</td><td class="st wait">To do</td></tr>
-<tr><td>F14</td><td>Page caching</td><td class="st wait">To do</td></tr>
+<tr><td>F13</td><td>Creating drafts through the API (for the SharePoint robot)</td><td class="st done">Works</td></tr>
+<tr><td>F14</td><td>Page caching</td><td class="st done">Works</td></tr>
 <tr><td>F15</td><td>Mobile, accessibility, share image, favicon</td><td class="st run">Started</td></tr>
 </table>
 
@@ -95,6 +95,7 @@ ul.log{list-style:none;margin:0;padding:0}ul.log li{padding:10px 0;border-top:1p
 
 <h2>Log</h2>
 <ul class="log" id="log">
+<li><time>13 Dec, 14:40 UTC</time>Step 8 done. The updating robot now runs as its own small program on the server and talks to Drupal only through its interface for programs. It created the Commission’s press release of 25 November 2026 as a draft, added a French version, and sent both for review. Visitors could not see it, and the robot was refused when it tried to publish. A stand-in approver then published it, and it appeared at once in both languages and on the news page. Pages for visitors come from Drupal’s cache (12 ms). Three findings for the bid: adding a translation needs a small extra endpoint, the robot gets a safe text format, and the demo password must not reach Drupal. Phase 2 year changed to 2026 at Daniel’s suggestion.</li>
 <li><time>13 Dec, 13:25 UTC</time>Step 7 done. A search page powered by Meilisearch: full text with highlighted words, five filters (type, year, country, theme, session) with counts, in the reader's language, falling back to the original when there is no translation. Unfinished words and typos still find the right documents. On the server the slowest of five test queries took 59 ms. Finding for the bid: the Drupal module for Meilisearch keeps the index up to date but has no support for filters with counts, so the search page asks Meilisearch directly, as African Standards does. The year for phase 2 is 2026 (to date).</li>
 <li><time>13 Dec, 13:00 UTC</time>Step 6 done. The demo is live at drupal-demo.africanstandards.org behind a password, with its own HTTPS certificate. The server builds the whole site from the repository by itself: install, settings, sample import, translations; all 26 checks passed there too. Three problems found and fixed on the way, each one a lesson for the real project (database drivers in the saved settings, an install interrupted halfway, a password printed in a log, now changed). Work plan extended with phase 2.</li>
 <li><time>13 Dec, 12:40 UTC</time>Step 5 done. A new Analysis page with two charts read straight from the site's content. The citation map shows the 14 sample decisions and the 77 older decisions they cite, linked by 295 citations; selecting a circle lists its citations, and a click shows the citing paragraph next to the cited one. Activity by year shows documents, decisions and recommendations in three small charts. Tested live: adding a citation changed the chart at once. Each chart also has a table version for screen readers. Finding for the bid: some paragraphs taken from scanned decisions still carry footnote debris, which the text clean-up stage would fix.</li>
