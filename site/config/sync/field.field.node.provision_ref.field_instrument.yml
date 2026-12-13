@@ -1,0 +1,24 @@
+uuid: b1c2106d-5c5c-4a50-ab19-3569686adae7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_instrument
+    - node.type.instrument
+    - node.type.provision_ref
+id: node.provision_ref.field_instrument
+field_name: field_instrument
+entity_type: node
+bundle: provision_ref
+label: Instrument
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      instrument: instrument
+field_type: entity_reference

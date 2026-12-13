@@ -1,0 +1,23 @@
+uuid: b5aec2d7-6cfa-4001-a22e-c1edd0696c14
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_files
+    - node.type.document
+  module:
+    - link
+id: node.document.field_files
+field_name: field_files
+entity_type: node
+bundle: document
+label: Files
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 16
+field_type: link

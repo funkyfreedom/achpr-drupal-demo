@@ -1,0 +1,23 @@
+uuid: afb6fa92-9e76-4f50-ad5c-770ee389a3f3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_number
+    - taxonomy.vocabulary.session
+id: taxonomy_term.session.field_number
+field_name: field_number
+entity_type: taxonomy_term
+bundle: session
+label: Number
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

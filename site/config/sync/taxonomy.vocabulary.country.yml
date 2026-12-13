@@ -1,0 +1,9 @@
+uuid: 16c800bf-2080-40a3-a888-3d23bcd0355f
+langcode: en
+status: true
+dependencies: {  }
+name: Country
+vid: country
+description: 'States parties to the African Charter.'
+weight: 0
+new_revision: false

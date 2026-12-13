@@ -1,0 +1,24 @@
+uuid: 1371da77-e8a2-49b2-9d51-41374b96f592
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_addressees
+    - node.type.recommendation
+    - taxonomy.vocabulary.addressee
+id: node.recommendation.field_addressees
+field_name: field_addressees
+entity_type: node
+bundle: recommendation
+label: 'Addressed to'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      addressee: addressee
+field_type: entity_reference

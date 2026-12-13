@@ -1,0 +1,24 @@
+uuid: d31a432b-d1d8-4acc-bea0-63e7c9fccfb1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_themes
+    - node.type.recommendation
+    - taxonomy.vocabulary.theme
+id: node.recommendation.field_themes
+field_name: field_themes
+entity_type: node
+bundle: recommendation
+label: Themes
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      theme: theme
+field_type: entity_reference

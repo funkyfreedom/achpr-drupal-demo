@@ -1,0 +1,24 @@
+uuid: 2ef9b1a6-8285-4070-bacc-9b97717baa3f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_from_decision
+    - node.type.citation
+    - node.type.decision
+id: node.citation.field_from_decision
+field_name: field_from_decision
+entity_type: node
+bundle: citation
+label: 'Citing decision'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      decision: decision
+field_type: entity_reference

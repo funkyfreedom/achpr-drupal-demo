@@ -1,0 +1,16 @@
+uuid: e60917ed-f2ea-47f9-92cc-eb95f14e2203
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.session
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: taxonomy_term.session
+target_entity_type_id: taxonomy_term
+target_bundle: session
+default_langcode: site_default
+language_alterable: true

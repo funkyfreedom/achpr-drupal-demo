@@ -1,0 +1,21 @@
+uuid: 2b840be9-e8db-4a36-812c-7c1e98e2f89d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_date_precision
+    - node.type.document
+  module:
+    - options
+id: node.document.field_date_precision
+field_name: field_date_precision
+entity_type: node
+bundle: document
+label: 'Date precision'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

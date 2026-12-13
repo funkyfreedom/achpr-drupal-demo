@@ -1,0 +1,19 @@
+uuid: 7be76476-e323-4e0c-91a5-cf9243dbb434
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_from_paragraph
+    - node.type.citation
+id: node.citation.field_from_paragraph
+field_name: field_from_paragraph
+entity_type: node
+bundle: citation
+label: 'At paragraph'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

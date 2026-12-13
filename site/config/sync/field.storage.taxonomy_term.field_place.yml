@@ -1,0 +1,21 @@
+uuid: 2ebb3287-6b8c-4a2a-b1a0-5d1a3c6087ba
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: taxonomy_term.field_place
+field_name: field_place
+entity_type: taxonomy_term
+type: string
+settings:
+  max_length: 128
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

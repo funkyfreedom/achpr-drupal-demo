@@ -1,0 +1,11 @@
+uuid: 5313d0c0-9a21-4c8c-bf96-6ac28c77b5db
+langcode: en
+status: true
+dependencies: {  }
+name: Decision
+type: decision
+description: 'A decision on a communication. Paragraphs are anchored as #p1, #p2... in the text.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

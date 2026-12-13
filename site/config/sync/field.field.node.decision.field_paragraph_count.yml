@@ -1,0 +1,23 @@
+uuid: a17c007b-8c48-4591-a94b-c85e2ccc4fa9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_paragraph_count
+    - node.type.decision
+id: node.decision.field_paragraph_count
+field_name: field_paragraph_count
+entity_type: node
+bundle: decision
+label: Paragraphs
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

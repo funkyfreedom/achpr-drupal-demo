@@ -1,0 +1,43 @@
+uuid: 2c19addb-2293-4817-975c-676c338e2def
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.mechanism.field_short_name
+    - field.field.taxonomy_term.mechanism.field_source_id
+    - taxonomy.vocabulary.mechanism
+  module:
+    - text
+id: taxonomy_term.mechanism.default
+targetEntityType: taxonomy_term
+bundle: mechanism
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_short_name:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_source_id:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

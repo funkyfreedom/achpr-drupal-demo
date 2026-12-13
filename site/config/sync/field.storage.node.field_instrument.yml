@@ -1,0 +1,19 @@
+uuid: 14321824-a67c-4d5f-889c-1cbaf8360757
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_instrument
+field_name: field_instrument
+entity_type: node
+type: entity_reference
+settings:
+  target_type: node
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

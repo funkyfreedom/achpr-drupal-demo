@@ -1,0 +1,9 @@
+uuid: b684bcf8-bfc2-435d-bce3-5dd1890feb84
+langcode: en
+status: true
+dependencies: {  }
+name: 'Special mechanism'
+vid: mechanism
+description: 'Special rapporteurs, working groups and committees.'
+weight: 0
+new_revision: false

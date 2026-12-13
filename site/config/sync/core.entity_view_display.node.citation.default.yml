@@ -1,0 +1,87 @@
+uuid: b71b2abc-dd78-4a50-b2ea-7246138637ec
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.citation.field_from_decision
+    - field.field.node.citation.field_from_paragraph
+    - field.field.node.citation.field_quote
+    - field.field.node.citation.field_source_id
+    - field.field.node.citation.field_to_communication
+    - field.field.node.citation.field_to_decision
+    - field.field.node.citation.field_to_paragraph
+    - node.type.citation
+  module:
+    - user
+id: node.citation.default
+targetEntityType: node
+bundle: citation
+mode: default
+content:
+  field_from_decision:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_from_paragraph:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_quote:
+    type: basic_string
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_source_id:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_to_communication:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_to_decision:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_to_paragraph:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

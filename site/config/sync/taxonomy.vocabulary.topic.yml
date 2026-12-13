@@ -1,0 +1,9 @@
+uuid: f6e5a552-7216-4169-912b-d52bb2a175e0
+langcode: en
+status: true
+dependencies: {  }
+name: Topic
+vid: topic
+description: 'Narrower subjects.'
+weight: 0
+new_revision: false

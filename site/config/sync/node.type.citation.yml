@@ -1,0 +1,11 @@
+uuid: 164f9b38-37a8-47c2-9e0a-4a07ba570c8a
+langcode: en
+status: true
+dependencies: {  }
+name: Citation
+type: citation
+description: 'One decision citing another, at a given paragraph.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

@@ -1,0 +1,22 @@
+uuid: 2aa8e286-50b6-46be-b97c-a3d978b405fb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_body
+    - node.type.decision
+  module:
+    - text
+id: node.decision.field_body
+field_name: field_body
+entity_type: node
+bundle: decision
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

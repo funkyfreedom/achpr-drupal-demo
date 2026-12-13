@@ -1,0 +1,9 @@
+uuid: 803d8c8c-e426-47ab-af04-84960d878fdc
+langcode: en
+status: true
+dependencies: {  }
+name: Session
+vid: session
+description: 'Ordinary, extraordinary and private sessions of the Commission.'
+weight: 0
+new_revision: false

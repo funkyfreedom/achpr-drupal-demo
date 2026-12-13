@@ -1,0 +1,9 @@
+uuid: 4671bd75-7d47-4267-937a-932b2c9d1a3b
+langcode: en
+status: true
+dependencies: {  }
+name: 'Standard cited'
+vid: standard
+description: 'Instruments and soft law that recommendations rely on.'
+weight: 0
+new_revision: false

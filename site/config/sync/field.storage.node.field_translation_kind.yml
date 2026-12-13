@@ -1,0 +1,33 @@
+uuid: 27b5e16f-160c-4aef-a058-96a4226b26a2
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_translation_kind
+field_name: field_translation_kind
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: original
+      label: Original
+    -
+      value: official
+      label: 'Official translation'
+    -
+      value: machine
+      label: 'Machine translation, not reviewed'
+    -
+      value: reviewed
+      label: 'Machine translation, reviewed'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

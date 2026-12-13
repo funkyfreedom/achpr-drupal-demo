@@ -1,0 +1,18 @@
+uuid: 35f961e5-e786-45f8-96de-94b04b810cdc
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_from_scan
+field_name: field_from_scan
+entity_type: node
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

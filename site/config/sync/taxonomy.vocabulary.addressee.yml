@@ -1,0 +1,9 @@
+uuid: ec7e48fa-9c94-4d15-b4e6-0ff1d3bd207c
+langcode: en
+status: true
+dependencies: {  }
+name: Addressee
+vid: addressee
+description: 'Who a recommendation is addressed to.'
+weight: 0
+new_revision: false

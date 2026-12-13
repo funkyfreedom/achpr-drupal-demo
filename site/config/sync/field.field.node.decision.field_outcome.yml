@@ -1,0 +1,19 @@
+uuid: e227b060-974d-4371-b3fa-bbcea3f874f5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_outcome
+    - node.type.decision
+id: node.decision.field_outcome
+field_name: field_outcome
+entity_type: node
+bundle: decision
+label: Outcome
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

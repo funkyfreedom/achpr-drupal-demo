@@ -1,0 +1,11 @@
+uuid: 058d0a3b-7a22-4ca7-b165-bc1526513cb5
+langcode: en
+status: true
+dependencies: {  }
+name: Document
+type: document
+description: 'A document published by the Commission: press release, resolution, report, communiqué...'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

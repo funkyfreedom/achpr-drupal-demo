@@ -1,0 +1,19 @@
+uuid: de0d9abd-b41a-4928-a3d3-49b448b6aafa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_source_id
+    - taxonomy.vocabulary.doc_type
+id: taxonomy_term.doc_type.field_source_id
+field_name: field_source_id
+entity_type: taxonomy_term
+bundle: doc_type
+label: 'Source id'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,16 @@
+uuid: 8a5f1f68-38cc-4adc-b8e7-cc958aa0612a
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.standard
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: taxonomy_term.standard
+target_entity_type_id: taxonomy_term
+target_bundle: standard
+default_langcode: site_default
+language_alterable: true

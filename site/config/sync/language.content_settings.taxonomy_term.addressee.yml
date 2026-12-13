@@ -1,0 +1,16 @@
+uuid: 46b4dae1-3c22-49fb-a668-96a80a95e89b
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.addressee
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: taxonomy_term.addressee
+target_entity_type_id: taxonomy_term
+target_bundle: addressee
+default_langcode: site_default
+language_alterable: true

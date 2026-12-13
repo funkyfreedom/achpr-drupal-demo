@@ -1,0 +1,9 @@
+uuid: 1f2bb593-7a17-4ec6-b38f-449c07765d0b
+langcode: en
+status: true
+dependencies: {  }
+name: Theme
+vid: theme
+description: 'Broad human rights themes.'
+weight: 0
+new_revision: false

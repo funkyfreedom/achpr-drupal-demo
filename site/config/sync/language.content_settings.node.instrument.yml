@@ -1,0 +1,16 @@
+uuid: 4a98dbc8-e075-4900-bbc2-b745aae83f8f
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.instrument
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: node.instrument
+target_entity_type_id: node
+target_bundle: instrument
+default_langcode: site_default
+language_alterable: true

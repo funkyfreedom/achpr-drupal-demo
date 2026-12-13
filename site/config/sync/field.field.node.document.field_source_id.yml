@@ -1,0 +1,19 @@
+uuid: ce6d2a2c-2ebd-4993-bcec-600c7f600d1a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_source_id
+    - node.type.document
+id: node.document.field_source_id
+field_name: field_source_id
+entity_type: node
+bundle: document
+label: 'Source id'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

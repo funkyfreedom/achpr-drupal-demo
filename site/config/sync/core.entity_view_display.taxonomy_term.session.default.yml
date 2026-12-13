@@ -1,0 +1,97 @@
+uuid: ed6c63f1-9eb0-4ed3-86a6-74b995402cca
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.session.field_achpr_url
+    - field.field.taxonomy_term.session.field_dates
+    - field.field.taxonomy_term.session.field_format
+    - field.field.taxonomy_term.session.field_kind
+    - field.field.taxonomy_term.session.field_number
+    - field.field.taxonomy_term.session.field_place
+    - field.field.taxonomy_term.session.field_source_id
+    - taxonomy.vocabulary.session
+  module:
+    - link
+    - text
+id: taxonomy_term.session.default
+targetEntityType: taxonomy_term
+bundle: session
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_achpr_url:
+    type: link
+    label: inline
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_dates:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_format:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_kind:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_number:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_place:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_source_id:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

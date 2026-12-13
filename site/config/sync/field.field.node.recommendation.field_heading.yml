@@ -1,0 +1,19 @@
+uuid: fbbcde8e-2c22-4b71-9d9f-3b58af47990b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_heading
+    - node.type.recommendation
+id: node.recommendation.field_heading
+field_name: field_heading
+entity_type: node
+bundle: recommendation
+label: 'Heading in the document'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,20 @@
+uuid: 1d8ed009-76bd-4646-abbe-7a03b8300e34
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_mechanisms
+field_name: field_mechanisms
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

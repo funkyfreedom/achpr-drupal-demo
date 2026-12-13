@@ -1,0 +1,19 @@
+uuid: 3ed82073-fadf-4996-af2b-302ccb28ca92
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sessions_text
+    - node.type.decision
+id: node.decision.field_sessions_text
+field_name: field_sessions_text
+entity_type: node
+bundle: decision
+label: 'Sessions (as written)'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

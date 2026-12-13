@@ -1,0 +1,33 @@
+uuid: 70dada50-c55f-4945-847c-cc88c4c626f6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.doc_type.field_source_id
+    - taxonomy.vocabulary.doc_type
+  module:
+    - text
+id: taxonomy_term.doc_type.default
+targetEntityType: taxonomy_term
+bundle: doc_type
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_source_id:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

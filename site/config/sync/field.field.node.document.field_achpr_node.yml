@@ -1,0 +1,23 @@
+uuid: 670e5454-25ad-415f-8c3c-2461daafda91
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_achpr_node
+    - node.type.document
+id: node.document.field_achpr_node
+field_name: field_achpr_node
+entity_type: node
+bundle: document
+label: 'Node number on achpr.au.int'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

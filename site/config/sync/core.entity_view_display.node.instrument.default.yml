@@ -1,0 +1,64 @@
+uuid: 79dc8eac-77fe-46d4-971c-51dfd5d538b0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.instrument.field_achpr_url
+    - field.field.node.instrument.field_body
+    - field.field.node.instrument.field_short_name
+    - field.field.node.instrument.field_source_id
+    - node.type.instrument
+  module:
+    - link
+    - text
+    - user
+id: node.instrument.default
+targetEntityType: node
+bundle: instrument
+mode: default
+content:
+  field_achpr_url:
+    type: link
+    label: inline
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_body:
+    type: text_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_short_name:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_source_id:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

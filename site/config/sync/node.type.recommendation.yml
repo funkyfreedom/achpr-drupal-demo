@@ -1,0 +1,11 @@
+uuid: 8aaf4479-91eb-4f7d-a5c8-1cbe25413a65
+langcode: en
+status: true
+dependencies: {  }
+name: Recommendation
+type: recommendation
+description: 'A recommendation the Commission addressed to a state or another actor, read from a document.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

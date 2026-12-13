@@ -1,0 +1,22 @@
+uuid: 6dcd9296-eba9-4058-9860-86f19be03fd9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_body
+    - node.type.instrument
+  module:
+    - text
+id: node.instrument.field_body
+field_name: field_body
+entity_type: node
+bundle: instrument
+label: Articles
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

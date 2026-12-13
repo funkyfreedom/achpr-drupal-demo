@@ -1,0 +1,19 @@
+uuid: 9b5ad0d6-6175-4774-b3ba-29d4b6be58bd
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_document
+field_name: field_document
+entity_type: node
+type: entity_reference
+settings:
+  target_type: node
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

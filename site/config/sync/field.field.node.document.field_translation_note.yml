@@ -1,0 +1,19 @@
+uuid: ff1c9da3-2c24-4676-8928-e1c15dc6d5a8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_translation_note
+    - node.type.document
+id: node.document.field_translation_note
+field_name: field_translation_note
+entity_type: node
+bundle: document
+label: 'Translation note'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,19 @@
+uuid: 8e980dca-e09f-4048-a64c-21e64bc833df
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sub
+    - node.type.provision_ref
+id: node.provision_ref.field_sub
+field_name: field_sub
+entity_type: node
+bundle: provision_ref
+label: 'Paragraph of the article'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

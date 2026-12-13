@@ -1,0 +1,134 @@
+uuid: ea3be63a-232b-421f-bdf4-0165b8984e2c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.recommendation.field_addressees
+    - field.field.node.recommendation.field_body
+    - field.field.node.recommendation.field_charter_articles
+    - field.field.node.recommendation.field_countries
+    - field.field.node.recommendation.field_document
+    - field.field.node.recommendation.field_heading
+    - field.field.node.recommendation.field_source_id
+    - field.field.node.recommendation.field_source_kind
+    - field.field.node.recommendation.field_standards
+    - field.field.node.recommendation.field_themes
+    - field.field.node.recommendation.field_topics
+    - field.field.node.recommendation.field_year
+    - node.type.recommendation
+  module:
+    - text
+    - user
+id: node.recommendation.default
+targetEntityType: node
+bundle: recommendation
+mode: default
+content:
+  field_addressees:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_body:
+    type: text_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_charter_articles:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_countries:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_document:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_heading:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_source_id:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_source_kind:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_standards:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_themes:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_topics:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_year:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

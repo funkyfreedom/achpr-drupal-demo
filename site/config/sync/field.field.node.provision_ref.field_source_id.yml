@@ -1,0 +1,19 @@
+uuid: bd76ce61-c5d7-4e11-90da-cfa9f226a88d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_source_id
+    - node.type.provision_ref
+id: node.provision_ref.field_source_id
+field_name: field_source_id
+entity_type: node
+bundle: provision_ref
+label: 'Source id'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

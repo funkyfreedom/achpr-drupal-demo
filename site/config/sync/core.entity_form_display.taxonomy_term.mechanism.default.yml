@@ -1,0 +1,69 @@
+uuid: 4185b14e-7d0f-43e9-a971-9b55d41c1893
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.mechanism.field_short_name
+    - field.field.taxonomy_term.mechanism.field_source_id
+    - taxonomy.vocabulary.mechanism
+  module:
+    - path
+    - text
+id: taxonomy_term.mechanism.default
+targetEntityType: taxonomy_term
+bundle: mechanism
+mode: default
+content:
+  description:
+    type: text_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_short_name:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_source_id:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 100
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden: {  }

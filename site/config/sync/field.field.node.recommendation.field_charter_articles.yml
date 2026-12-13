@@ -1,0 +1,23 @@
+uuid: 028ac4f0-6b8b-4160-9ec7-39faf9079e3c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_charter_articles
+    - node.type.recommendation
+id: node.recommendation.field_charter_articles
+field_name: field_charter_articles
+entity_type: node
+bundle: recommendation
+label: 'Charter articles'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,24 @@
+uuid: d2ebd35a-4f1c-47a0-9897-df3bb1d06c2f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_countries
+    - node.type.recommendation
+    - taxonomy.vocabulary.country
+id: node.recommendation.field_countries
+field_name: field_countries
+entity_type: node
+bundle: recommendation
+label: Countries
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      country: country
+field_type: entity_reference

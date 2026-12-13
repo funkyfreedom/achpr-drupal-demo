@@ -1,0 +1,39 @@
+uuid: 2ce628b8-8ae5-4242-87bb-52f0585a461e
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_langs_on_achpr
+field_name: field_langs_on_achpr
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: en
+      label: English
+    -
+      value: fr
+      label: French
+    -
+      value: ar
+      label: Arabic
+    -
+      value: pt
+      label: Portuguese
+    -
+      value: es
+      label: Spanish
+    -
+      value: sw
+      label: Kiswahili
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

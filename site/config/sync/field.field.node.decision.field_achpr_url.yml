@@ -1,0 +1,23 @@
+uuid: 39aa0651-9e29-4e68-93a8-5e1467015614
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_achpr_url
+    - node.type.decision
+  module:
+    - link
+id: node.decision.field_achpr_url
+field_name: field_achpr_url
+entity_type: node
+bundle: decision
+label: 'Page on achpr.au.int'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link

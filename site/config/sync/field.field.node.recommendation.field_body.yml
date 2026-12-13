@@ -1,0 +1,22 @@
+uuid: c22b77b5-3d98-453f-b470-6fc5746552d1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_body
+    - node.type.recommendation
+  module:
+    - text
+id: node.recommendation.field_body
+field_name: field_body
+entity_type: node
+bundle: recommendation
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

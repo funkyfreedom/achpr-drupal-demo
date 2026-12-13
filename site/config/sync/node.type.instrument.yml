@@ -1,0 +1,11 @@
+uuid: 3a725d4b-fcb9-45a4-9454-7f3494e74e4d
+langcode: en
+status: true
+dependencies: {  }
+name: Instrument
+type: instrument
+description: 'A treaty or protocol, with its articles. Articles are anchored as #art-N in the text.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

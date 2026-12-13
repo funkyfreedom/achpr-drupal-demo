@@ -1,0 +1,19 @@
+uuid: bb51369e-a83c-4897-bd63-b3a5496fc65c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_comm_numbers
+    - node.type.decision
+id: node.decision.field_comm_numbers
+field_name: field_comm_numbers
+entity_type: node
+bundle: decision
+label: 'Communication numbers'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

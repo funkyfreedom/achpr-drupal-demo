@@ -1,0 +1,16 @@
+uuid: dfc546c4-859d-4546-95c4-5e747b6de991
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.decision
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: node.decision
+target_entity_type_id: node
+target_bundle: decision
+default_langcode: site_default
+language_alterable: true

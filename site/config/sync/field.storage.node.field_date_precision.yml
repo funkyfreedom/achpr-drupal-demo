@@ -1,0 +1,27 @@
+uuid: 24bf1568-acc7-4e32-8a32-c63885bd83b9
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_date_precision
+field_name: field_date_precision
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: day
+      label: Day
+    -
+      value: year
+      label: 'Year only'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

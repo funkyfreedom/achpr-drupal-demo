@@ -1,0 +1,24 @@
+uuid: 749d2c5d-fd32-45d5-bd89-d27847f358e8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_standards
+    - node.type.recommendation
+    - taxonomy.vocabulary.standard
+id: node.recommendation.field_standards
+field_name: field_standards
+entity_type: node
+bundle: recommendation
+label: 'Standards cited'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      standard: standard
+field_type: entity_reference

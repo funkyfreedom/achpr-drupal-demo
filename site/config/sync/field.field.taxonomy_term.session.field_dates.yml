@@ -1,0 +1,19 @@
+uuid: cdff2684-be5d-4428-95e5-395a14e32a05
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_dates
+    - taxonomy.vocabulary.session
+id: taxonomy_term.session.field_dates
+field_name: field_dates
+entity_type: taxonomy_term
+bundle: session
+label: Dates
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

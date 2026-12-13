@@ -1,0 +1,21 @@
+uuid: cc28dbef-84c7-4b15-b746-f0c10f988500
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_translation_kind
+    - node.type.document
+  module:
+    - options
+id: node.document.field_translation_kind
+field_name: field_translation_kind
+entity_type: node
+bundle: document
+label: Version
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

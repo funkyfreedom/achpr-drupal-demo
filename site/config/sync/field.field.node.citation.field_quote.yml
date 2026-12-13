@@ -1,0 +1,19 @@
+uuid: 1a1c488e-1ed8-4bdc-aa95-740330bddd22
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_quote
+    - node.type.citation
+id: node.citation.field_quote
+field_name: field_quote
+entity_type: node
+bundle: citation
+label: 'Words of the citation'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

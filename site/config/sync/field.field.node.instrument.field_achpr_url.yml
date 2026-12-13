@@ -1,0 +1,23 @@
+uuid: 7473a3ca-cd37-4080-b6d1-38875580f5e3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_achpr_url
+    - node.type.instrument
+  module:
+    - link
+id: node.instrument.field_achpr_url
+field_name: field_achpr_url
+entity_type: node
+bundle: instrument
+label: Source
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link

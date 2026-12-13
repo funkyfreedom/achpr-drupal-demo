@@ -1,0 +1,19 @@
+uuid: 16f70bd8-983f-443f-96bd-c595ec44ee87
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_source_id
+    - node.type.recommendation
+id: node.recommendation.field_source_id
+field_name: field_source_id
+entity_type: node
+bundle: recommendation
+label: 'Source id'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

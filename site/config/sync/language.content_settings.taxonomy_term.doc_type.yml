@@ -1,0 +1,16 @@
+uuid: bbbe0b43-6407-44a3-93b4-c350c72f5cba
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.doc_type
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: taxonomy_term.doc_type
+target_entity_type_id: taxonomy_term
+target_bundle: doc_type
+default_langcode: site_default
+language_alterable: true

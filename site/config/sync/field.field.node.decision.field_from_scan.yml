@@ -1,0 +1,21 @@
+uuid: d18b29c6-dc35-4131-bb13-746c3c1041dc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_from_scan
+    - node.type.decision
+id: node.decision.field_from_scan
+field_name: field_from_scan
+entity_type: node
+bundle: decision
+label: 'Text read from a scan'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

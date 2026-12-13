@@ -1,0 +1,9 @@
+uuid: 96db8203-927b-4ec2-81dc-806e77efa922
+langcode: en
+status: true
+dependencies: {  }
+name: 'Document type'
+vid: doc_type
+description: 'Kinds of document the Commission publishes (press release, resolution, report...).'
+weight: 0
+new_revision: false

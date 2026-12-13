@@ -1,0 +1,21 @@
+uuid: f1c5fa0a-4b70-4cd0-81d0-1961f1a65a27
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_langs_on_achpr
+    - node.type.document
+  module:
+    - options
+id: node.document.field_langs_on_achpr
+field_name: field_langs_on_achpr
+entity_type: node
+bundle: document
+label: 'Languages on achpr.au.int'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,19 @@
+uuid: da21ed8f-ebc8-4693-ad3c-31a70c130ae2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_from_paragraph
+    - node.type.provision_ref
+id: node.provision_ref.field_from_paragraph
+field_name: field_from_paragraph
+entity_type: node
+bundle: provision_ref
+label: 'At paragraph'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

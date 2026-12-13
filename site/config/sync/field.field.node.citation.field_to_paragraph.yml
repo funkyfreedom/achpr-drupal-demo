@@ -1,0 +1,19 @@
+uuid: 379348a3-6f6d-450f-88b3-9a225bd073af
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_to_paragraph
+    - node.type.citation
+id: node.citation.field_to_paragraph
+field_name: field_to_paragraph
+entity_type: node
+bundle: citation
+label: 'Cited paragraph'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

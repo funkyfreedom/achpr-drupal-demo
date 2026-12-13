@@ -1,0 +1,16 @@
+uuid: 9da9d950-385e-4f81-b2e4-dca9291c9fca
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.mechanism
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: taxonomy_term.mechanism
+target_entity_type_id: taxonomy_term
+target_bundle: mechanism
+default_langcode: site_default
+language_alterable: true

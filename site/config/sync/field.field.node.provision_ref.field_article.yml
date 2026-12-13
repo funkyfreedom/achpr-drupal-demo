@@ -1,0 +1,23 @@
+uuid: e00eb500-1d68-4786-ae61-fa91596ff01d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_article
+    - node.type.provision_ref
+id: node.provision_ref.field_article
+field_name: field_article
+entity_type: node
+bundle: provision_ref
+label: Article
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer
