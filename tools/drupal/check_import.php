@@ -7,7 +7,16 @@
 
 $dir = \Drupal\Core\Site\Settings::get('achpr_content_dir', DRUPAL_ROOT . '/../../content/drupal');
 $J = fn($f) => json_decode(file_get_contents("$dir/$f"), TRUE);
-$q = fn($type) => \Drupal::entityQuery('node')->accessCheck(FALSE)->condition('type', $type);
+// Documents the robot adds later (content/robot/) are not part of the sample.
+$robotFile = dirname($dir) . '/robot/incoming.json';
+$robotIds = is_file($robotFile) ? array_column(json_decode(file_get_contents($robotFile), TRUE)['documents'] ?? [], 'source_id') : [];
+$q = function ($type) use ($robotIds) {
+  $query = \Drupal::entityQuery('node')->accessCheck(FALSE)->condition('type', $type);
+  if ($type === 'document' && $robotIds) {
+    $query->condition('field_source_id', $robotIds, 'NOT IN');
+  }
+  return $query;
+};
 $bad = 0;
 $check = function ($label, $got, $want) use (&$bad) {
   $ok = $got == $want;
@@ -15,6 +24,10 @@ $check = function ($label, $got, $want) use (&$bad) {
   printf("%-46s %6s %6s  %s\n", $label, $got, $want, $ok ? 'ok' : 'WRONG');
 };
 printf("%-46s %6s %6s\n", 'check', 'site', 'files');
+if ($robotIds) {
+  $added = \Drupal::entityQuery('node')->accessCheck(FALSE)->condition('type', 'document')->condition('field_source_id', $robotIds, 'IN')->count()->execute();
+  printf("(documents added by the robot, not counted below: %d)\n", $added);
+}
 
 foreach (['doc_type' => 'term_document_types', 'country' => 'term_countries', 'theme' => 'term_themes', 'topic' => 'term_topics',
   'session' => 'term_sessions', 'mechanism' => 'term_mechanisms', 'addressee' => 'term_addressees', 'standard' => 'term_standards'] as $vid => $f) {
