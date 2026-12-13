@@ -14,7 +14,8 @@ Updated 13 December 2026, 12:40 UTC. Read WORKPLAN.md first, then this.
 | Step 3, import | Done. Module `achpr_migrate`, 15 migrations. `tools/drupal/check_import.php`: 26 checks pass. Re-import updates, never duplicates. |
 | Step 4, pages and lists | Done, see below. |
 | Step 5, charts | Done, see below. |
-| Steps 6 to 10 | Not started. Next: step 6, server deploy. |
+| Step 6, server | Done. https://drupal-demo.africanstandards.org (password; user achpr, password in private/demo-login.txt). Compose project `achpr-demo` on VPS 2270473. All 26 import checks passed on the server. |
+| Steps 7 to 10 | Not started. Next: step 7, Meilisearch. Phase 2 (steps 11 to 17) is in WORKPLAN.md. |
 
 ## The Drupal site
 
@@ -46,6 +47,14 @@ Checked with Playwright at 1280px and 390px: all pages 200, no JavaScript errors
 - Both have a table version under "Show the figures as a table".
 - Data routes `/achpr/data/citations` and `/achpr/data/activity` (JSON), cached with the `node_list` tag: tested that adding a citation shows at once (295, 296, 295 after delete).
 - Finding: some decision paragraphs from scanned PDFs carry footnote debris (e.g. 452/13, paragraph 166). Argument for the text clean-up stage in the bid.
+
+## Server (step 6)
+
+- Compose file `deploy/docker-compose.yml`: code (clones the public repo, keeps its code if the repo turns private), db (MariaDB 11.4), search (Meilisearch 1.12), setup (`deploy/setup.sh`: fresh install or update), web (Drupal image, Apache), caddy (HTTPS from Let's Encrypt, password, noindex header).
+- Secrets live in `private/server.env` (workspace only) and in the Hostinger project's environment. Redeploy = `vps_docker_create` again with the same name, the file's content and that environment.
+- To deploy new code: push to main, then redeploy. Setup sees the marker `sites/default/files/.achpr-installed` and runs `drush deploy` plus a migration update instead of a reinstall.
+- The workspace cannot reach the demo address (not on its allowed list); check through the Hostinger logs, or the person's browser.
+- Lessons: config exported from a SQLite site must also enable the `mysql` module; the Drupal image has no `mysql` client, so setup clears tables with PHP; never echo command arguments in logs (the admin password leaked once and was changed).
 
 ## Things learned that the next person needs
 
