@@ -17,6 +17,7 @@ Updated 13 December 2026, 12:40 UTC. Read WORKPLAN.md first, then this.
 | Step 6, server | Done. https://drupal-demo.africanstandards.org (password; user achpr, password in private/demo-login.txt). Compose project `achpr-demo` on VPS 2270473. All 26 import checks passed on the server. |
 | Step 7, search | Done. /search, Meilisearch, facets, language fallback. All 18 search checks pass on the server. |
 | Step 8, robot and caching | Done. Robot container creates a draft with a French version through the API; approver publishes; all 14 robot checks pass on the server. |
+| Design (phase 2 step 12 done early) | Done. Green and gold theme achpr_theme (stable9 base), new home page, clearer lists, citation map labels, Arabic font; Fable review applied; axe 0 violations on 11 pages; live 13 Dec 13:07 UTC. |
 | Step 9, site basics | Done. Share tags and image, icons, one-line phone header, sticky bottom menu, footer, accessibility statement; axe found 0 WCAG 2.2 AA violations on 12 pages. |
 | Step 10 | Not started: the feasibility report. Phase 2 (steps 11 to 17, year 2026 to date) is in WORKPLAN.md. |
 
