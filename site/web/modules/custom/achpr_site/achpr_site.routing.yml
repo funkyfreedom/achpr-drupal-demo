@@ -16,3 +16,22 @@ achpr_site.home:
     _title: 'Documents of the African Commission on Human and Peoples'' Rights'
   requirements:
     _permission: 'access content'
+achpr_site.analysis:
+  path: '/analysis'
+  defaults:
+    _controller: '\Drupal\achpr_site\Controller\AnalysisController::page'
+    _title: 'Analysis'
+  requirements:
+    _permission: 'access content'
+achpr_site.data_citations:
+  path: '/achpr/data/citations'
+  defaults:
+    _controller: '\Drupal\achpr_site\Controller\AnalysisController::citations'
+  requirements:
+    _permission: 'access content'
+achpr_site.data_activity:
+  path: '/achpr/data/activity'
+  defaults:
+    _controller: '\Drupal\achpr_site\Controller\AnalysisController::activity'
+  requirements:
+    _permission: 'access content'

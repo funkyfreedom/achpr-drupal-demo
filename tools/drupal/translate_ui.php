@@ -10,6 +10,39 @@
  */
 
 $T = [
+
+  'Analysis' => ['fr' => 'Analyse', 'pt-pt' => 'Análise', 'ar' => 'التحليل'],
+  'Two charts drawn from the live content of this site. When a decision or a citation is added and published, both update by themselves.' => [
+    'fr' => "Deux graphiques tirés du contenu du site. Quand une décision ou une citation est ajoutée et publiée, ils se mettent à jour d'eux-mêmes.",
+    'pt-pt' => 'Dois gráficos construídos a partir do conteúdo do site. Quando uma decisão ou citação é acrescentada e publicada, ambos se atualizam sozinhos.',
+    'ar' => 'رسمان بيانيان مأخوذان من محتوى الموقع مباشرة. عند إضافة قرار أو إحالة ونشرهما، يتحدث الرسمان تلقائيًا.'],
+  'How the decisions cite each other' => ['fr' => 'Comment les décisions se citent entre elles', 'pt-pt' => 'Como as decisões se citam entre si', 'ar' => 'كيف تستشهد القرارات ببعضها'],
+  '@in decisions in this sample and @out decisions they cite from outside it, linked by @e citations. Each circle sits at its year; the bigger the circle, the more often it is cited. Select a circle to draw its links and read the cited paragraphs.' => [
+    'fr' => "@in décisions de l'échantillon et @out décisions hors échantillon qu'elles citent, reliées par @e citations. Chaque cercle est placé à son année ; plus il est grand, plus il est cité. Sélectionnez un cercle pour afficher ses liens et lire les paragraphes cités.",
+    'pt-pt' => '@in decisões desta amostra e @out decisões de fora que elas citam, ligadas por @e citações. Cada círculo está no seu ano; quanto maior, mais vezes é citado. Selecione um círculo para ver as ligações e ler os parágrafos citados.',
+    'ar' => '@in قرارًا في هذه العينة و@out قرارًا من خارجها تستشهد بها، تربطها @e إحالة. يقع كل دائرة في سنتها، وكلما كبرت الدائرة زاد الاستشهاد بها. اختر دائرة لعرض روابطها وقراءة الفقرات المستشهد بها.'],
+  'In this sample' => ['fr' => "Dans l'échantillon", 'pt-pt' => 'Nesta amostra', 'ar' => 'ضمن العينة'],
+  'Outside the sample' => ['fr' => "Hors de l'échantillon", 'pt-pt' => 'Fora da amostra', 'ar' => 'خارج العينة'],
+  'Not in this sample' => ['fr' => "Hors de l'échantillon", 'pt-pt' => 'Fora desta amostra', 'ar' => 'ليس ضمن هذه العينة'],
+  'Size: times cited' => ['fr' => 'Taille : nombre de citations', 'pt-pt' => 'Tamanho: vezes citado', 'ar' => 'الحجم: عدد مرات الاستشهاد'],
+  'Show the figures as a table' => ['fr' => 'Afficher les chiffres sous forme de tableau', 'pt-pt' => 'Mostrar os números numa tabela', 'ar' => 'عرض الأرقام في جدول'],
+  'Decision' => ['fr' => 'Décision', 'pt-pt' => 'Decisão', 'ar' => 'القرار'],
+  'Cites' => ['fr' => 'Cite', 'pt-pt' => 'Cita', 'ar' => 'يستشهد بـ'],
+  'Yes' => ['fr' => 'Oui', 'pt-pt' => 'Sim', 'ar' => 'نعم'],
+  'No' => ['fr' => 'Non', 'pt-pt' => 'Não', 'ar' => 'لا'],
+  'cited by' => ['fr' => 'cité par', 'pt-pt' => 'citado por', 'ar' => 'استُشهد به'],
+  'cites' => ['fr' => 'cite', 'pt-pt' => 'cita', 'ar' => 'يستشهد بـ'],
+  'Open the decision' => ['fr' => 'Ouvrir la décision', 'pt-pt' => 'Abrir a decisão', 'ar' => 'فتح القرار'],
+  'This decision cites' => ['fr' => 'Cette décision cite', 'pt-pt' => 'Esta decisão cita', 'ar' => 'يستشهد هذا القرار بـ'],
+  'paragraph' => ['fr' => 'paragraphe', 'pt-pt' => 'parágrafo', 'ar' => 'الفقرة'],
+  'The cited paragraph is not identified.' => ['fr' => "Le paragraphe cité n'est pas identifié.", 'pt-pt' => 'O parágrafo citado não está identificado.', 'ar' => 'الفقرة المستشهد بها غير محددة.'],
+  'Documents' => ['fr' => 'Documents', 'pt-pt' => 'Documentos', 'ar' => 'الوثائق'],
+  'Select a circle to see its citations and read the cited paragraphs.' => ['fr' => 'Sélectionnez un cercle pour voir ses citations et lire les paragraphes cités.', 'pt-pt' => 'Selecione um círculo para ver as citações e ler os parágrafos citados.', 'ar' => 'اختر دائرة لعرض إحالاتها وقراءة الفقرات المستشهد بها.'],
+  'Activity by year' => ['fr' => 'Activité par année', 'pt-pt' => 'Atividade por ano', 'ar' => 'النشاط حسب السنة'],
+  'Documents published, decisions adopted and recommendations made each year in this sample. Each count has its own chart and its own scale, so the three can be compared by shape, not height. The full site would show every year since 1987.' => [
+    'fr' => "Documents publiés, décisions adoptées et recommandations formulées chaque année dans l'échantillon. Chaque série a son propre graphique et sa propre échelle : comparez les formes, pas les hauteurs. Le site complet montrerait chaque année depuis 1987.",
+    'pt-pt' => 'Documentos publicados, decisões adotadas e recomendações feitas em cada ano desta amostra. Cada contagem tem o seu gráfico e a sua escala: compare as formas, não as alturas. O site completo mostraria todos os anos desde 1987.',
+    'ar' => 'الوثائق المنشورة والقرارات المعتمدة والتوصيات الصادرة كل سنة في هذه العينة. لكل عدد رسمه ومقياسه الخاص، فقارن الأشكال لا الارتفاعات. سيعرض الموقع الكامل كل سنة منذ 1987.'],
   "Demonstration. This is not an official page of the African Commission on Human and Peoples' Rights." => [
     'fr' => "Démonstration. Cette page n'est pas une page officielle de la Commission africaine des droits de l'homme et des peuples.",
     'pt-pt' => 'Demonstração. Esta não é uma página oficial da Comissão Africana dos Direitos Humanos e dos Povos.',

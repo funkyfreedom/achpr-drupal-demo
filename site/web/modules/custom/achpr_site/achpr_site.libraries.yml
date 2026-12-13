@@ -7,3 +7,14 @@ site:
   dependencies:
     - core/drupal
     - core/once
+analysis:
+  css:
+    theme:
+      css/analysis.css: {}
+  js:
+    js/analysis.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+    - achpr_site/site

@@ -177,6 +177,7 @@ $menu = [
   ['/decisions', 'Decisions', 'Décisions', 'Decisões', 'القرارات'],
   ['/recommendations', 'Recommendations', 'Recommandations', 'Recomendações', 'التوصيات'],
   ['/news', 'News', 'Actualités', 'Notícias', 'الأخبار'],
+  ['/analysis', 'Analysis', 'Analyse', 'Análise', 'التحليل'],
 ];
 foreach (\Drupal::entityTypeManager()->getStorage('menu_link_content')->loadByProperties(['menu_name' => 'main']) as $old) {
   $old->delete();
