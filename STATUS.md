@@ -18,6 +18,7 @@ Updated 13 December 2026, 12:40 UTC. Read WORKPLAN.md first, then this.
 | Step 7, search | Done. /search, Meilisearch, facets, language fallback. All 18 search checks pass on the server. |
 | Step 8, robot and caching | Done. Robot container creates a draft with a French version through the API; approver publishes; all 14 robot checks pass on the server. |
 | Design (phase 2 step 12 done early) | Done. Green and gold theme achpr_theme (stable9 base), new home page, clearer lists, citation map labels, Arabic font; Fable review applied; axe 0 violations on 11 pages; live 13 Dec 13:07 UTC. |
+| Speed | Done 13 Dec. Cloudflare in front (DNS proxied, SSL Full, Brotli, HTTP/3). Design files public with long cache (bundles 1 year immutable, theme files 1 week): Cloudflare log shows miss then hit. Pages stay behind the password, private, served from Drupal's page cache; robot warms 28 main pages (7 x 4 languages) after each update. Home page has a server-drawn year-by-year chart. |
 | Step 9, site basics | Done. Share tags and image, icons, one-line phone header, sticky bottom menu, footer, accessibility statement; axe found 0 WCAG 2.2 AA violations on 12 pages. |
 | Step 10 | Not started: the feasibility report. Phase 2 (steps 11 to 17, year 2026 to date) is in WORKPLAN.md. |
 
