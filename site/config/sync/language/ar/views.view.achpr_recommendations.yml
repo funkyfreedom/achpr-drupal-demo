@@ -1,0 +1,42 @@
+label: التوصيات
+display:
+  default:
+    display_options:
+      title: التوصيات
+      fields:
+        field_body:
+          label: التوصية
+        field_document:
+          label: المصدر
+        field_addressees:
+          label: 'موجهة إلى'
+        field_countries:
+          label: البلد
+        field_year:
+          label: السنة
+      exposed_form:
+        options:
+          submit_button: تطبيق
+          reset_button_label: 'إعادة تعيين'
+      empty:
+        area_text_custom:
+          content: 'لا توجد نتائج مطابقة لهذه المرشحات.'
+      filters:
+        field_body_value:
+          expose:
+            label: 'النص يتضمن'
+        field_addressees_target_id:
+          expose:
+            label: 'موجهة إلى'
+        field_countries_target_id:
+          expose:
+            label: البلد
+        field_themes_target_id:
+          expose:
+            label: الموضوع
+      style:
+        options:
+          caption: التوصيات
+      header:
+        area_text_custom:
+          content: '<p>كل توصية أصدرتها اللجنة في وثائق العينة، مع الجهة الموجهة إليها. وترتبط كل توصية بوثيقتها المصدر.</p>'

@@ -1,0 +1,33 @@
+label: 'Décisions sur les communications'
+display:
+  default:
+    display_options:
+      title: 'Décisions sur les communications'
+      fields:
+        title:
+          label: Titre
+        field_comm_numbers:
+          label: Communication
+        field_date:
+          label: Date
+        field_countries:
+          label: 'État défendeur'
+        field_outcome:
+          label: Issue
+      exposed_form:
+        options:
+          submit_button: Appliquer
+          reset_button_label: Réinitialiser
+      empty:
+        area_text_custom:
+          content: 'Aucun résultat pour ces filtres.'
+      filters:
+        field_countries_target_id:
+          expose:
+            label: 'État défendeur'
+      style:
+        options:
+          caption: 'Décisions sur les communications'
+      header:
+        area_text_custom:
+          content: "<p>Chaque décision affiche ses paragraphes numérotés, les décisions qu'elle cite et les articles de la Charte qu'elle applique. Une citation ouvre le paragraphe cité sur place.</p>"

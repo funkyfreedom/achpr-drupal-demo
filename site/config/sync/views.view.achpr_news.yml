@@ -1,0 +1,210 @@
+uuid: 95c49f2e-1e92-470d-9901-3532782581d5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_date
+    - field.storage.node.field_doc_type
+    - node.type.document
+    - taxonomy.vocabulary.doc_type
+  content:
+    - 'taxonomy_term:doc_type:015cfbd7-20e6-4504-9790-eeb82e588c99'
+    - 'taxonomy_term:doc_type:0b7cc57e-b4ba-42a2-964d-61605ef93614'
+    - 'taxonomy_term:doc_type:3b8b7af8-2b32-42bb-a90f-b203fa923357'
+    - 'taxonomy_term:doc_type:4794f5d7-8681-4708-9bfc-bac56dd4c153'
+    - 'taxonomy_term:doc_type:bfe03e21-49bb-4c15-bff7-e722deb27ed2'
+    - 'taxonomy_term:doc_type:d789d1a6-dd50-46af-ab40-ef8737f8a4f0'
+  module:
+    - datetime
+    - node
+    - taxonomy
+    - user
+id: achpr_news
+label: News
+module: views
+description: ''
+tag: ''
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: News
+      fields:
+        field_date:
+          id: field_date
+          table: node__field_date
+          field: field_date
+          entity_type: node
+          entity_field: field_date
+          plugin_id: field
+          label: Date
+          exclude: false
+          element_label_colon: false
+          type: datetime_custom
+          settings:
+            timezone_override: ''
+            date_format: Y-m-d
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          entity_type: node
+          entity_field: title
+          plugin_id: field
+          label: Title
+          exclude: false
+          element_label_colon: false
+          type: string
+          settings:
+            link_to_entity: true
+        field_doc_type:
+          id: field_doc_type
+          table: node__field_doc_type
+          field: field_doc_type
+          entity_type: node
+          entity_field: field_doc_type
+          plugin_id: field
+          label: Type
+          exclude: false
+          element_label_colon: false
+          type: entity_reference_label
+          settings:
+            link: false
+          group_column: target_id
+          group_columns: {  }
+          delta_limit: 0
+          multi_type: separator
+          separator: ', '
+      pager:
+        type: full
+        options:
+          offset: 0
+          items_per_page: 25
+      exposed_form:
+        type: basic
+        options:
+          submit_button: Apply
+          reset_button: true
+          reset_button_label: Reset
+      access:
+        type: perm
+        options:
+          perm: 'access content'
+      cache:
+        type: tag
+        options: {  }
+      empty:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: 'Nothing matches these filters.'
+      sorts:
+        field_date_value:
+          id: field_date_value
+          table: node__field_date
+          field: field_date_value
+          plugin_id: datetime
+          order: DESC
+          granularity: day
+      filters:
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          entity_type: node
+          entity_field: status
+          plugin_id: boolean
+          value: '1'
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          entity_type: node
+          entity_field: type
+          plugin_id: bundle
+          value:
+            document: document
+        default_langcode:
+          id: default_langcode
+          table: node_field_data
+          field: default_langcode
+          entity_type: node
+          entity_field: default_langcode
+          plugin_id: boolean
+          value: '1'
+        news_types:
+          id: news_types
+          table: node__field_doc_type
+          field: field_doc_type_target_id
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value:
+            56: 56
+            62: 62
+            79: 79
+            60: 60
+            82: 82
+            65: 65
+          vid: doc_type
+          type: select
+          limit: true
+      style:
+        type: table
+        options:
+          columns:
+            field_date: field_date
+            title: title
+            field_doc_type: field_doc_type
+          default: ''
+          sticky: false
+          summary: ''
+          empty_table: true
+          caption: News
+      row:
+        type: fields
+        options: {  }
+      query:
+        type: views_query
+        options:
+          distinct: true
+      use_ajax: false
+      header: {  }
+      rendering_language: null
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.permissions
+      tags:
+        - 'config:field.storage.node.field_date'
+        - 'config:field.storage.node.field_doc_type'
+  page_1:
+    id: page_1
+    display_title: Page
+    display_plugin: page
+    position: 1
+    display_options:
+      display_extenders: {  }
+      path: news
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.permissions
+      tags:
+        - 'config:field.storage.node.field_date'
+        - 'config:field.storage.node.field_doc_type'

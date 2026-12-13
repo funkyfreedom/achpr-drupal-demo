@@ -1,0 +1,42 @@
+label: Recomendações
+display:
+  default:
+    display_options:
+      title: Recomendações
+      fields:
+        field_body:
+          label: Recomendação
+        field_document:
+          label: Fonte
+        field_addressees:
+          label: Destinatários
+        field_countries:
+          label: País
+        field_year:
+          label: Ano
+      exposed_form:
+        options:
+          submit_button: Aplicar
+          reset_button_label: Repor
+      empty:
+        area_text_custom:
+          content: 'Nenhum resultado para estes filtros.'
+      filters:
+        field_body_value:
+          expose:
+            label: 'Texto contém'
+        field_addressees_target_id:
+          expose:
+            label: Destinatários
+        field_countries_target_id:
+          expose:
+            label: País
+        field_themes_target_id:
+          expose:
+            label: Tema
+      style:
+        options:
+          caption: Recomendações
+      header:
+        area_text_custom:
+          content: '<p>Todas as recomendações feitas pela Comissão nos documentos da amostra, com os seus destinatários. Cada uma remete para o documento de origem.</p>'

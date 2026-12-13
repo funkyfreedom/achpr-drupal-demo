@@ -1,0 +1,9 @@
+name: 'ACHPR site'
+type: module
+description: 'Page layouts for documents and decisions, the demo notice, and the cited-paragraph preview.'
+package: ACHPR
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:language
+  - drupal:content_translation

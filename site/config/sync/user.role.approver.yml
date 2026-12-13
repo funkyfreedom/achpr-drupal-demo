@@ -1,0 +1,39 @@
+uuid: f21502ca-236a-4c7e-bc95-4da59195f818
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.decision
+    - node.type.document
+    - node.type.instrument
+    - node.type.recommendation
+    - workflows.workflow.editorial
+  module:
+    - content_moderation
+    - content_translation
+    - node
+    - system
+    - toolbar
+id: approver
+label: Approver
+weight: 6
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access content overview'
+  - 'access toolbar'
+  - 'create content translations'
+  - 'edit any decision content'
+  - 'edit any document content'
+  - 'edit any instrument content'
+  - 'edit any recommendation content'
+  - 'translate any entity'
+  - 'update content translations'
+  - 'use editorial transition archive'
+  - 'use editorial transition create_new_draft'
+  - 'use editorial transition publish'
+  - 'use editorial transition submit_for_review'
+  - 'view all revisions'
+  - 'view any unpublished content'
+  - 'view latest version'
+  - 'view own unpublished content'

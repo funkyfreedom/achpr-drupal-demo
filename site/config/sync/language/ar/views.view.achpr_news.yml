@@ -1,0 +1,22 @@
+label: الأخبار
+display:
+  default:
+    display_options:
+      title: الأخبار
+      fields:
+        field_date:
+          label: التاريخ
+        title:
+          label: العنوان
+        field_doc_type:
+          label: النوع
+      exposed_form:
+        options:
+          submit_button: تطبيق
+          reset_button_label: 'إعادة تعيين'
+      empty:
+        area_text_custom:
+          content: 'لا توجد نتائج مطابقة لهذه المرشحات.'
+      style:
+        options:
+          caption: الأخبار

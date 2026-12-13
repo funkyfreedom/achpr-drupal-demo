@@ -10,10 +10,6 @@ type_settings:
   transitions:
     archive:
       label: Archiver
-    archived_draft:
-      label: 'Restaurer à Brouillon'
-    archived_published:
-      label: Restaurer
     create_new_draft:
       label: 'Créer un Nouveau Brouillon'
     publish:

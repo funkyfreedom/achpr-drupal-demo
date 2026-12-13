@@ -1,0 +1,48 @@
+uuid: 127c3aed-1dae-4a43-a998-5bf6d42e0ec7
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - achpr_migrate
+id: achpr_term_doc_type
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - achpr
+migration_group: achpr
+label: 'Terms: doc_type'
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+    - 'content:term_document_types.json'
+  item_selector: ''
+  fields:
+    -
+      name: id
+      label: id
+      selector: id
+    -
+      name: name
+      label: name
+      selector: name
+  ids:
+    id:
+      type: string
+process:
+  name: name
+  field_source_id: id
+  langcode:
+    plugin: default_value
+    default_value: en
+destination:
+  plugin: 'entity:taxonomy_term'
+  default_bundle: doc_type
+idMap: {  }
+migration_dependencies:
+  required: {  }
+  optional: {  }
+include: null

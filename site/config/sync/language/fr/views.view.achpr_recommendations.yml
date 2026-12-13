@@ -1,0 +1,42 @@
+label: Recommandations
+display:
+  default:
+    display_options:
+      title: Recommandations
+      fields:
+        field_body:
+          label: Recommandation
+        field_document:
+          label: Source
+        field_addressees:
+          label: Destinataires
+        field_countries:
+          label: Pays
+        field_year:
+          label: Année
+      exposed_form:
+        options:
+          submit_button: Appliquer
+          reset_button_label: Réinitialiser
+      empty:
+        area_text_custom:
+          content: 'Aucun résultat pour ces filtres.'
+      filters:
+        field_body_value:
+          expose:
+            label: 'Texte contenant'
+        field_addressees_target_id:
+          expose:
+            label: Destinataires
+        field_countries_target_id:
+          expose:
+            label: Pays
+        field_themes_target_id:
+          expose:
+            label: Thème
+      style:
+        options:
+          caption: Recommandations
+      header:
+        area_text_custom:
+          content: "<p>Toutes les recommandations formulées par la Commission dans les documents de l'échantillon, avec leurs destinataires. Chacune renvoie à son document source.</p>"

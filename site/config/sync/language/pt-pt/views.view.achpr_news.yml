@@ -1,0 +1,22 @@
+label: Notícias
+display:
+  default:
+    display_options:
+      title: Notícias
+      fields:
+        field_date:
+          label: Data
+        title:
+          label: Título
+        field_doc_type:
+          label: Tipo
+      exposed_form:
+        options:
+          submit_button: Aplicar
+          reset_button_label: Repor
+      empty:
+        area_text_custom:
+          content: 'Nenhum resultado para estes filtros.'
+      style:
+        options:
+          caption: Notícias

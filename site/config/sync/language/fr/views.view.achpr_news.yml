@@ -1,0 +1,22 @@
+label: Actualités
+display:
+  default:
+    display_options:
+      title: Actualités
+      fields:
+        field_date:
+          label: Date
+        title:
+          label: Titre
+        field_doc_type:
+          label: Type
+      exposed_form:
+        options:
+          submit_button: Appliquer
+          reset_button_label: Réinitialiser
+      empty:
+        area_text_custom:
+          content: 'Aucun résultat pour ces filtres.'
+      style:
+        options:
+          caption: Actualités

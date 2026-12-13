@@ -2,6 +2,11 @@ uuid: ea0c57ce-2d44-40e5-ae1c-6b5beba18544
 langcode: en
 status: true
 dependencies:
+  config:
+    - node.type.decision
+    - node.type.document
+    - node.type.instrument
+    - node.type.recommendation
   module:
     - content_moderation
 _core:
@@ -13,17 +18,22 @@ type_settings:
   states:
     archived:
       label: Archived
-      weight: 5
+      weight: 3
       published: false
       default_revision: true
     draft:
       label: Draft
-      weight: -5
+      weight: 0
+      published: false
+      default_revision: false
+    needs_review:
+      label: 'Needs review'
+      weight: 1
       published: false
       default_revision: false
     published:
       label: Published
-      weight: 0
+      weight: 2
       published: true
       default_revision: true
   transitions:
@@ -32,32 +42,35 @@ type_settings:
       from:
         - published
       to: archived
-      weight: 2
-    archived_draft:
-      label: 'Restore to Draft'
-      from:
-        - archived
-      to: draft
       weight: 3
-    archived_published:
-      label: Restore
-      from:
-        - archived
-      to: published
-      weight: 4
     create_new_draft:
-      label: 'Create New Draft'
+      label: 'Save as draft'
       from:
         - draft
+        - needs_review
         - published
+        - archived
       to: draft
       weight: 0
     publish:
       label: Publish
       from:
         - draft
+        - needs_review
         - published
       to: published
+      weight: 2
+    submit_for_review:
+      label: 'Send for review'
+      from:
+        - draft
+        - needs_review
+      to: needs_review
       weight: 1
-  entity_types: {  }
+  entity_types:
+    node:
+      - document
+      - decision
+      - recommendation
+      - instrument
   default_moderation_state: draft

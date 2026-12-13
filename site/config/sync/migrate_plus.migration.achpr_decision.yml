@@ -1,0 +1,116 @@
+uuid: 33df0b31-e447-438c-9539-dd8c6aa07e91
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - achpr_migrate
+id: achpr_decision
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - achpr
+migration_group: achpr
+label: Decisions
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+    - 'content:decisions.json'
+  item_selector: ''
+  fields:
+    -
+      name: id
+      label: id
+      selector: id
+    -
+      name: title
+      label: title
+      selector: title
+    -
+      name: numbers
+      label: numbers
+      selector: numbers
+    -
+      name: date
+      label: date
+      selector: date
+    -
+      name: countries
+      label: countries
+      selector: countries
+    -
+      name: outcome
+      label: outcome
+      selector: outcome
+    -
+      name: sessions_text
+      label: sessions_text
+      selector: sessions_text
+    -
+      name: body
+      label: body
+      selector: body
+    -
+      name: achpr_url
+      label: achpr_url
+      selector: achpr_url
+    -
+      name: pdf_url
+      label: pdf_url
+      selector: pdf_url
+    -
+      name: from_scan
+      label: from_scan
+      selector: from_scan
+    -
+      name: paragraph_count
+      label: paragraph_count
+      selector: paragraph_count
+  ids:
+    id:
+      type: string
+process:
+  title: title
+  langcode:
+    plugin: default_value
+    default_value: en
+  field_source_id: id
+  field_comm_numbers: numbers
+  field_date: date
+  field_countries:
+    -
+      plugin: skip_on_empty
+      method: process
+      source: countries
+    -
+      plugin: migration_lookup
+      migration: achpr_term_country
+      no_stub: true
+  field_outcome: outcome
+  field_sessions_text: sessions_text
+  field_body/value: body
+  field_body/format:
+    plugin: default_value
+    default_value: full_html
+  field_achpr_url/uri: achpr_url
+  field_pdf_url/uri: pdf_url
+  field_from_scan: from_scan
+  field_paragraph_count: paragraph_count
+  status:
+    plugin: default_value
+    default_value: 1
+  uid:
+    plugin: default_value
+    default_value: 1
+destination:
+  plugin: 'entity:node'
+  default_bundle: decision
+idMap: {  }
+migration_dependencies:
+  required:
+    - achpr_term_country
+  optional: {  }
+include: null

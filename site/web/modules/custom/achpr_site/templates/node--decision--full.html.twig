@@ -1,0 +1,33 @@
+{#
+  Decision page: numbered paragraphs, each followed by the decisions and articles it cites.
+  A cited paragraph opens in a preview; "Cited by" lists the decisions in the sample that cite this one.
+#}
+<article{{ attributes.addClass('achpr-doc', 'achpr-decision') }}>
+  <header class="achpr-head">
+    <p class="achpr-kicker">{{ 'Decision on a communication'|t }}</p>
+    <h1{{ title_attributes }}>{{ label }}</h1>
+    <dl class="achpr-meta">
+      {% if achpr_meta.numbers %}<div><dt>{{ 'Communication'|t }}</dt><dd>{{ achpr_meta.numbers }}</dd></div>{% endif %}
+      {% if achpr_meta.date %}<div><dt>{{ 'Date'|t }}</dt><dd>{{ achpr_meta.date }}</dd></div>{% endif %}
+      {% if achpr_meta.states %}<div><dt>{{ 'Respondent state'|t }}</dt><dd>{{ achpr_meta.states }}</dd></div>{% endif %}
+      {% if achpr_meta.outcome %}<div><dt>{{ 'Outcome'|t }}</dt><dd>{{ achpr_meta.outcome }}</dd></div>{% endif %}
+    </dl>
+    <p class="achpr-actions">
+      {% if achpr_achpr_url %}<a class="achpr-btn" href="{{ achpr_achpr_url }}" rel="noopener">{{ 'Page on achpr.au.int'|t }}</a>{% endif %}
+      {% if achpr_pdf %}<a class="achpr-btn ghost" href="{{ achpr_pdf }}" rel="noopener">{{ 'PDF'|t }}</a>{% endif %}
+    </p>
+    {% if achpr_lang.text %}<p class="achpr-langnote {{ achpr_lang.fallback ? 'fallback' : achpr_lang.kind }}">{{ achpr_lang.text }}</p>{% endif %}
+  </header>
+  <div class="achpr-text achpr-paras" lang="{{ achpr_lang.shown }}" dir="{{ achpr_lang.dir }}">{{ achpr_text }}</div>
+  {% if achpr_cited_by %}
+    <section class="achpr-citedby">
+      <h2>{{ 'Cited by'|t }} <small>{{ achpr_cited_by|length }}</small></h2>
+      <ul>{% for c in achpr_cited_by %}<li>{{ c.title }}: {% for p in c.places %}<a href="{{ p.url }}">{{ 'paragraph @n'|t({'@n': p.label}) }}</a>{{ not loop.last ? ', ' }}{% endfor %}</li>{% endfor %}</ul>
+    </section>
+  {% endif %}
+  <dialog class="achpr-preview" aria-labelledby="achpr-preview-title">
+    <p class="achpr-preview-h" id="achpr-preview-title"></p>
+    <blockquote></blockquote>
+    <p class="achpr-preview-actions"><a class="achpr-btn" href="#">{{ 'Open the page'|t }}</a> <button type="button" class="achpr-btn ghost" data-close>{{ 'Close'|t }}</button></p>
+  </dialog>
+</article>

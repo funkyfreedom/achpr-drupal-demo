@@ -1,0 +1,13 @@
+uuid: d93bde40-4e71-4443-be88-425f0aa87620
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - achpr_migrate
+id: achpr
+label: 'ACHPR sample content'
+description: 'Sample content from African Standards'
+source_type: 'JSON files in content/drupal'
+module: null
+shared_configuration: null

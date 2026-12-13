@@ -1,0 +1,50 @@
+/* Demo notice */
+.achpr-demo{background:#fff4cc;color:#3d3000;border-bottom:1px solid #e6d27a;padding:8px 16px;font:600 14px/1.4 system-ui,sans-serif;text-align:center}
+/* Document and decision pages */
+.achpr-doc{max-width:1080px;margin:0 auto;font-size:1.0625rem}
+.achpr-kicker{text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;font-weight:700;color:#0b5a2b;margin:0 0 .4rem}
+.achpr-head h1{margin:0 0 1rem;line-height:1.15}
+.achpr-meta{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin:0 0 1rem}.achpr-meta div{display:flex;gap:.4rem}.achpr-meta dt{font-weight:700}.achpr-meta dd{margin:0}
+.achpr-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.achpr-btn{display:inline-flex;align-items:center;min-height:40px;padding:.4rem .9rem;border-radius:6px;background:#0b5a2b;color:#fff!important;text-decoration:none;font-weight:600;border:1px solid #0b5a2b;cursor:pointer;font-size:.95rem}
+.achpr-btn.ghost{background:transparent;color:#0b5a2b!important}
+.achpr-langnote{padding:.7rem 1rem;border-radius:6px;border:1px solid #c9d7cd;background:#eef5f0;margin:0 0 1.2rem}
+.achpr-langnote.fallback{background:#fff7e6;border-color:#f0d39a}
+.achpr-body.with-toc{display:grid;grid-template-columns:240px minmax(0,1fr);gap:2rem;align-items:start}
+.achpr-toc{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;font-size:.9rem;border-inline-end:1px solid #ddd;padding-inline-end:1rem}
+.achpr-toc ol{list-style:none;margin:0;padding:0}.achpr-toc li{margin:.3rem 0}.achpr-toc li.l3{padding-inline-start:.8rem}.achpr-toc-h{font-weight:700;margin:0 0 .5rem}
+@media (max-width:900px){.achpr-body.with-toc{display:block}.achpr-toc{position:static;max-height:none;border:0;padding:0;margin-bottom:1.5rem}}
+.achpr-text :target{background:#fff2b3;outline:3px solid #fff2b3;border-radius:3px}
+.achpr-paras p{margin:0 0 .9rem}.achpr-paras .pnum{display:inline-block;min-width:2.2em;color:#667;font-variant-numeric:tabular-nums;font-size:.9em}
+.refs{display:flex;flex-wrap:wrap;gap:.35rem;margin:-.4rem 0 1rem 2.2em}
+.cite{font-size:.8rem;line-height:1.3;padding:.2rem .55rem;border-radius:999px;background:#e7f1ea;color:#0b5a2b;text-decoration:none;border:1px solid #c9dfd0}
+.cite.art{background:#eef0f7;color:#2c3a7a;border-color:#d3d8ec}.cite.out{background:#f3f3f3;color:#555;border-color:#ddd}
+.achpr-recs,.achpr-citedby{margin-top:2.5rem;border-top:1px solid #ddd;padding-top:1rem}.achpr-recs li{margin:0 0 1rem}.achpr-recs .to{font-size:.9rem;color:#556;margin:.2rem 0 0}
+.achpr-preview{max-width:640px;width:calc(100% - 2rem);border:1px solid #ccc;border-radius:10px;padding:1.2rem}
+.achpr-preview::backdrop{background:rgba(0,0,0,.35)}.achpr-preview-h{font-weight:700;margin:0 0 .6rem}.achpr-preview blockquote{margin:0 0 1rem;max-height:50vh;overflow:auto}
+.achpr-empty{color:#666;font-style:italic}
+/* Lists */
+.view-achpr-library .views-row,.view-achpr-recommendations .views-row,.view-achpr-decisions .views-row{padding:.8rem 0;border-bottom:1px solid #e5e5e5}
+.views-exposed-form{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end;margin-bottom:1.2rem}
+/* Front page */
+.achpr-lead{font-size:1.2rem;max-width:46rem}
+.achpr-cards ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;list-style:none;padding:0;margin:1.5rem 0 2rem}
+.achpr-cards li{margin:0}
+.achpr-card{display:flex;flex-direction:column;gap:.3rem;height:100%;padding:1.1rem;border:1px solid #d5ded8;border-radius:10px;text-decoration:none;color:inherit;background:#fbfdfb}
+.achpr-card:hover,.achpr-card:focus{border-color:#0b5a2b;box-shadow:0 2px 10px rgba(11,90,43,.12)}
+.achpr-card .n{font-size:2rem;font-weight:700;color:#0b5a2b;line-height:1}.achpr-card .t{font-weight:700;font-size:1.1rem}.achpr-card .d{font-size:.92rem;color:#445}
+.achpr-latest li{margin:.5rem 0}.achpr-latest small{color:#667}
+/* Calmer headings than Olivero's defaults */
+h1,.title,.page-title{font-size:clamp(1.7rem,1.2rem + 1.6vw,2.5rem)!important;line-height:1.2!important;letter-spacing:0!important}
+.achpr-head h1{font-size:clamp(1.5rem,1.1rem + 1.3vw,2.2rem)!important}
+.achpr-text h2{font-size:1.4rem}.achpr-text h3{font-size:1.15rem}
+.achpr-cards>ul>li::marker{content:none}
+.view table{width:100%;font-size:.95rem}.view table td,.view table th{padding:.55rem .6rem;vertical-align:top}
+.achpr-text[dir=rtl],.achpr-text :lang(ar){font-family:"Noto Naskh Arabic","Geeza Pro",Tahoma,serif;line-height:1.9}
+/* Phones: the hidden title takes no room, wide tables scroll inside their box */
+.block-page-title-block.visually-hidden{display:none!important}
+.view{max-width:100%;min-width:0}
+.view-content{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.views-exposed-form .form-item{max-width:100%}.views-exposed-form select,.views-exposed-form input[type=text]{max-width:100%}
+@media (max-width:600px){.view table{font-size:.88rem}.view table td{min-width:7rem}.view table td:first-child{min-width:12rem}}
+.views-exposed-form .form-item{flex:1 1 12rem;min-width:0}.views-exposed-form select{width:100%;min-width:0}

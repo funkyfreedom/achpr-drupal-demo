@@ -1,0 +1,40 @@
+label: Bibliothèque
+display:
+  default:
+    display_options:
+      title: Bibliothèque
+      fields:
+        title:
+          label: Titre
+        field_doc_type:
+          label: Type
+        field_date:
+          label: Date
+        field_countries:
+          label: Pays
+      exposed_form:
+        options:
+          submit_button: Appliquer
+          reset_button_label: Réinitialiser
+      empty:
+        area_text_custom:
+          content: 'Aucun résultat pour ces filtres.'
+      filters:
+        title:
+          expose:
+            label: 'Titre contenant'
+        field_doc_type_target_id:
+          expose:
+            label: Type
+        field_countries_target_id:
+          expose:
+            label: Pays
+        field_themes_target_id:
+          expose:
+            label: Thème
+      style:
+        options:
+          caption: Bibliothèque
+      header:
+        area_text_custom:
+          content: '<p>Un échantillon de documents de la Commission africaine, dans les langues disponibles. La recherche avec filtres viendra dans une étape suivante.</p>'

@@ -1,0 +1,257 @@
+<?php
+
+/**
+ * @file
+ * Page layouts for documents and decisions, the demo notice and noindex.
+ */
+
+use Drupal\Component\Utility\Html;
+use Drupal\Core\Language\LanguageInterface;
+use Drupal\Core\Url;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function achpr_site_theme() {
+  return [
+    'node__document__full' => ['base hook' => 'node', 'template' => 'node--document--full'],
+    'node__decision__full' => ['base hook' => 'node', 'template' => 'node--decision--full'],
+  ];
+}
+
+/**
+ * Implements hook_page_top(): every page says it is a demonstration.
+ */
+function achpr_site_page_top(array &$page_top) {
+  $page_top['achpr_demo'] = [
+    '#markup' => '<div class="achpr-demo" role="note">' . t('Demonstration. This is not an official page of the African Commission on Human and Peoples\' Rights.') . '</div>',
+    '#weight' => -100,
+  ];
+}
+
+/**
+ * Implements hook_page_attachments(): no indexing, and the site's own styles.
+ */
+function achpr_site_page_attachments(array &$attachments) {
+  $attachments['#attached']['html_head'][] = [
+    ['#tag' => 'meta', '#attributes' => ['name' => 'robots', 'content' => 'noindex, nofollow']],
+    'achpr_noindex',
+  ];
+  $attachments['#attached']['library'][] = 'achpr_site/site';
+}
+
+/**
+ * Says which version of a document is shown, and whether it is a fallback.
+ */
+function _achpr_site_language_note(NodeInterface $node) {
+  $lm = \Drupal::languageManager();
+  $page = $lm->getCurrentLanguage(LanguageInterface::TYPE_INTERFACE);
+  $shown = $node->language();
+  $note = ['shown' => $shown->getId(), 'dir' => $shown->getDirection(), 'fallback' => FALSE, 'text' => NULL, 'kind' => NULL];
+  if ($shown->getId() !== $page->getId()) {
+    $note['fallback'] = TRUE;
+    $note['text'] = t('This text is not yet available in @page. It is shown in @shown.', [
+      '@page' => $page->getName(),
+      '@shown' => $shown->getName(),
+    ]);
+  }
+  elseif ($node->hasField('field_translation_kind') && $node->get('field_translation_kind')->value === 'machine') {
+    $note['kind'] = 'machine';
+    $note['text'] = t('Machine translation, not yet reviewed. The original is in @orig.', [
+      '@orig' => $node->getUntranslated()->language()->getName(),
+    ]);
+  }
+  return $note;
+}
+
+/**
+ * Adds ids to headings and returns the contents list for long texts.
+ */
+function _achpr_site_headings(string &$html) {
+  if (!preg_match('/<h[23][\s>]/i', $html)) {
+    return [];
+  }
+  $dom = Html::load($html);
+  $toc = [];
+  $n = 0;
+  foreach ((new \DOMXPath($dom))->query('//h2|//h3') as $h) {
+    $text = trim(preg_replace('/\s+/u', ' ', $h->textContent));
+    if ($text === '') {
+      continue;
+    }
+    if (!$h->getAttribute('id')) {
+      $h->setAttribute('id', 'h' . (++$n));
+    }
+    $toc[] = ['id' => $h->getAttribute('id'), 'text' => mb_strimwidth($text, 0, 90, '…'), 'level' => (int) substr($h->nodeName, 1)];
+  }
+  $html = Html::serialize($dom);
+  return count($toc) >= 3 ? $toc : [];
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function achpr_site_preprocess_node(array &$variables) {
+  /** @var \Drupal\node\NodeInterface $node */
+  $node = $variables['node'];
+  if ($variables['view_mode'] !== 'full') {
+    return;
+  }
+  $bundle = $node->bundle();
+  if ($bundle === 'document') {
+    $html = (string) $node->get('field_body')->value;
+    $variables['achpr_toc'] = _achpr_site_headings($html);
+    $variables['achpr_text'] = ['#type' => 'processed_text', '#text' => $html, '#format' => $node->get('field_body')->format ?: 'full_html'];
+    $variables['achpr_lang'] = _achpr_site_language_note($node);
+    $variables['achpr_meta'] = array_filter([
+      'type' => $node->get('field_doc_type')->entity?->label(),
+      'date' => _achpr_site_date($node),
+      'countries' => implode(', ', array_map(fn($t) => $t->label(), $node->get('field_countries')->referencedEntities())),
+      'sessions' => implode(', ', array_map(fn($t) => $t->label(), $node->get('field_sessions')->referencedEntities())),
+      'themes' => implode(', ', array_map(fn($t) => $t->label(), $node->get('field_themes')->referencedEntities())),
+    ]);
+    $variables['achpr_achpr_url'] = $node->get('field_achpr_url')->uri;
+    $variables['achpr_files'] = array_map(fn($f) => ['url' => $f['uri'], 'label' => $f['title']], $node->get('field_files')->getValue());
+    $variables['achpr_recs'] = _achpr_site_recommendations($node);
+  }
+  if ($bundle === 'decision') {
+    $variables['achpr_lang'] = _achpr_site_language_note($node);
+    $variables['achpr_text'] = ['#type' => 'processed_text', '#text' => _achpr_site_decision_text($node), '#format' => 'full_html'];
+    $variables['achpr_meta'] = array_filter([
+      'numbers' => implode(', ', array_column($node->get('field_comm_numbers')->getValue(), 'value')),
+      'date' => _achpr_site_date($node),
+      'states' => implode(', ', array_map(fn($t) => $t->label(), $node->get('field_countries')->referencedEntities())),
+      'outcome' => implode(', ', array_column($node->get('field_outcome')->getValue(), 'value')),
+    ]);
+    $variables['achpr_achpr_url'] = $node->get('field_achpr_url')->uri;
+    $variables['achpr_pdf'] = $node->get('field_pdf_url')->uri;
+    $variables['achpr_cited_by'] = _achpr_site_cited_by($node);
+  }
+  $variables['#cache']['contexts'][] = 'languages:language_interface';
+}
+
+function _achpr_site_date(NodeInterface $node) {
+  $v = $node->get('field_date')->value;
+  if (!$v) {
+    return NULL;
+  }
+  if ($node->hasField('field_date_precision') && $node->get('field_date_precision')->value === 'year') {
+    return substr($v, 0, 4);
+  }
+  return \Drupal::service('date.formatter')->format(strtotime($v . 'T12:00:00'), 'custom', 'j F Y');
+}
+
+/**
+ * Recommendations read from this document.
+ */
+function _achpr_site_recommendations(NodeInterface $node) {
+  $ids = \Drupal::entityQuery('node')->accessCheck(TRUE)->condition('type', 'recommendation')
+    ->condition('field_document', $node->id())->condition('status', 1)->sort('nid')->execute();
+  $out = [];
+  foreach (\Drupal::entityTypeManager()->getStorage('node')->loadMultiple($ids) as $r) {
+    $r = \Drupal::service('entity.repository')->getTranslationFromContext($r);
+    $out[] = [
+      'text' => $r->get('field_body')->value,
+      'to' => implode(', ', array_map(fn($t) => $t->label(), array_merge($r->get('field_addressees')->referencedEntities(), $r->get('field_countries')->referencedEntities()))),
+    ];
+  }
+  return $out;
+}
+
+/**
+ * The decision's paragraphs, each followed by what it cites.
+ */
+function _achpr_site_decision_text(NodeInterface $node) {
+  $html = (string) $node->get('field_body')->value;
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $refs = [];
+  // citations of other decisions
+  $ids = \Drupal::entityQuery('node')->accessCheck(TRUE)->condition('type', 'citation')->condition('field_from_decision', $node->id())->execute();
+  foreach ($storage->loadMultiple($ids) as $c) {
+    $pid = $c->get('field_from_paragraph')->value;
+    $target = $c->get('field_to_decision')->entity;
+    $label = $c->get('field_to_communication')->value ?: t('a decision');
+    if ($target) {
+      $tp = $c->get('field_to_paragraph')->value;
+      $tp = ($tp !== NULL && $tp !== '') ? (ctype_digit((string) $tp) ? 'p' . $tp : $tp) : NULL;
+      $url = $target->toUrl()->setOption('fragment', $tp ?: '')->toString();
+      $preview = $tp ? Url::fromRoute('achpr_site.paragraph', ['node' => $target->id(), 'pid' => $tp])->toString() : '';
+      $refs[$pid][] = '<a class="cite" href="' . Html::escape($url) . '"' . ($preview ? ' data-preview="' . Html::escape($preview) . '"' : '') . '>'
+        . Html::escape(t('Communication @n', ['@n' => $label])) . ($tp ? ', ' . Html::escape(t('paragraph @p', ['@p' => ltrim($tp, 'p')])) : '') . '</a>';
+    }
+    else {
+      $refs[$pid][] = '<span class="cite out">' . Html::escape(t('Communication @n', ['@n' => $label])) . ' <small>(' . t('not in this sample') . ')</small></span>';
+    }
+  }
+  // articles of instruments
+  $ids = \Drupal::entityQuery('node')->accessCheck(TRUE)->condition('type', 'provision_ref')->condition('field_from_decision', $node->id())->execute();
+  $seen = [];
+  foreach ($storage->loadMultiple($ids) as $p) {
+    $pid = $p->get('field_from_paragraph')->value;
+    $ins = $p->get('field_instrument')->entity;
+    $art = $p->get('field_article')->value;
+    if (!$ins || !$art || isset($seen["$pid|{$ins->id()}|$art"])) {
+      continue;
+    }
+    $seen["$pid|{$ins->id()}|$art"] = TRUE;
+    $short = $ins->get('field_short_name')->value ?: $ins->label();
+    $url = $ins->toUrl()->setOption('fragment', 'art-' . $art)->toString();
+    $preview = Url::fromRoute('achpr_site.paragraph', ['node' => $ins->id(), 'pid' => 'art-' . $art])->toString();
+    $refs[$pid][] = '<a class="cite art" href="' . Html::escape($url) . '" data-preview="' . Html::escape($preview) . '">'
+      . Html::escape(t('@ins, article @a', ['@ins' => $short, '@a' => $art])) . '</a>';
+  }
+  if (!$refs) {
+    return $html;
+  }
+  $dom = Html::load($html);
+  foreach ($refs as $pid => $links) {
+    $p = $dom->getElementById($pid);
+    if (!$p) {
+      continue;
+    }
+    $frag = $dom->createDocumentFragment();
+    $frag->appendXML('<div class="refs">' . implode(' ', $links) . '</div>');
+    $p->parentNode->insertBefore($frag, $p->nextSibling);
+  }
+  return Html::serialize($dom);
+}
+
+/**
+ * Decisions in the sample that cite this one.
+ */
+function _achpr_site_cited_by(NodeInterface $node) {
+  $ids = \Drupal::entityQuery('node')->accessCheck(TRUE)->condition('type', 'citation')->condition('field_to_decision', $node->id())->execute();
+  $out = [];
+  foreach (\Drupal::entityTypeManager()->getStorage('node')->loadMultiple($ids) as $c) {
+    $from = $c->get('field_from_decision')->entity;
+    if (!$from) {
+      continue;
+    }
+    $pid = $c->get('field_from_paragraph')->value;
+    $key = $from->id();
+    $out[$key]['title'] = $from->label();
+    $out[$key]['places'][(string) $pid] = ['url' => $from->toUrl()->setOption('fragment', $pid)->toString(), 'label' => ltrim((string) $pid, 'p')];
+  }
+  foreach ($out as &$o) {
+    ksort($o['places'], SORT_NATURAL);
+    $o['places'] = array_values($o['places']);
+  }
+  return array_values($out);
+}
+
+/**
+ * Implements hook_preprocess_block(): document and decision pages print their own title.
+ */
+function achpr_site_preprocess_block(array &$variables) {
+  if (($variables['plugin_id'] ?? '') !== 'page_title_block') {
+    return;
+  }
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof NodeInterface && in_array($node->bundle(), ['document', 'decision'], TRUE)
+    && \Drupal::routeMatch()->getRouteName() === 'entity.node.canonical') {
+    $variables['content'] = [];
+    $variables['attributes']['class'][] = 'visually-hidden';
+  }
+  $variables['#cache']['contexts'][] = 'route';
+}

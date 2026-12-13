@@ -1,0 +1,18 @@
+achpr_site.paragraph:
+  path: '/achpr/paragraph/{node}/{pid}'
+  defaults:
+    _controller: '\Drupal\achpr_site\Controller\ParagraphController::show'
+  requirements:
+    _entity_access: 'node.view'
+    pid: '[a-z0-9_-]+'
+  options:
+    parameters:
+      node:
+        type: entity:node
+achpr_site.home:
+  path: '/home'
+  defaults:
+    _controller: '\Drupal\achpr_site\Controller\HomeController::page'
+    _title: 'Documents of the African Commission on Human and Peoples'' Rights'
+  requirements:
+    _permission: 'access content'

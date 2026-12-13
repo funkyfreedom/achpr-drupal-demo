@@ -1,0 +1,38 @@
+uuid: 3ffbdd80-d9de-4b16-9686-95a527cecfa4
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.decision
+    - node.type.document
+    - node.type.recommendation
+    - workflows.workflow.editorial
+  module:
+    - content_moderation
+    - content_translation
+    - node
+    - system
+    - toolbar
+id: editor
+label: 'Editor (documentalist)'
+weight: 5
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access content overview'
+  - 'access toolbar'
+  - 'create content translations'
+  - 'create decision content'
+  - 'create document content'
+  - 'create recommendation content'
+  - 'edit any decision content'
+  - 'edit any document content'
+  - 'edit any recommendation content'
+  - 'translate any entity'
+  - 'update content translations'
+  - 'use editorial transition create_new_draft'
+  - 'use editorial transition submit_for_review'
+  - 'view all revisions'
+  - 'view any unpublished content'
+  - 'view latest version'
+  - 'view own unpublished content'

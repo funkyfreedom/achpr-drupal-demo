@@ -1,0 +1,9 @@
+site:
+  css:
+    theme:
+      css/achpr.css: {}
+  js:
+    js/achpr.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

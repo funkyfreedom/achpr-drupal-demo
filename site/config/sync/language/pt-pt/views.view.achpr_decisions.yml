@@ -1,0 +1,33 @@
+label: 'Decisões sobre comunicações'
+display:
+  default:
+    display_options:
+      title: 'Decisões sobre comunicações'
+      fields:
+        title:
+          label: Título
+        field_comm_numbers:
+          label: Comunicação
+        field_date:
+          label: Data
+        field_countries:
+          label: 'Estado demandado'
+        field_outcome:
+          label: Resultado
+      exposed_form:
+        options:
+          submit_button: Aplicar
+          reset_button_label: Repor
+      empty:
+        area_text_custom:
+          content: 'Nenhum resultado para estes filtros.'
+      filters:
+        field_countries_target_id:
+          expose:
+            label: 'Estado demandado'
+      style:
+        options:
+          caption: 'Decisões sobre comunicações'
+      header:
+        area_text_custom:
+          content: '<p>Cada decisão mostra os seus parágrafos numerados, as decisões que cita e os artigos da Carta que aplica. Uma citação abre o parágrafo citado no mesmo lugar.</p>'

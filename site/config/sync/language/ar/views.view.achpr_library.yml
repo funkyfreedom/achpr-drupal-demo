@@ -1,0 +1,40 @@
+label: المكتبة
+display:
+  default:
+    display_options:
+      title: المكتبة
+      fields:
+        title:
+          label: العنوان
+        field_doc_type:
+          label: النوع
+        field_date:
+          label: التاريخ
+        field_countries:
+          label: البلدان
+      exposed_form:
+        options:
+          submit_button: تطبيق
+          reset_button_label: 'إعادة تعيين'
+      empty:
+        area_text_custom:
+          content: 'لا توجد نتائج مطابقة لهذه المرشحات.'
+      filters:
+        title:
+          expose:
+            label: 'العنوان يتضمن'
+        field_doc_type_target_id:
+          expose:
+            label: النوع
+        field_countries_target_id:
+          expose:
+            label: البلد
+        field_themes_target_id:
+          expose:
+            label: الموضوع
+      style:
+        options:
+          caption: المكتبة
+      header:
+        area_text_custom:
+          content: '<p>عينة من وثائق اللجنة الأفريقية باللغات المتاحة. يأتي البحث بالمرشحات في مرحلة لاحقة.</p>'

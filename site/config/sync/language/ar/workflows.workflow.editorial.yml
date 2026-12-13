@@ -10,8 +10,6 @@ type_settings:
   transitions:
     archive:
       label: أرشفة
-    archived_published:
-      label: استعادة
     create_new_draft:
       label: 'إنشاء مسودة جديدة'
     publish:

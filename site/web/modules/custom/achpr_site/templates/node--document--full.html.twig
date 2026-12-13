@@ -1,0 +1,38 @@
+{#
+  Document page: what it is, which version is shown, a contents list for long texts,
+  the text in its own language and direction, links to the original, and its recommendations.
+#}
+<article{{ attributes.addClass('achpr-doc') }}>
+  <header class="achpr-head">
+    {% if achpr_meta.type %}<p class="achpr-kicker">{{ achpr_meta.type }}</p>{% endif %}
+    <h1{{ title_attributes }}>{{ label }}</h1>
+    <dl class="achpr-meta">
+      {% if achpr_meta.date %}<div><dt>{{ 'Date'|t }}</dt><dd>{{ achpr_meta.date }}</dd></div>{% endif %}
+      {% if achpr_meta.countries %}<div><dt>{{ 'Countries'|t }}</dt><dd>{{ achpr_meta.countries }}</dd></div>{% endif %}
+      {% if achpr_meta.sessions %}<div><dt>{{ 'Session'|t }}</dt><dd>{{ achpr_meta.sessions }}</dd></div>{% endif %}
+      {% if achpr_meta.themes %}<div><dt>{{ 'Themes'|t }}</dt><dd>{{ achpr_meta.themes }}</dd></div>{% endif %}
+    </dl>
+    <p class="achpr-actions">
+      {% if achpr_achpr_url %}<a class="achpr-btn" href="{{ achpr_achpr_url }}" rel="noopener">{{ 'Page on achpr.au.int'|t }}</a>{% endif %}
+      {% for f in achpr_files %}<a class="achpr-btn ghost" href="{{ f.url }}" rel="noopener">{{ 'PDF'|t }} {{ f.label }}</a>{% endfor %}
+    </p>
+    {% if achpr_lang.text %}<p class="achpr-langnote {{ achpr_lang.fallback ? 'fallback' : achpr_lang.kind }}">{{ achpr_lang.text }}</p>{% endif %}
+  </header>
+  <div class="achpr-body{{ achpr_toc ? ' with-toc' : '' }}">
+    {% if achpr_toc %}
+      <nav class="achpr-toc" aria-label="{{ 'Contents'|t }}">
+        <p class="achpr-toc-h">{{ 'Contents'|t }}</p>
+        <ol>{% for h in achpr_toc %}<li class="l{{ h.level }}"><a href="#{{ h.id }}">{{ h.text }}</a></li>{% endfor %}</ol>
+      </nav>
+    {% endif %}
+    <div class="achpr-text" lang="{{ achpr_lang.shown }}" dir="{{ achpr_lang.dir }}">
+      {% if achpr_text['#text'] %}{{ achpr_text }}{% else %}<p class="achpr-empty">{{ 'No readable text yet. Use the page on achpr.au.int.'|t }}</p>{% endif %}
+    </div>
+  </div>
+  {% if achpr_recs %}
+    <section class="achpr-recs">
+      <h2>{{ 'Recommendations in this document'|t }} <small>{{ achpr_recs|length }}</small></h2>
+      <ol>{% for r in achpr_recs %}<li><p>{{ r.text }}</p>{% if r.to %}<p class="to">{{ 'Addressed to'|t }}: {{ r.to }}</p>{% endif %}</li>{% endfor %}</ol>
+    </section>
+  {% endif %}
+</article>

@@ -1,0 +1,40 @@
+label: Biblioteca
+display:
+  default:
+    display_options:
+      title: Biblioteca
+      fields:
+        title:
+          label: Título
+        field_doc_type:
+          label: Tipo
+        field_date:
+          label: Data
+        field_countries:
+          label: Países
+      exposed_form:
+        options:
+          submit_button: Aplicar
+          reset_button_label: Repor
+      empty:
+        area_text_custom:
+          content: 'Nenhum resultado para estes filtros.'
+      filters:
+        title:
+          expose:
+            label: 'Título contém'
+        field_doc_type_target_id:
+          expose:
+            label: Tipo
+        field_countries_target_id:
+          expose:
+            label: País
+        field_themes_target_id:
+          expose:
+            label: Tema
+      style:
+        options:
+          caption: Biblioteca
+      header:
+        area_text_custom:
+          content: '<p>Uma amostra de documentos da Comissão Africana, nas línguas disponíveis. A pesquisa com filtros chega numa etapa seguinte.</p>'

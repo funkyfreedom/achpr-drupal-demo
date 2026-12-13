@@ -1,0 +1,26 @@
+uuid: 3313f54f-130f-4792-b616-416d527f94da
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.document
+    - node.type.recommendation
+    - workflows.workflow.editorial
+  module:
+    - content_moderation
+    - node
+    - system
+id: robot
+label: 'Robot (automatic updates)'
+weight: 4
+is_admin: false
+permissions:
+  - 'access content'
+  - 'create document content'
+  - 'create recommendation content'
+  - 'edit any document content'
+  - 'edit any recommendation content'
+  - 'use editorial transition create_new_draft'
+  - 'use editorial transition submit_for_review'
+  - 'view latest version'
+  - 'view own unpublished content'

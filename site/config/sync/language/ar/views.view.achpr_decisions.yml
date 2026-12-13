@@ -1,0 +1,33 @@
+label: 'القرارات بشأن البلاغات'
+display:
+  default:
+    display_options:
+      title: 'القرارات بشأن البلاغات'
+      fields:
+        title:
+          label: العنوان
+        field_comm_numbers:
+          label: البلاغ
+        field_date:
+          label: التاريخ
+        field_countries:
+          label: 'الدولة المدعى عليها'
+        field_outcome:
+          label: النتيجة
+      exposed_form:
+        options:
+          submit_button: تطبيق
+          reset_button_label: 'إعادة تعيين'
+      empty:
+        area_text_custom:
+          content: 'لا توجد نتائج مطابقة لهذه المرشحات.'
+      filters:
+        field_countries_target_id:
+          expose:
+            label: 'الدولة المدعى عليها'
+      style:
+        options:
+          caption: 'القرارات بشأن البلاغات'
+      header:
+        area_text_custom:
+          content: '<p>يعرض كل قرار فقراته المرقمة والقرارات التي يستشهد بها ومواد الميثاق التي يطبقها. تفتح الإحالة الفقرة المستشهد بها في مكانها.</p>'

@@ -10,10 +10,6 @@ type_settings:
   transitions:
     archive:
       label: Arquivar
-    archived_draft:
-      label: 'Restaurar para rascunho'
-    archived_published:
-      label: Restaurar
     create_new_draft:
       label: 'Criar novo rascunho'
     publish:
