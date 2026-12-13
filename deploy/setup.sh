@@ -20,7 +20,8 @@ if [ "${DB_DRIVER:-mysql}" = "mysql" ]; then
   done
 fi
 
-if $DRUSH status --field=bootstrap 2>/dev/null | grep -q Successful; then
+MARKER=web/sites/default/files/.achpr-installed
+if [ -f "$MARKER" ] && $DRUSH status --field=bootstrap 2>/dev/null | grep -q Successful; then
   echo "== updating an installed site"
   $DRUSH deploy -y
   $DRUSH migrate:import --group=achpr --update
@@ -46,4 +47,5 @@ $DRUSH php:script ../tools/drupal/translate_ui.php
 $DRUSH php:script ../tools/drupal/check_import.php
 $DRUSH cr
 [ "$(id -u)" = 0 ] && id www-data >/dev/null 2>&1 && chown -R www-data:www-data web/sites/default/files ../private-files
+date -u > "$MARKER"
 echo "== setup finished"
