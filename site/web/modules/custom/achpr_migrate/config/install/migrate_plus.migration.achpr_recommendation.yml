@@ -60,6 +60,9 @@ source:
     id:
       type: string
 process:
+  moderation_state:
+    plugin: default_value
+    default_value: published
   title: title
   langcode:
     plugin: default_value

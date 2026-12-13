@@ -75,6 +75,9 @@ source:
     id:
       type: string
 process:
+  moderation_state:
+    plugin: default_value
+    default_value: published
   title: title
   langcode: langcode
   field_source_id: id
