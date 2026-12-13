@@ -15,7 +15,8 @@ Updated 13 December 2026, 12:40 UTC. Read WORKPLAN.md first, then this.
 | Step 4, pages and lists | Done, see below. |
 | Step 5, charts | Done, see below. |
 | Step 6, server | Done. https://drupal-demo.africanstandards.org (password; user achpr, password in private/demo-login.txt). Compose project `achpr-demo` on VPS 2270473. All 26 import checks passed on the server. |
-| Steps 7 to 10 | Not started. Next: step 7, Meilisearch. Phase 2 (steps 11 to 17) is in WORKPLAN.md. |
+| Step 7, search | Done. /search, Meilisearch, facets, language fallback. All 18 search checks pass on the server. |
+| Steps 8 to 10 | Not started. Next: step 8, API drafts and caching. Phase 2 (steps 11 to 17, year 2025) is in WORKPLAN.md. |
 
 ## The Drupal site
 
@@ -55,6 +56,14 @@ Checked with Playwright at 1280px and 390px: all pages 200, no JavaScript errors
 - To deploy new code: push to main, then redeploy. Setup sees the marker `sites/default/files/.achpr-installed` and runs `drush deploy` plus a migration update instead of a reinstall.
 - The workspace cannot reach the demo address (not on its allowed list); check through the Hostinger logs, or the person's browser.
 - Lessons: config exported from a SQLite site must also enable the `mysql` module; the Drupal image has no `mysql` client, so setup clears tables with PHP; never echo command arguments in logs (the admin password leaked once and was changed).
+
+## Search (step 7)
+
+- Search API index `achpr_content` on server `meili` (backend search_api_meilisearch), documents and decisions in every language: 180 items for 130 records. `index_directly` on, so saving or publishing updates search at once.
+- Processor `achpr_search_fields` (in achpr_site) adds flat fields: type, countries, themes, sessions (labels), year, date, text, url, translations, is_default, machine.
+- Page `/search` (`SearchController`) asks Meilisearch directly with `meilisearch/meilisearch-php`, because the search_api_meilisearch module declares no facet support, so the Drupal facets module cannot be used with it. Language rule in the filter: this language, or the original when there is no version in this language.
+- `tools/drupal/check_search.php` reindexes and runs the F5 and F6 tests; setup runs it on every deploy. Server results: 45 hits for "torture", "tortur" and "torure"; French query finds French text; 5 facets; slowest of 5 queries 59 ms.
+- To tune in step 15: French and other stop words (currently "des" counts), facet labels in French (taxonomy terms not translated), "Anchor" debris in some instrument texts.
 
 ## Things learned that the next person needs
 

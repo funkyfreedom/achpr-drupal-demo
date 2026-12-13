@@ -22,7 +22,7 @@ p{margin:0 0 10px}.mute{color:var(--mute)}a{color:var(--g)}
 </style>
 <h1>ACHPR Drupal demo: progress</h1>
 <p class="mute">A feasibility build: can the functions of africanstandards.org run on Drupal? Not an official page of the African Commission.</p>
-<div class="note"><p class="mute" style="margin:0">Last update: <span id="updated">13 December 2026, 13:00 UTC</span></p><p class="now" id="now" style="margin:4px 0 0">Now: step 7, search with Meilisearch.</p></div>
+<div class="note"><p class="mute" style="margin:0">Last update: <span id="updated">13 December 2026, 13:25 UTC</span></p><p class="now" id="now" style="margin:4px 0 0">Now: step 8, drafts through the API, and page caching.</p></div>
 
 <style>
 ol.steps{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
@@ -42,8 +42,8 @@ ol.steps small{display:block;color:var(--mute)}
 <li><span class="st done">Done</span><div>4. Pages and lists<small>Document and decision pages, 4 lists with filters, front page, menu, approval workflow and roles, interface in 4 languages</small></div></li>
 <li><span class="st done">Done</span><div>5. Charts<small>Analysis page: citation map with click-to-read paragraphs, activity by year, both from live data</small></div></li>
 <li><span class="st done">Done</span><div>6. Server deploy<small>drupal-demo.africanstandards.org, password protected, built from the repository by itself</small></div></li>
-<li><span class="st run">Running</span><div>7. Search and filters with Meilisearch</div></li>
-<li><span class="st wait">To do</span><div>8. Writing through the API, page caching</div></li>
+<li><span class="st done">Done</span><div>7. Search and filters with Meilisearch<small>Live search page, 5 filters, in the reader's language, under 60 ms</small></div></li>
+<li><span class="st run">Running</span><div>8. Writing through the API, page caching</div></li>
 <li><span class="st wait">To do</span><div>9. Arabic layout and site basics</div></li>
 <li><span class="st wait">To do</span><div>10. Feasibility report</div></li>
 <li><span class="st wait">Phase 2</span><div>11 to 17. Full year 2025, Commission gold and yellow design, every African Standards page type<small>After the bid; see WORKPLAN.md</small></div></li>
@@ -61,8 +61,8 @@ td:first-child{white-space:nowrap;color:var(--mute);width:48px}td:last-child{wid
 <tr><td>F2</td><td>Import, repeatable with no duplicates</td><td class="st done">Works</td></tr>
 <tr><td>F3</td><td>English and French, with fallback and labels</td><td class="st done">Works</td></tr>
 <tr><td>F4</td><td>Arabic, right-to-left layout</td><td class="st done">Works</td></tr>
-<tr><td>F5</td><td>Search with Meilisearch</td><td class="st wait">To do</td></tr>
-<tr><td>F6</td><td>Filters by type, country, theme, session, year, language</td><td class="st run">Started</td></tr>
+<tr><td>F5</td><td>Search with Meilisearch</td><td class="st done">Works</td></tr>
+<tr><td>F6</td><td>Filters by type, country, theme, session, year, language</td><td class="st done">Works</td></tr>
 <tr><td>F7</td><td>Reading page with side navigation</td><td class="st done">Works</td></tr>
 <tr><td>F8</td><td>Recommendations browser</td><td class="st done">Works</td></tr>
 <tr><td>F9</td><td>Case law analyser: click to see the cited paragraph</td><td class="st done">Works</td></tr>
@@ -81,6 +81,8 @@ ul.log{list-style:none;margin:0;padding:0}ul.log li{padding:10px 0;border-top:1p
 <style>.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.shots img{display:block;width:100%;height:auto}.shots figcaption{padding:8px 12px;font-size:14px;color:var(--mute)}</style>
 <h2>Screens</h2>
 <div class="shots">
+<figure><img src="shots/search-en.jpg" alt="Search results for torture with type and year filters and highlighted words" loading="lazy"><figcaption>Search: 45 results for "torture" in 43 ms, with filters and counts.</figcaption></figure>
+<figure><img src="shots/search-fr.jpg" alt="French search results with machine translation labels" loading="lazy"><figcaption>The same page in French: French versions first, machine translations labelled.</figcaption></figure>
 <figure><img src="shots/citation-map.jpg" alt="Citation map: circles placed by year, one decision selected with its links drawn" loading="lazy"><figcaption>Citation map from live data. Selecting a circle draws its links.</figcaption></figure>
 <figure><img src="shots/citation-read.jpg" alt="The citing paragraph and the cited paragraph shown one above the other" loading="lazy"><figcaption>From the map: the citing paragraph and the paragraph it cites.</figcaption></figure>
 <figure><img src="shots/activity.jpg" alt="Three small bar charts of documents, decisions and recommendations per year" loading="lazy"><figcaption>Activity by year, one chart per count.</figcaption></figure>
@@ -93,6 +95,7 @@ ul.log{list-style:none;margin:0;padding:0}ul.log li{padding:10px 0;border-top:1p
 
 <h2>Log</h2>
 <ul class="log" id="log">
+<li><time>13 Dec, 13:25 UTC</time>Step 7 done. A search page powered by Meilisearch: full text with highlighted words, five filters (type, year, country, theme, session) with counts, in the reader's language, falling back to the original when there is no translation. Unfinished words and typos still find the right documents. On the server the slowest of five test queries took 59 ms. Finding for the bid: the Drupal module for Meilisearch keeps the index up to date but has no support for filters with counts, so the search page asks Meilisearch directly, as African Standards does. The year for phase 2 is 2025.</li>
 <li><time>13 Dec, 13:00 UTC</time>Step 6 done. The demo is live at drupal-demo.africanstandards.org behind a password, with its own HTTPS certificate. The server builds the whole site from the repository by itself: install, settings, sample import, translations; all 26 checks passed there too. Three problems found and fixed on the way, each one a lesson for the real project (database drivers in the saved settings, an install interrupted halfway, a password printed in a log, now changed). Work plan extended with phase 2.</li>
 <li><time>13 Dec, 12:40 UTC</time>Step 5 done. A new Analysis page with two charts read straight from the site's content. The citation map shows the 14 sample decisions and the 77 older decisions they cite, linked by 295 citations; selecting a circle lists its citations, and a click shows the citing paragraph next to the cited one. Activity by year shows documents, decisions and recommendations in three small charts. Tested live: adding a citation changed the chart at once. Each chart also has a table version for screen readers. Finding for the bid: some paragraphs taken from scanned decisions still carry footnote debris, which the text clean-up stage would fix.</li>
 <li><time>13 Dec, 11:35 UTC</time>Step 4 done. Document pages show their language and say when the text is a fallback or a machine translation; Arabic pages keep English fallback text left to right. Decision pages put chips under each paragraph for the decisions and Charter articles it cites, and a click opens the cited paragraph in place. Four lists with filters (library, news, decisions, recommendations), a front page, a menu in four languages, and an approval workflow: the robot can only create drafts, an approver publishes. Checked on desktop and phone with no errors. Two limits noted for later: the title filter searches English only until Meilisearch arrives in step 7, and the theme folds the menu at laptop width.</li>
