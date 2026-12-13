@@ -48,6 +48,7 @@ else
 fi
 $DRUSH php:script ../tools/drupal/build_menu.php
 $DRUSH php:script ../tools/drupal/build_accounts.php
+$DRUSH php:script ../tools/drupal/build_site_basics.php
 $DRUSH php:script ../tools/drupal/translate_ui.php
 $DRUSH php:script ../tools/drupal/check_import.php
 echo "== search index"

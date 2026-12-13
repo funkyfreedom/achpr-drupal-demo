@@ -69,3 +69,10 @@ achpr_site.api_moderate:
     parameters:
       node:
         type: entity:node
+achpr_site.accessibility:
+  path: '/accessibility'
+  defaults:
+    _controller: '\Drupal\achpr_site\Controller\AccessibilityController::page'
+    _title: 'Accessibility statement'
+  requirements:
+    _permission: 'access content'

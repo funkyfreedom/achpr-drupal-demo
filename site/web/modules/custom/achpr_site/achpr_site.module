@@ -34,11 +34,79 @@ function achpr_site_page_top(array &$page_top) {
  * Implements hook_page_attachments(): no indexing, and the site's own styles.
  */
 function achpr_site_page_attachments(array &$attachments) {
-  $attachments['#attached']['html_head'][] = [
-    ['#tag' => 'meta', '#attributes' => ['name' => 'robots', 'content' => 'noindex, nofollow']],
-    'achpr_noindex',
-  ];
+  $head = &$attachments['#attached']['html_head'];
+  $head[] = [['#tag' => 'meta', '#attributes' => ['name' => 'robots', 'content' => 'noindex, nofollow']], 'achpr_noindex'];
   $attachments['#attached']['library'][] = 'achpr_site/site';
+
+  // Icons.
+  $mod = '/' . \Drupal::service('extension.list.module')->getPath('achpr_site') . '/images/';
+  $head[] = [['#tag' => 'link', '#attributes' => ['rel' => 'icon', 'type' => 'image/svg+xml', 'href' => $mod . 'favicon.svg']], 'achpr_icon_svg'];
+  $head[] = [['#tag' => 'link', '#attributes' => ['rel' => 'icon', 'type' => 'image/png', 'sizes' => '32x32', 'href' => $mod . 'favicon-32.png']], 'achpr_icon_png'];
+  $head[] = [['#tag' => 'link', '#attributes' => ['rel' => 'apple-touch-icon', 'href' => $mod . 'apple-touch-icon.png']], 'achpr_icon_apple'];
+  $head[] = [['#tag' => 'meta', '#attributes' => ['name' => 'theme-color', 'content' => '#0b5a2b']], 'achpr_theme_color'];
+
+  // Share tags for X, WhatsApp, LinkedIn and others.
+  $request = \Drupal::request();
+  $route = \Drupal::routeMatch();
+  $site = (string) \Drupal::config('system.site')->get('name');
+  $title = '';
+  $desc = (string) t('Documents, decisions and recommendations of the African Commission on Human and Peoples\' Rights, in four languages. A Drupal demonstration.');
+  $node = $route->getParameter('node');
+  if ($node instanceof NodeInterface) {
+    $node = \Drupal::service('entity.repository')->getTranslationFromContext($node);
+    $title = $node->label();
+    if ($node->hasField('field_excerpt') && ($ex = trim(strip_tags((string) $node->get('field_excerpt')->value)))) {
+      $desc = mb_strimwidth($ex, 0, 200, '…');
+    }
+    elseif ($node->hasField('field_body') && ($tx = trim(preg_replace('/\s+/u', ' ', strip_tags((string) $node->get('field_body')->value))))) {
+      $desc = mb_strimwidth($tx, 0, 200, '…');
+    }
+  }
+  elseif ($route->getRouteObject()) {
+    $t = \Drupal::service('title_resolver')->getTitle($request, $route->getRouteObject());
+    $title = is_array($t) ? (string) \Drupal::service('renderer')->renderInIsolation($t) : (string) $t;
+  }
+  $title = trim(strip_tags($title)) ?: $site;
+  $lang = \Drupal::languageManager()->getCurrentLanguage()->getId();
+  $locale = ['en' => 'en_GB', 'fr' => 'fr_FR', 'pt-pt' => 'pt_PT', 'ar' => 'ar_AR'][$lang] ?? 'en_GB';
+  $image = $request->getSchemeAndHttpHost() . $mod . 'og-image.png';
+  $tags = [
+    'description' => $desc,
+    'og:site_name' => $site, 'og:title' => $title, 'og:description' => $desc, 'og:type' => $node ? 'article' : 'website',
+    'og:url' => $request->getSchemeAndHttpHost() . $request->getRequestUri(), 'og:locale' => $locale,
+    'og:image' => $image, 'og:image:width' => '1200', 'og:image:height' => '630', 'og:image:alt' => (string) t('Documents of the African Commission on Human and Peoples\' Rights. Drupal demonstration.'),
+    'twitter:card' => 'summary_large_image', 'twitter:title' => $title, 'twitter:description' => $desc, 'twitter:image' => $image,
+  ];
+  foreach ($tags as $k => $v) {
+    $attr = str_starts_with($k, 'og:') ? 'property' : 'name';
+    $head[] = [['#tag' => 'meta', '#attributes' => [$attr => $k, 'content' => $v]], 'achpr_meta_' . str_replace(':', '_', $k)];
+  }
+  $attachments['#cache']['contexts'][] = 'url';
+  $attachments['#cache']['contexts'][] = 'languages:language_interface';
+}
+
+/**
+ * Implements hook_page_bottom(): the sticky menu at the bottom of phone screens.
+ */
+function achpr_site_page_bottom(array &$page_bottom) {
+  $links = [
+    ['/library', t('Library'), '<path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 4.5l3.8 1-3.9 15-3.8-1z"/>'],
+    ['/search', t('Search'), '<circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'],
+    ['/decisions', t('Decisions'), '<path d="M12 3l8 4H4zM5 9h2v8H5zM11 9h2v8h-2zM17 9h2v8h-2zM3 19h18v2H3z"/>'],
+    ['/news', t('News'), '<path d="M4 5h13v14H5a1 1 0 01-1-1zM17 9h3v9a1 1 0 01-1 1h-2zM7 8h7v2H7zM7 12h7v2H7z"/>'],
+    ['/analysis', t('Analysis'), '<path d="M4 20V10h3v10zM10.5 20V4h3v16zM17 20v-7h3v7z"/>'],
+  ];
+  $current = \Drupal::service('path.current')->getPath();
+  $items = '';
+  foreach ($links as [$path, $label, $svg]) {
+    $url = \Drupal\Core\Url::fromUserInput($path)->toString();
+    $here = $current === $path ? ' aria-current="page"' : '';
+    $items .= '<a href="' . $url . '"' . $here . '><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . $svg . '</svg><span>' . $label . '</span></a>';
+  }
+  $page_bottom['achpr_bottomnav'] = [
+    '#markup' => \Drupal\Core\Render\Markup::create('<nav class="achpr-bottomnav" aria-label="' . t('Quick links') . '">' . $items . '</nav>'),
+    '#cache' => ['contexts' => ['url.path', 'languages:language_interface']],
+  ];
 }
 
 /**

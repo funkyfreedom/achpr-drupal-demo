@@ -1,0 +1,20 @@
+uuid: d3bf9f8f-b275-48bc-8569-1c11d7fbe536
+langcode: en
+status: true
+dependencies:
+  module:
+    - achpr_site
+  theme:
+    - olivero
+id: olivero_achpr_footer
+theme: olivero
+region: footer_bottom
+weight: 0
+provider: null
+plugin: achpr_footer
+settings:
+  id: achpr_footer
+  label: 'About this site'
+  label_display: '0'
+  provider: achpr_site
+visibility: {  }
