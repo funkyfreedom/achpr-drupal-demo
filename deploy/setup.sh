@@ -23,19 +23,26 @@ fi
 if $DRUSH status --field=bootstrap 2>/dev/null | grep -q Successful; then
   echo "== updating an installed site"
   $DRUSH deploy -y
-  $DRUSH migrate:import --group=achpr --update 2>&1 | tail -3
+  $DRUSH migrate:import --group=achpr --update
 else
-  echo "== fresh install from configuration"
-  $DRUSH site:install --existing-config -y --account-name=admin --account-pass="${ADMIN_PASS:?ADMIN_PASS missing}" --site-mail="${SITE_MAIL:-noreply@africanstandards.org}" 2>&1 | tail -3
+  echo "== fresh install, then load the saved configuration"
+  run() { "$@" >/tmp/step.log 2>&1 || { cat /tmp/step.log; echo "FAILED: $*"; exit 1; }; tail -2 /tmp/step.log; }
+  run $DRUSH site:install standard -y --account-name=admin --account-pass="${ADMIN_PASS:?ADMIN_PASS missing}" --site-mail="${SITE_MAIL:-noreply@africanstandards.org}"
+  # Make the new site the same site as the saved configuration, then import it.
+  UUID=$(grep '^uuid:' ../config/sync/system.site.yml | awk '{print $2}')
+  run $DRUSH config:set system.site uuid "$UUID" -y
+  run $DRUSH php:eval 'foreach (["shortcut","shortcut_set"] as $t) { if (\Drupal::entityTypeManager()->hasDefinition($t)) { $s=\Drupal::entityTypeManager()->getStorage($t); $s->delete($s->loadMultiple()); } } \Drupal::languageManager()->getDefaultLanguage();'
+  run $DRUSH config:import -y
+  run $DRUSH config:import -y
   echo "== importing the sample"
-  $DRUSH migrate:import --group=achpr 2>&1 | tail -3
+  run $DRUSH migrate:import --group=achpr
   echo "== interface translations"
   $DRUSH locale:check >/dev/null 2>&1 || true
-  $DRUSH locale:update 2>&1 | tail -2 || echo "(interface translations not downloaded; the site still works)"
+  $DRUSH locale:update >/tmp/step.log 2>&1 && tail -1 /tmp/step.log || echo "(interface translations not downloaded; the site still works)"
 fi
 $DRUSH php:script ../tools/drupal/build_menu.php
 $DRUSH php:script ../tools/drupal/translate_ui.php
-$DRUSH php:script ../tools/drupal/check_import.php | tail -2
+$DRUSH php:script ../tools/drupal/check_import.php
 $DRUSH cr
 [ "$(id -u)" = 0 ] && id www-data >/dev/null 2>&1 && chown -R www-data:www-data web/sites/default/files ../private-files
 echo "== setup finished"
