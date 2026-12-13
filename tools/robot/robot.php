@@ -155,5 +155,16 @@ check('second visit to a page is served from cache', (bool) preg_match('/x-drupa
 $r = http('GET', "$base/library", $robot, NULL, 'text/html');
 check('signed-in users bypass the visitor cache', !preg_match('/x-drupal-cache:\s*HIT/i', $r['head']), 'no visitor cache for accounts');
 
+// 8. Warm the visitor cache, so the first visitor after an update gets cached pages.
+$warm = ['/', '/library', '/decisions', '/recommendations', '/news', '/analysis', '/accessibility'];
+$n = 0;
+foreach (['', '/fr', '/pt-pt', '/ar'] as $prefix) {
+  foreach ($warm as $path) {
+    $r = http('GET', $base . $prefix . ($path === '/' && $prefix ? '' : $path), NULL, NULL, 'text/html');
+    $n += $r['code'] === 200 ? 1 : 0;
+  }
+}
+check('main pages in four languages warmed in the visitor cache', $n === 4 * count($warm), "$n of " . 4 * count($warm));
+
 print $bad ? "$bad robot checks failed.\n" : "All robot checks passed.\n";
 exit($bad ? 1 : 0);

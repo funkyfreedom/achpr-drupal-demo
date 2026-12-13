@@ -1,12 +1,36 @@
 # HTTPS (automatic certificate) and a password in front of the demo.
+# Cloudflare sits in front of this server (DNS proxied, SSL mode Full).
 {$SITE_DOMAIN} {
 	encode zstd gzip
 	header X-Robots-Tag "noindex, nofollow"
-	basic_auth {
-		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+
+	# Design files (styles, scripts, fonts, icons) are the same as in the public
+	# repository: no password, and long caching so Cloudflare and browsers keep them.
+	@bundles path /sites/default/files/css/* /sites/default/files/js/*
+	@design path_regexp design ^/(core|modules|themes)/.*\.(css|js|woff2|svg|png|jpg|ico|webp)$
+	@icons path /favicon.ico /apple-touch-icon.png
+	handle @bundles {
+		header >Cache-Control "public, max-age=31536000, immutable"
+		reverse_proxy web:80
 	}
-	# The demo password stays here; Drupal must not see it as a Drupal login.
-	reverse_proxy web:80 {
-		header_up -Authorization
+	handle @design {
+		header >Cache-Control "public, max-age=604800"
+		reverse_proxy web:80
+	}
+	handle @icons {
+		header >Cache-Control "public, max-age=604800"
+		reverse_proxy web:80
+	}
+
+	# Everything else (the pages and documents) stays behind the demo password.
+	handle {
+		header >Cache-Control "private, no-cache"
+		basic_auth {
+			{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+		}
+		# The demo password stays here; Drupal must not see it as a Drupal login.
+		reverse_proxy web:80 {
+			header_up -Authorization
+		}
 	}
 }
