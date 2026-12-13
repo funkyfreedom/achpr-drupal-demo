@@ -68,4 +68,6 @@ module:
 theme:
   default_admin: 0
   olivero: 0
+  stable9: 0
+  achpr_theme: 0
 profile: standard

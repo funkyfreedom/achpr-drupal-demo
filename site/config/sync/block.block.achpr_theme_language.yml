@@ -1,0 +1,20 @@
+uuid: c4eb6b75-302c-46e8-9770-8d3c932d8dde
+langcode: en
+status: true
+dependencies:
+  module:
+    - language
+  theme:
+    - achpr_theme
+id: achpr_theme_language
+theme: achpr_theme
+region: language
+weight: 0
+provider: null
+plugin: 'language_block:language_interface'
+settings:
+  id: 'language_block:language_interface'
+  label: language
+  label_display: '0'
+  provider: language
+visibility: {  }

@@ -1,0 +1,20 @@
+uuid: c90414c2-9e5f-4b65-bc04-6bf47f70e374
+langcode: en
+status: true
+dependencies:
+  module:
+    - achpr_site
+  theme:
+    - achpr_theme
+id: achpr_theme_footer
+theme: achpr_theme
+region: footer
+weight: 0
+provider: null
+plugin: achpr_footer
+settings:
+  id: achpr_footer
+  label: footer
+  label_display: '0'
+  provider: achpr_site
+visibility: {  }

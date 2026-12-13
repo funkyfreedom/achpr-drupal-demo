@@ -1,0 +1,18 @@
+uuid: 8eee1f01-d4b0-4127-93a6-586bb8e06fe6
+langcode: en
+status: true
+dependencies:
+  theme:
+    - achpr_theme
+id: achpr_theme_page_title
+theme: achpr_theme
+region: content
+weight: -10
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: page_title
+  label_display: '0'
+  provider: core
+visibility: {  }

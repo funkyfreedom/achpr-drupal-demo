@@ -119,15 +119,17 @@ function _achpr_site_language_note(NodeInterface $node) {
   $note = ['shown' => $shown->getId(), 'dir' => $shown->getDirection(), 'fallback' => FALSE, 'text' => NULL, 'kind' => NULL];
   if ($shown->getId() !== $page->getId()) {
     $note['fallback'] = TRUE;
+    $lower = in_array($page->getId(), ['fr', 'pt-pt'], TRUE);
     $note['text'] = t('This text is not yet available in @page. It is shown in @shown.', [
-      '@page' => $page->getName(),
-      '@shown' => $shown->getName(),
+      '@page' => $lower ? mb_strtolower($page->getName()) : $page->getName(),
+      '@shown' => $lower ? mb_strtolower($shown->getName()) : $shown->getName(),
     ]);
   }
   elseif ($node->hasField('field_translation_kind') && $node->get('field_translation_kind')->value === 'machine') {
     $note['kind'] = 'machine';
+    $orig = $node->getUntranslated()->language()->getName();
     $note['text'] = t('Machine translation, not yet reviewed. The original is in @orig.', [
-      '@orig' => $node->getUntranslated()->language()->getName(),
+      '@orig' => in_array($page->getId(), ['fr', 'pt-pt'], TRUE) ? mb_strtolower($orig) : $orig,
     ]);
   }
   return $note;
@@ -322,4 +324,19 @@ function achpr_site_preprocess_block(array &$variables) {
     $variables['attributes']['class'][] = 'visually-hidden';
   }
   $variables['#cache']['contexts'][] = 'route';
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter(): clearer "All" labels in list filters.
+ */
+function achpr_site_form_views_exposed_form_alter(array &$form, $form_state) {
+  $labels = [
+    'doc_type' => t('All types'), 'countries' => t('All countries'), 'themes' => t('All themes'),
+    'addressees' => t('All addressees'),
+  ];
+  foreach ($labels as $key => $label) {
+    if (isset($form[$key]['#options']['All'])) {
+      $form[$key]['#options']['All'] = $label;
+    }
+  }
 }

@@ -1,0 +1,20 @@
+uuid: d960f27f-82aa-4759-8da6-bb27e74d3314
+langcode: en
+status: true
+dependencies:
+  theme:
+    - achpr_theme
+id: achpr_theme_local_tasks
+theme: achpr_theme
+region: content
+weight: -9
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: local_tasks
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

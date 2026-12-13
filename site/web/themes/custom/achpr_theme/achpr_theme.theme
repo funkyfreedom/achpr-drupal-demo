@@ -1,0 +1,36 @@
+<?php
+
+/**
+ * @file
+ * ACHPR demo theme.
+ */
+
+/**
+ * Implements hook_preprocess_links__language_block(): short language codes.
+ */
+function achpr_theme_preprocess_links__language_block(array &$variables) {
+  $codes = ['en' => 'EN', 'fr' => 'FR', 'pt-pt' => 'PT', 'ar' => 'ع'];
+  $current = \Drupal::languageManager()->getCurrentLanguage()->getId();
+  foreach ($variables['links'] as $lc => &$link) {
+    if (!isset($codes[$lc])) {
+      continue;
+    }
+    $name = $link['link']['#title'] ?? $lc;
+    $link['link']['#title'] = $codes[$lc];
+    $link['link']['#options']['attributes']['title'] = is_string($name) ? $name : (string) $name;
+    $link['link']['#options']['attributes']['lang'] = $lc;
+    $link['link']['#options']['attributes']['hreflang'] = $lc;
+    if ($lc === $current) {
+      $link['attributes']->addClass('is-active');
+      $link['link']['#options']['attributes']['aria-current'] = 'true';
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_page(): site name for the header.
+ */
+function achpr_theme_preprocess_page(array &$variables) {
+  $variables['site_name'] = \Drupal::config('system.site')->get('name');
+  $variables['#cache']['contexts'][] = 'languages:language_interface';
+}

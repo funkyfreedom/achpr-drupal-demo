@@ -1,4 +1,4 @@
-uuid: 02947dd0-0c61-489d-9fa4-131dfcac837e
+uuid: 60e4e6f9-0698-4b46-a3c3-657cc8b03c45
 langcode: en
 status: true
 dependencies:
@@ -48,7 +48,7 @@ display:
           type: datetime_custom
           settings:
             timezone_override: ''
-            date_format: Y-m-d
+            date_format: 'j M Y'
         title:
           id: title
           table: node_field_data

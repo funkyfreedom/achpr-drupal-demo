@@ -1,0 +1,20 @@
+uuid: e10e8f86-8e1f-4ec3-af8e-3535917dddd7
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - achpr_theme
+id: achpr_theme_messages
+theme: achpr_theme
+region: highlighted
+weight: 0
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: messages
+  label_display: '0'
+  provider: system
+visibility: {  }

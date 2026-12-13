@@ -1,0 +1,19 @@
+name: ACHPR demo
+type: theme
+description: 'Green and gold theme for the African Commission documents demo. Plain markup from Stable 9, all styling here.'
+core_version_requirement: ^11
+base theme: stable9
+logo: logo.svg
+libraries:
+  - achpr_theme/global
+regions:
+  header: Header
+  primary_menu: 'Main menu'
+  language: 'Language switcher'
+  breadcrumb: Breadcrumb
+  highlighted: Highlighted
+  help: Help
+  content: Content
+  footer: Footer
+  page_top: 'Page top'
+  page_bottom: 'Page bottom'

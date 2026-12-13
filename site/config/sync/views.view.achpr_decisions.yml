@@ -1,4 +1,4 @@
-uuid: 6c5f5d5c-0213-4df0-b9a4-f1e3e53a6aab
+uuid: 7b3a35e0-5c7c-4638-be16-b4a7540d735c
 langcode: en
 status: true
 dependencies:
@@ -71,7 +71,7 @@ display:
           type: datetime_custom
           settings:
             timezone_override: ''
-            date_format: Y-m-d
+            date_format: 'j M Y'
         field_countries:
           id: field_countries
           table: node__field_countries

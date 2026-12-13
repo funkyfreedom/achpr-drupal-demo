@@ -1,4 +1,4 @@
-uuid: 3fe33aec-196a-4e23-b4c4-6a916e1fe232
+uuid: b730a7db-f4df-4be0-81a8-e693b1b3942f
 langcode: en
 status: true
 dependencies:
@@ -75,7 +75,7 @@ display:
           type: datetime_custom
           settings:
             timezone_override: ''
-            date_format: Y-m-d
+            date_format: 'j M Y'
         field_countries:
           id: field_countries
           table: node__field_countries
@@ -256,7 +256,7 @@ display:
           field: area_text_custom
           plugin_id: text_custom
           empty: true
-          content: '<p>A sample of documents from the African Commission, in the languages available. Search with filters comes in a later step.</p>'
+          content: '<p>A sample of documents from the African Commission, in the languages available. To search inside the texts, use Search.</p>'
       rendering_language: null
       display_extenders: {  }
     cache_metadata:

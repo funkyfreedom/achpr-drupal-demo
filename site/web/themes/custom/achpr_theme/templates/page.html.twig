@@ -1,0 +1,39 @@
+{#
+  Page layout: sticky header (brand, main menu, language, search), then the
+  page. The front page draws its own full-width hero inside the content.
+#}
+<header class="mast" role="banner">
+  <div class="wrap">
+    <a class="brand" href="{{ path('<front>') }}" rel="home">
+      <img src="{{ base_path ~ directory }}/logo.svg" alt="" width="34" height="34">
+      <span><b>{{ site_name }}</b><small>{{ 'A Drupal demonstration for a public documentation website'|t }}</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="bars" aria-hidden="true"></span><span class="visually-hidden">{{ 'Menu'|t }}</span></button>
+    <div class="nav-wrap" id="main-nav">
+      {{ page.primary_menu }}
+      <div class="tools">
+        <a class="search-btn" href="{{ path('achpr_site.search') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>{{ 'Search'|t }}</span></a>
+        {{ page.language }}
+      </div>
+    </div>
+  </div>
+</header>
+{{ page.header }}
+<main id="main-content" tabindex="-1" class="{{ is_front ? 'is-front' : 'page' }}">
+  {% if not is_front %}
+    <div class="wrap page-head">
+      {{ page.breadcrumb }}
+    </div>
+  {% endif %}
+  {% if page.highlighted %}<div class="wrap">{{ page.highlighted }}</div>{% endif %}
+  {% if page.help %}<div class="wrap">{{ page.help }}</div>{% endif %}
+  <div class="{{ is_front ? 'front' : 'wrap content' }}">
+    {{ page.content }}
+  </div>
+</main>
+<footer class="foot" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-brand"><img src="{{ base_path ~ directory }}/logo.svg" alt="" width="30" height="30"><b>{{ site_name }}</b></div>
+    {{ page.footer }}
+  </div>
+</footer>

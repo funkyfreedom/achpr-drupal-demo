@@ -37,4 +37,4 @@ display:
           caption: Bibliothèque
       header:
         area_text_custom:
-          content: '<p>Un échantillon de documents de la Commission africaine, dans les langues disponibles. La recherche avec filtres viendra dans une étape suivante.</p>'
+          content: '<p>Un échantillon de documents de la Commission africaine, dans les langues disponibles. Pour chercher dans les textes, utilisez la Recherche.</p>'

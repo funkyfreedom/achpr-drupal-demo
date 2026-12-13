@@ -1,0 +1,11 @@
+global:
+  css:
+    base:
+      css/fonts.css: {}
+    theme:
+      css/theme.css: {}
+  js:
+    js/theme.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

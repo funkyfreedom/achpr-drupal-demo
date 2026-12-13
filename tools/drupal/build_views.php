@@ -41,7 +41,7 @@ function f_ref($name, $label, $link = FALSE) {
 
 function f_date($label) {
   return f_field('node__field_date', 'field_date', $label, [
-    'type' => 'datetime_custom', 'settings' => ['date_format' => 'Y-m-d', 'timezone_override' => ''],
+    'type' => 'datetime_custom', 'settings' => ['date_format' => 'j M Y', 'timezone_override' => ''],
   ]);
 }
 
@@ -128,7 +128,7 @@ make_view('achpr_library', 'Library', 'document', 'library', [
   'field_doc_type_target_id' => x_term('field_doc_type', 'doc_type', t('Type')),
   'field_countries_target_id' => x_term('field_countries', 'country', t('Country')),
   'field_themes_target_id' => x_term('field_themes', 'theme', t('Theme')),
-], TRUE, '<p>' . t('A sample of documents from the African Commission, in the languages available. Search with filters comes in a later step.') . '</p>');
+], TRUE, '<p>' . t('A sample of documents from the African Commission, in the languages available. To search inside the texts, use Search.') . '</p>');
 
 // News: press releases, communiqués, statements and media advisories.
 $news_types = [];

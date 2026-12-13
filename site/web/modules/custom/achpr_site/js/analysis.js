@@ -28,7 +28,7 @@
 
   /* ---------------- Citation map ---------------- */
   function drawMap(box, panel, data) {
-    const W = 1000, H = 440, M = { l: 30, r: 30, t: 16, b: 44 };
+    const W = 1000, H = 380, M = { l: 30, r: 30, t: 28, b: 44 };
     const nodes = data.nodes, edges = data.edges;
     const years = nodes.map((n) => n.year);
     const y0 = Math.min(...years) - 1, y1 = Math.max(...years) + 1;
@@ -144,6 +144,12 @@
       g.addEventListener('blur', () => { hideTip(); light(selected); });
       g.addEventListener('click', () => openPanel(n));
       g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPanel(n); } });
+    });
+    // Name the three most cited decisions on the map itself.
+    const lg = el('g', { class: 'labels', 'aria-hidden': 'true' }, svg);
+    [...nodes].sort((a, b) => b.citedBy - a.citedBy).slice(0, 3).forEach((n) => {
+      const t = el('text', { x: n.x, y: n.y - n.r - 7, 'text-anchor': 'middle' }, lg);
+      t.textContent = String(n.number || '').split(',')[0].trim();
     });
     panel.innerHTML = `<p class="vp-m">${esc(L('pick'))}</p>`;
     // Start with the most cited decision of the sample open.

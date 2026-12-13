@@ -1,0 +1,20 @@
+uuid: e33d901a-1441-44b9-aa94-b3a853a0841d
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - achpr_theme
+id: achpr_theme_breadcrumbs
+theme: achpr_theme
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

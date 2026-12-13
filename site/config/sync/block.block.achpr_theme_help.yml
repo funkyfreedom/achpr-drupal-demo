@@ -1,0 +1,20 @@
+uuid: 0468d149-89b3-47cd-9c1b-b1208e48e0d8
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - achpr_theme
+id: achpr_theme_help
+theme: achpr_theme
+region: help
+weight: 0
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: help
+  label_display: '0'
+  provider: help
+visibility: {  }
