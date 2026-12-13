@@ -69,7 +69,10 @@ function x_text($table, $field, $label, $id = 'q') {
 /** Builds and saves one view with a page display at $path. */
 function make_view($id, $label, $bundle, $path, array $fields, array $filters, $sort_date = TRUE, $header = '') {
   global $lang_render;
+  // Keep the view's uuid so config import on the server sees an update, not delete + create.
+  $uuid = NULL;
   if ($old = View::load($id)) {
+    $uuid = $old->uuid();
     $old->delete();
   }
   $base_filters = [
@@ -110,7 +113,7 @@ function make_view($id, $label, $bundle, $path, array $fields, array $filters, $
     'id' => 'page_1', 'display_plugin' => 'page', 'display_title' => 'Page', 'position' => 1,
     'display_options' => ['path' => $path, 'display_extenders' => []],
   ];
-  $view = View::create([
+  $view = View::create(($uuid ? ['uuid' => $uuid] : []) + [
     'id' => $id, 'label' => $label, 'module' => 'views', 'base_table' => 'node_field_data', 'base_field' => 'nid',
     'display' => ['default' => $default, 'page_1' => $page], 'status' => TRUE, 'langcode' => 'en',
   ]);

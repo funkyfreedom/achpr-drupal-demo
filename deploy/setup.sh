@@ -23,6 +23,7 @@ fi
 MARKER=web/sites/default/files/.achpr-installed
 if [ -f "$MARKER" ] && $DRUSH status --field=bootstrap 2>/dev/null | grep -q Successful; then
   echo "== updating an installed site"
+  $DRUSH php:script ../tools/drupal/align_uuids.php
   $DRUSH deploy -y
   $DRUSH migrate:import --group=achpr --update
 else
