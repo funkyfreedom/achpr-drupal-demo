@@ -27,7 +27,11 @@ if [ -f "$MARKER" ] && $DRUSH status --field=bootstrap 2>/dev/null | grep -q Suc
   $DRUSH migrate:import --group=achpr --update
 else
   echo "== fresh install, then load the saved configuration"
-  run() { "$@" >/tmp/step.log 2>&1 || { cat /tmp/step.log; echo "FAILED: $*"; exit 1; }; tail -2 /tmp/step.log; }
+  run() { "$@" >/tmp/step.log 2>&1 || { cat /tmp/step.log; echo "FAILED: $2"; exit 1; }; tail -2 /tmp/step.log; }
+  if [ "${DB_DRIVER:-mysql}" = "mysql" ]; then
+    # Clear tables left by an unfinished install (the image has no mysql client).
+    php -r '$p=new PDO("mysql:host=".getenv("DB_HOST").";dbname=".getenv("DB_NAME"),getenv("DB_USER"),getenv("DB_PASSWORD")); $p->exec("SET FOREIGN_KEY_CHECKS=0"); foreach($p->query("SHOW TABLES")->fetchAll(PDO::FETCH_COLUMN) as $t){$p->exec("DROP TABLE `$t`");} echo "tables cleared\n";'
+  fi
   run $DRUSH site:install standard -y --account-name=admin --account-pass="${ADMIN_PASS:?ADMIN_PASS missing}" --site-mail="${SITE_MAIL:-noreply@africanstandards.org}"
   # Make the new site the same site as the saved configuration, then import it.
   UUID=$(grep '^uuid:' config/sync/system.site.yml | awk '{print $2}')
