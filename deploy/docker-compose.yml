@@ -1,0 +1,89 @@
+# ACHPR Drupal demo on one server. Images are ready-made; the code comes from
+# the repository at start-up. Secrets come from the project's environment.
+name: achpr-demo
+services:
+  code:
+    image: alpine/git:latest
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        if [ -d /src/.git ]; then
+          cd /src && git fetch -q origin main && git reset -q --hard origin/main
+        else
+          git clone -q https://github.com/funkyfreedom/achpr-drupal-demo.git /tmp/c && cp -a /tmp/c/. /src/
+        fi
+        cd /src && git log --oneline -1
+    volumes: [src:/src]
+    restart: "no"
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: drupal
+      MARIADB_USER: drupal
+      MARIADB_PASSWORD: ${DB_PASSWORD:?}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes: [db:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+    restart: unless-stopped
+
+  search:
+    image: getmeili/meilisearch:v1.12
+    environment:
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:?}
+      MEILI_ENV: production
+      MEILI_NO_ANALYTICS: "true"
+    volumes: [meili:/meili_data]
+    restart: unless-stopped
+
+  setup:
+    image: drupal:11-php8.3-apache
+    depends_on:
+      code: {condition: service_completed_successfully}
+      db: {condition: service_healthy}
+    environment: &drupal_env
+      DB_HOST: db
+      DB_NAME: drupal
+      DB_USER: drupal
+      DB_PASSWORD: ${DB_PASSWORD:?}
+      DRUPAL_HASH_SALT: ${DRUPAL_HASH_SALT:?}
+      ADMIN_PASS: ${ADMIN_PASS:?}
+      SITE_DOMAIN: ${SITE_DOMAIN:?}
+      MEILI_HOST: http://search:7700
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:?}
+      PHP_MEMORY_LIMIT: 512M
+    entrypoint: ["/bin/sh", "-c", "echo 'memory_limit=512M' > /usr/local/etc/php/conf.d/zz-demo.ini && sh /src/deploy/setup.sh"]
+    volumes: [src:/src]
+    restart: "no"
+
+  web:
+    image: drupal:11-php8.3-apache
+    depends_on:
+      setup: {condition: service_completed_successfully}
+    environment: *drupal_env
+    entrypoint: ["/bin/sh", "-c", "echo 'memory_limit=256M' > /usr/local/etc/php/conf.d/zz-demo.ini && rm -rf /var/www/html && ln -s /src/site/web /var/www/html && exec apache2-foreground"]
+    volumes: [src:/src]
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    depends_on: [web]
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?}
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER:?}
+      BASIC_AUTH_HASH_B64: ${BASIC_AUTH_HASH_B64:?}
+    entrypoint: ["/bin/sh", "-c", "export BASIC_AUTH_HASH=$$(echo \"$$BASIC_AUTH_HASH_B64\" | base64 -d) && exec caddy run --config /src/deploy/Caddyfile --adapter caddyfile"]
+    volumes: [src:/src:ro, caddy_data:/data, caddy_config:/config]
+    restart: unless-stopped
+
+volumes:
+  src:
+  db:
+  meili:
+  caddy_data:
+  caddy_config:

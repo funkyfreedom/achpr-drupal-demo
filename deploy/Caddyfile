@@ -1,0 +1,9 @@
+# HTTPS (automatic certificate) and a password in front of the demo.
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	header X-Robots-Tag "noindex, nofollow"
+	basic_auth {
+		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+	}
+	reverse_proxy web:80
+}
