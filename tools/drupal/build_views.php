@@ -171,25 +171,7 @@ make_view('achpr_recommendations', 'Recommendations', 'recommendation', 'recomme
   'field_themes_target_id' => x_term('field_themes', 'theme', t('Theme')),
 ], FALSE, '<p>' . t('Every recommendation the Commission made in the sample documents, with who it is addressed to. Each links back to its source document.') . '</p>');
 
-// Main menu, with titles in the four languages.
-$menu = [
-  ['/library', 'Library', 'Bibliothèque', 'Biblioteca', 'المكتبة'],
-  ['/decisions', 'Decisions', 'Décisions', 'Decisões', 'القرارات'],
-  ['/recommendations', 'Recommendations', 'Recommandations', 'Recomendações', 'التوصيات'],
-  ['/news', 'News', 'Actualités', 'Notícias', 'الأخبار'],
-  ['/analysis', 'Analysis', 'Analyse', 'Análise', 'التحليل'],
-];
-foreach (\Drupal::entityTypeManager()->getStorage('menu_link_content')->loadByProperties(['menu_name' => 'main']) as $old) {
-  $old->delete();
-}
-foreach ($menu as $w => [$path, $en, $fr, $pt, $ar]) {
-  $link = MenuLinkContent::create(['title' => $en, 'link' => ['uri' => 'internal:' . $path], 'menu_name' => 'main', 'weight' => $w, 'langcode' => 'en']);
-  $link->save();
-  foreach (['fr' => $fr, 'pt-pt' => $pt, 'ar' => $ar] as $lc => $tr) {
-    $link->addTranslation($lc, ['title' => $tr, 'link' => ['uri' => 'internal:' . $path]])->save();
-  }
-}
-print "menu: " . count($menu) . " links in 4 languages\n";
+require __DIR__ . '/build_menu.php';
 
 // Front page.
 \Drupal::configFactory()->getEditable('system.site')->set('page.front', '/home')->set('name', 'African Commission documents (demo)')->save();
