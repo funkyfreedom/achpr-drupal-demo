@@ -229,3 +229,16 @@ main td[headers*=countries],main td.views-field-field-countries{min-width:140px}
 .achpr-text p,.achpr-text li,.achpr-recs li,.achpr-text h2,.achpr-text h3{max-width:72ch}
 .achpr-text{line-height:1.7}
 .tile .ic svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+/* Home: activity by year */
+.act-card{margin-top:34px;background:#fff;border:1px solid var(--line,#e3e8e4);border-radius:16px;padding:22px 22px 14px}
+.act-card .band-head{margin-bottom:4px}
+.act-note{margin:0 0 10px;color:#5b665f;font-size:14px}
+.act-one{margin-top:8px}
+.act-h{margin:0;font-weight:600;font-size:14.5px;color:#14301c}
+.act-h span{color:#5b665f;font-weight:500;margin-inline-start:6px}
+.act-svg{display:block;width:100%;height:auto}
+.act-svg .bar{fill:#13702a}
+.act-svg .bar:hover{fill:#0D5919}
+.act-svg .base{stroke:#c9d2cc;stroke-width:1}
+.act-svg .val{font:600 12px Inter,system-ui,sans-serif;fill:#14211a}
+.act-svg .yr{font:500 12px Inter,system-ui,sans-serif;fill:#5b665f}

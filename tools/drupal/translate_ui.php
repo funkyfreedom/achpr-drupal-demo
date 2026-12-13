@@ -10,6 +10,10 @@
  */
 
 $T = [
+  'Activity' => ['fr' => 'Activité', 'pt-pt' => 'Atividade', 'ar' => 'النشاط'],
+  'Year by year' => ['fr' => 'Année par année', 'pt-pt' => 'Ano a ano', 'ar' => 'سنة بسنة'],
+  'Full charts' => ['fr' => 'Graphiques complets', 'pt-pt' => 'Gráficos completos', 'ar' => 'الرسوم الكاملة'],
+  '@first to @last, in this demonstration sample. Each chart has its own scale.' => ['fr' => 'De @first à @last, dans cet échantillon de démonstration. Chaque graphique a sa propre échelle.', 'pt-pt' => 'De @first a @last, nesta amostra de demonstração. Cada gráfico tem a sua própria escala.', 'ar' => 'من @first إلى @last، في عينة العرض هذه. لكل رسم مقياسه الخاص.'],
   'Demonstration for the African Commission' => ['fr' => 'Démonstration pour la Commission africaine', 'pt-pt' => 'Demonstração para a Comissão Africana', 'ar' => 'عرض تجريبي للجنة الأفريقية'],
   'The record of the African Commission, open to everyone' => ['fr' => 'Les textes de la Commission africaine, ouverts à tous', 'pt-pt' => 'O acervo da Comissão Africana, aberto a todos', 'ar' => 'سجل اللجنة الأفريقية، متاح للجميع'],
   'Resolutions, decisions, reports and recommendations, searchable in four languages, with each decision linked to the decisions and Charter articles it cites.' => ['fr' => 'Résolutions, décisions, rapports et recommandations, consultables en quatre langues, chaque décision étant reliée aux décisions et aux articles de la Charte qu\'elle cite.', 'pt-pt' => 'Resoluções, decisões, relatórios e recomendações, pesquisáveis em quatro línguas, cada decisão ligada às decisões e aos artigos da Carta que cita.', 'ar' => 'القرارات والتقارير والتوصيات، قابلة للبحث بأربع لغات، مع ربط كل قرار بالقرارات ومواد الميثاق التي يستشهد بها.'],

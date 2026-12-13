@@ -81,7 +81,8 @@ class HomeController extends ControllerBase {
 
     $html .= '<section class="band paper"><div class="wrap split"><div>'
       . '<div class="band-head"><div><span class="kicker">' . $this->t('Library') . '</span><h2>' . $this->t('Latest documents') . '</h2></div><a href="' . $u('/library') . '">' . $this->t('All documents') . ' →</a></div>'
-      . '<ul class="list">' . $this->latest(self::NEWS, TRUE) . '</ul></div><div>'
+      . '<ul class="list">' . $this->latest(self::NEWS, TRUE) . '</ul>'
+      . $this->activityCard($u) . '</div><div>'
       . '<div class="callout"><span class="kicker" style="color:var(--gold2)">' . $this->t('Case law at a glance') . '</span><h3>' . $this->t('How the decisions cite each other') . '</h3>'
       . '<p>' . $this->t('Every citation between decisions is linked. Select a decision to see what it relies on, and read the cited paragraph in place.') . '</p>'
       . '<div class="nums"><div><b>' . $decisions . '</b><span>' . $this->t('decisions') . '</span></div><div><b>' . $citations . '</b><span>' . $this->t('citations') . '</span></div></div>'
@@ -94,6 +95,42 @@ class HomeController extends ControllerBase {
       '#markup' => Markup::create($html),
       '#cache' => ['tags' => ['node_list'], 'contexts' => ['languages:language_interface', 'languages:language_content']],
     ];
+  }
+
+  /**
+   * Activity by year, drawn on the server as small bar charts (no script).
+   */
+  protected function activityCard(callable $u): string {
+    $rows = (new AnalysisController())->activityData();
+    $last = $rows ? max(array_column($rows, 'year')) : (int) date('Y');
+    $first = $last - 9;
+    $by = array_column($rows, NULL, 'year');
+    $years = range($first, $last);
+    $charts = '';
+    foreach (['documents' => $this->t('Documents'), 'recommendations' => $this->t('Recommendations')] as $key => $label) {
+      $vals = array_map(fn($y) => (int) ($by[$y][$key] ?? 0), $years);
+      $max = max(1, max($vals));
+      $W = 560; $H = 120; $l = 6; $r = 6; $t = 22; $b = 22;
+      $bw = ($W - $l - $r) / count($years); $gap = 8;
+      $desc = implode(', ', array_map(fn($y, $v) => "$y: $v", $years, $vals));
+      $svg = '<svg viewBox="0 0 ' . $W . ' ' . $H . '" class="act-svg" dir="ltr" role="img" aria-label="' . Html::escape($label . ' — ' . $desc) . '">';
+      $svg .= '<line x1="' . $l . '" x2="' . ($W - $r) . '" y1="' . ($H - $b) . '" y2="' . ($H - $b) . '" class="base"/>';
+      foreach ($years as $i => $y) {
+        $v = $vals[$i];
+        $x = $l + $i * $bw + $gap / 2; $w = $bw - $gap;
+        if ($v > 0) {
+          $h = max(2, ($v / $max) * ($H - $t - $b)); $yy = $H - $b - $h; $rr = min(4, $w / 2, $h);
+          $svg .= '<path class="bar" d="M' . round($x, 1) . ',' . ($H - $b) . 'V' . round($yy + $rr, 1) . 'Q' . round($x, 1) . ',' . round($yy, 1) . ' ' . round($x + $rr, 1) . ',' . round($yy, 1) . 'H' . round($x + $w - $rr, 1) . 'Q' . round($x + $w, 1) . ',' . round($yy, 1) . ' ' . round($x + $w, 1) . ',' . round($yy + $rr, 1) . 'V' . ($H - $b) . 'Z"><title>' . $y . ': ' . $v . '</title></path>';
+          $svg .= '<text class="val" x="' . round($x + $w / 2, 1) . '" y="' . round($yy - 5, 1) . '" text-anchor="middle">' . $v . '</text>';
+        }
+        $svg .= '<text class="yr" x="' . round($x + $w / 2, 1) . '" y="' . ($H - 6) . '" text-anchor="middle">' . ($i % 3 === 0 ? $y : '') . '</text>';
+      }
+      $svg .= '</svg>';
+      $charts .= '<div class="act-one"><p class="act-h">' . $label . ' <span>' . array_sum($vals) . '</span></p>' . $svg . '</div>';
+    }
+    return '<div class="act-card"><div class="band-head"><div><span class="kicker">' . $this->t('Activity') . '</span><h2>' . $this->t('Year by year') . '</h2></div><a href="' . $u('/analysis') . '">' . $this->t('Full charts') . ' →</a></div>'
+      . '<p class="act-note">' . $this->t('@first to @last, in this demonstration sample. Each chart has its own scale.', ['@first' => $first, '@last' => $last]) . '</p>'
+      . $charts . '</div>';
   }
 
 }
