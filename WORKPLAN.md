@@ -86,56 +86,92 @@ Everything that defines the site lives in the repository. The server can be wipe
 | F14 | Page caching | Pages for visitors who are not logged in come from Cloudflare's cache; publishing clears them |
 | F15 | Basics every site needs | Mobile layout with one-line header, accessibility statement in the footer, share image and tags, favicon |
 
-Not in this demo: the SharePoint robot itself, the digital assistant, Portuguese content, design work, the full archive. Section 8 says how each connects later.
+Not in phase 1: the SharePoint robot itself, the digital assistant, Portuguese content, the full archive. Design work, a full calendar year and every page type of African Standards come in phase 2 (steps 11 to 17). Section 8 says how the rest connects later.
 
 ## 6. Steps
 
-Each step ends with something that can be checked. Do them in order; steps marked (parallel) can overlap.
+Two phases. **Phase 1** proves feasibility on a 116-document sample and feeds the bid. **Phase 2** turns the demo into a full working year with every page type of African Standards and its own design, to show the Commission. Each step ends with something that can be checked. Do them in order.
 
-**Step 0. Repository and server (Daniel, 10 minutes)**
-- Create `funkyfreedom/achpr-drupal-demo` on GitHub and attach it to the session. Decide public or private (see section 9).
-- Approve setting up the server: Ubuntu 24.04 with Docker, a European data centre.
+### Phase 1: feasibility (for the bid)
 
-**Step 1. Drupal skeleton in the workspace**
-- `composer create-project drupal/recommended-project`, add the modules, install with SQLite, enable English, French, Arabic.
-- Check: `drush status` reports a working site; home page returns 200 from PHP's built-in server.
-
-**Step 2. Content model as configuration (F1)**
-- Build types, fields and vocabularies, export to `config/sync`.
-- Decisions: paragraphs stay inside the body HTML with their ids (`p1`, `p2`...). Citations and Charter references are their own small content type, so Views and the charts can count them.
-- Check: a fresh install plus `drush config:import` recreates the model with no errors.
-
-**Step 3. Import (F2, F3 content side)**
-- Migrations for vocabularies, instruments, documents with translations, recommendations, decisions, citations.
-- Check: counts equal the sample (116, 138, 14, 295, 7); second run reports 0 changes; 56 documents have French.
-
-**Step 4. Pages and lists (F7, F8, F9, F12)**
-- Views for the library, recommendations, decisions, news; templates for document and decision pages; workflow with Draft and Published; roles.
-- Check: screenshots of each page type in English and French, desktop and phone.
-
-**Step 5. Charts (F10, F11) (parallel with 4)**
-- Move the chart code from `africanstandards/app.js` into the two modules, fed by JSON that Drupal produces.
-- Check: charts render; numbers on the chart equal a database count.
+- **Step 0. Repository and server.** Done.
+- **Step 1. Drupal skeleton.** Done.
+- **Step 2. Content model as configuration (F1).** Done.
+- **Step 3. Import (F2, F3 content side).** Done. 26 checks pass; a second run creates nothing.
+- **Step 4. Pages and lists (F7, F8, F9, F12).** Done. Document and decision pages, citation preview, library, news, decisions, recommendations, front page, workflow and roles.
+- **Step 5. Charts (F10, F11).** Done. Analysis page: citation map and activity by year, from live data.
 
 **Step 6. Server deploy**
-- Set up the server through the Hostinger connector, deploy the compose project, point a Cloudflare address at it with HTTPS, password and "noindex".
-- Check: the address loads the site; `init` finished without error; the four containers are healthy.
+- Repository made public for the demo period. Compose project `achpr-demo` on the Hostinger server: code, database (MariaDB), search (Meilisearch), setup, web (Drupal), Caddy (HTTPS and password).
+- Address `drupal-demo.africanstandards.org` (DNS record added, not proxied).
+- Check: the address asks for the password, then loads the site; setup log ends with "All import checks passed".
 
-**Step 7. Search and facets on the server (F5, F6)**
-- Connect search_api to Meilisearch, one index per language, facets on the library.
-- Check: the queries in F5 and F6, timed.
+**Step 7. Search and facets (F5, F6)**
+- search_api with Meilisearch, one index per language, facets on the library (type, country, theme, session, year, language).
+- Check: the test queries in F5 and F6, timed; a French search finds French text.
 
 **Step 8. API write and caching (F13, F14)**
 - Script that creates a draft with a translation through JSON:API with the robot account.
-- Cloudflare cache rule for visitors, purge on publish.
-- Check: the draft appears for the Approver; response headers show a cache hit on the second visit.
+- Page caching for visitors, cleared on publish.
+- Check: the draft appears for the Approver and is invisible to visitors; the second visit shows a cache hit.
 
-**Step 9. Basics and Arabic (F4, F15)**
+**Step 9. Site basics and Arabic (F4, F15)**
+- Accessibility statement in the footer, share image and tags, favicon, phone layout checks, Arabic pages checked by eye.
 
-**Step 10. Feasibility report**
-- One page: each function F1 to F15 as works, works with limits, or blocked, with the reason and the effort to finish. This page goes into the bid's methodology section.
+**Step 10. Feasibility report (by 16 December)**
+- One page: F1 to F15 as works, works with limits, or blocked, with the reason and the effort to finish. Goes into the bid's methodology section.
 
-**Realistic pace:** steps 1 to 3 today. Steps 4 to 7 tomorrow. Steps 8 to 10 on the third day. The bid deadline is 20 December, so the demo should stop by 16 December whatever its state, and the report is written from what exists.
+### Phase 2: the full demo (after the bid is in)
+
+**Step 11. One full calendar year of documents**
+- Proposed year: **2025** (292 documents in African Standards, 63 decisions on communications, 22 press releases, 234 recommendations, 154 documents with French). Alternative: 2022 (239 documents, 190 with French, 43 decisions). See section 9.
+- Every document type of that year: resolutions, concluding observations, decisions, mission and activity reports, mechanism reports, soft law, press releases, statements, session documents.
+- Text preparation for the year (requirement A): grade each file, clean text with paragraph numbers, fix scan debris (found in step 5, e.g. 452/13 paragraph 166), official French where it exists, machine French, Portuguese and Arabic for the rest, labelled as such.
+- Recommendations extracted, decisions with their citations and Charter references, the sessions of the year.
+- Same migrations as phase 1, fed by a new export from `../africanstandards` filtered on the year.
+- Check: counts match African Standards for the year; gap report for missing files, missing languages, poor scans.
+
+**Step 12. Design options (Daniel approves before any build)**
+- A design of its own, different from African Standards, built on the **Commission's gold and yellow**. The exact colours are read from achpr.au.int and the Commission's logo, not guessed.
+- Two or three options shown as previews (front page, a list, a document page, phone view). Nothing is built until Daniel picks one.
+- House rules: header on one line on phones, hamburger menu at the top plus a sticky bottom menu, no coloured bars on top of cards, readable contrast (gold on white needs care for text), right-to-left for Arabic.
+- Check: Daniel's choice recorded in this file.
+
+**Step 13. The theme**
+- A Drupal theme of its own (from core's theme starter kit, replacing Olivero), carrying the approved design, with the charts restyled in the new colours.
+- Check: every existing page in the new theme, desktop and phone, English, French and Arabic; no sideways scroll; contrast checked.
+
+**Step 14. Every page type of African Standards, rebuilt in Drupal**
+In the order a visitor meets them:
+1. Front page: the year in figures, latest news, the standards timeline, recommendations per year.
+2. Library and the 35 document-type pages.
+3. Document page (exists; restyled).
+4. News: every press release, communiqué and statement, newest first, with the "new" marker in the menu.
+5. The year in numbers, with year-over-year comparison (documents, decisions, recommendations, state reports, missions per year).
+6. Member states: a map and one page per state (its reports, concluding observations, decisions, recommendations, missions).
+7. Sessions: one page per session of the year, with its documents (and a link to the Sessions app).
+8. Special mechanisms: one page per mechanism (rapporteurs, working groups), with its reports and resolutions.
+9. Standard setting: the soft-law instruments, timeline and one page per standard, with where each is cited.
+10. Topics and themes: one page per theme and topic.
+11. Case law: decisions list, decision page (exists), Charter article pages (which decisions apply each article), instruments, the citation map (exists).
+12. Recommendations browser (exists) with the timeline per year.
+13. Super search (comes with step 7's facets).
+14. Documentation gaps: what is missing, by type and year.
+15. About, contact form, accessibility statement.
+- Check: each page type next to its African Standards counterpart, same figures for the year.
+
+**Step 15. Search tuned on the full year**
+- Re-index the year, check speed and facet counts against Drupal's own counts, synonyms for the six languages' common terms.
+
+**Step 16. Final checks**
+- Accessibility (keyboard, screen reader labels, contrast), phone layout, page speed, links, Arabic by eye, every chart against a database count.
+
+**Step 17. Close the demo period**
+- Daniel makes the repository private again. The server keeps running on the code it has (the compose file no longer needs the repository to start).
+- For later updates while private, either make it public for the time of a deploy, or Daniel creates a read-only access token for this one repository and it goes in the server's environment (repository deploy keys are switched off by the funkyfreedom organisation).
+- Short report v2 for the Commission: what the full demo shows, with screenshots.
+
+**Realistic pace:** phase 1, steps 6 to 10, by 16 December. Phase 2 is about a week of work: step 11 (two days, mostly text preparation), steps 12 and 13 (two days including Daniel's choice), step 14 (two to three days), steps 15 to 17 (one day).
 
 ## 7. Requirements, improved
 
@@ -188,13 +224,17 @@ Daniel's list, reordered and completed.
 
 ## 9. Decisions needed from Daniel
 
-1. **Repository public or private?** Public is simplest: the server fetches it with no key, and the content is public Commission material. Private works too, with a read-only key stored on the server.
-2. **Server setup:** approve Ubuntu 24.04 with Docker in a European data centre.
-3. **Address:** suggest `drupal-demo.africanstandards.org`.
-4. **Who implements:** this plan works for any Claude session. A new session needs the repository attached, the Hostinger and Cloudflare connectors, and the same allowed sites.
+Done: repository public for the demo period (to be locked again in step 17); Ubuntu 24.04 with Docker in Paris; address `drupal-demo.africanstandards.org`.
+
+Open:
+1. **Which year for phase 2:** 2025 (proposed: most documents, most decisions, recent) or 2022 (best French coverage).
+2. **Design:** pick one of the options in step 12.
+3. **Updates after locking the repository:** public during each deploy, or a read-only access token on the server (step 17).
 
 ## 10. Risks
 
 - **The install must run without a shell.** If the `init` container fails, the only view is the container status and logs the connector exposes. Mitigation: prove the full install script in the workspace first.
 - **Meilisearch module maturity** for multilingual facets is unknown until step 7. Fallback: Search API with the database backend for the demo, noted in the report.
-- **Time.** The bid documents are not drafted. The demo must not eat the week.
+- **Time.** The bid documents are not drafted. Phase 1 must not eat the week; phase 2 starts after the bid is in.
+- **Copying while public.** Anyone can copy the code during the demo period. It holds no passwords or prices; the work plan does describe the bid approach. Step 17 locks it again.
+- **Gold and yellow are hard to read as text on white.** The design uses them for areas and accents, and keeps body text dark.

@@ -9,7 +9,9 @@ services:
       - |
         set -e
         if [ -d /src/.git ]; then
-          cd /src && git fetch -q origin main && git reset -q --hard origin/main
+          cd /src
+          if git fetch -q origin main 2>/dev/null; then git reset -q --hard origin/main
+          else echo "Repository not reachable (private?): keeping the code already on the server"; fi
         else
           git clone -q https://github.com/funkyfreedom/achpr-drupal-demo.git /tmp/c && cp -a /tmp/c/. /src/
         fi
