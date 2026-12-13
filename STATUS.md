@@ -17,7 +17,8 @@ Updated 13 December 2026, 12:40 UTC. Read WORKPLAN.md first, then this.
 | Step 6, server | Done. https://drupal-demo.africanstandards.org (password; user achpr, password in private/demo-login.txt). Compose project `achpr-demo` on VPS 2270473. All 26 import checks passed on the server. |
 | Step 7, search | Done. /search, Meilisearch, facets, language fallback. All 18 search checks pass on the server. |
 | Step 8, robot and caching | Done. Robot container creates a draft with a French version through the API; approver publishes; all 14 robot checks pass on the server. |
-| Steps 9 and 10 | Not started. Next: step 9, site basics and Arabic. Phase 2 (steps 11 to 17, year 2026 to date) is in WORKPLAN.md. |
+| Step 9, site basics | Done. Share tags and image, icons, one-line phone header, sticky bottom menu, footer, accessibility statement; axe found 0 WCAG 2.2 AA violations on 12 pages. |
+| Step 10 | Not started: the feasibility report. Phase 2 (steps 11 to 17, year 2026 to date) is in WORKPLAN.md. |
 
 ## The Drupal site
 
@@ -72,6 +73,14 @@ Checked with Playwright at 1280px and 390px: all pages 200, no JavaScript errors
 - Flow and checks: read through JSON:API; create the English draft (`moderation_state: needs_review`) through JSON:API; add the French version through `/achpr/api/translate/{nid}/fr`; visitors get 403; the robot is refused publishing (403); `approver-demo` publishes both languages through `/achpr/api/moderate/{nid}`; visitors then see both, and the news page lists it at once; visitor pages come from the page cache (X-Drupal-Cache HIT, 12 ms); accounts bypass it. A second run finds the record by its source id and creates nothing.
 - Accounts and permissions: `tools/drupal/build_accounts.php` (setup runs it; passwords ROBOT_PASS and APPROVER_PASS from the environment).
 - Findings for the bid: (1) JSON:API cannot add translations, so a small permission-checked endpoint does it (`ApiController`, about 100 lines); (2) the robot must not use "Full HTML": a "Document text" format allows structure only (paragraph ids, headings, lists, links, tables); (3) with Drupal's basic auth switched on, the front password layer must drop its login header (Caddyfile `header_up -Authorization`); (4) Cloudflare caching in front is for production; the demo record is not proxied so Caddy can get its own certificate.
+
+## Site basics (step 9)
+
+- `tools/drupal/build_site_basics.php` (setup runs it): site name "ACHPR documents (demo)" with French, Portuguese and Arabic versions (fits one line on phones), favicon, footer block `achpr_footer` in place of "Powered by Drupal".
+- In `achpr_site.module`: share tags (description, Open Graph, X card) with each page's own title and summary in its language, share image `images/og-image.png` (1200 x 630), icon set (svg, png, apple-touch, ico), and a sticky bottom menu on screens up to 820 px (Library, Search, Decisions, News, Analysis).
+- `/accessibility`: statement (WCAG 2.2 AA aim, what was done, known limits, contact daniel@thepowerofdocumentation.org), in four languages, linked from every footer.
+- axe-core 4 run on 12 pages (home, library, document, decision, lists, search, analysis, accessibility, Arabic and French pages): 0 violations.
+- Incident during deploy: the import check counted the robot's press release (117 against 116) and stopped setup; the site was down about 4 minutes. The check now leaves out what the robot adds (`content/robot/`). Lesson for the real project: a failed check should not take the live site down; setup should keep the running site and only refuse the update.
 
 ## Things learned that the next person needs
 

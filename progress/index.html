@@ -22,7 +22,7 @@ p{margin:0 0 10px}.mute{color:var(--mute)}a{color:var(--g)}
 </style>
 <h1>ACHPR Drupal demo: progress</h1>
 <p class="mute">A feasibility build: can the functions of africanstandards.org run on Drupal? Not an official page of the African Commission.</p>
-<div class="note"><p class="mute" style="margin:0">Last update: <span id="updated">13 December 2026, 14:40 UTC</span></p><p class="now" id="now" style="margin:4px 0 0">Now: step 9, site basics and Arabic.</p></div>
+<div class="note"><p class="mute" style="margin:0">Last update: <span id="updated">13 December 2026, 15:00 UTC</span></p><p class="now" id="now" style="margin:4px 0 0">Now: step 10, the feasibility report.</p></div>
 
 <style>
 ol.steps{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
@@ -44,8 +44,8 @@ ol.steps small{display:block;color:var(--mute)}
 <li><span class="st done">Done</span><div>6. Server deploy<small>drupal-demo.africanstandards.org, password protected, built from the repository by itself</small></div></li>
 <li><span class="st done">Done</span><div>7. Search and filters with Meilisearch<small>Live search page, 5 filters, in the reader's language, under 60 ms</small></div></li>
 <li><span class="st done">Done</span><div>8. Writing through the API, page caching<small>Robot drafts a real press release with French; approver publishes; visible at once</small></div></li>
-<li><span class="st run">Running</span><div>9. Arabic layout and site basics</div></li>
-<li><span class="st wait">To do</span><div>10. Feasibility report</div></li>
+<li><span class="st done">Done</span><div>9. Arabic layout and site basics<small>Share image and tags, icons, phone menu, footer, accessibility statement; 0 accessibility errors on 12 pages</small></div></li>
+<li><span class="st run">Running</span><div>10. Feasibility report</div></li>
 <li><span class="st wait">Phase 2</span><div>11 to 17. Full year 2026 (to date), Commission gold and yellow design, every African Standards page type<small>After the bid; see WORKPLAN.md</small></div></li>
 </ol>
 
@@ -71,7 +71,7 @@ td:first-child{white-space:nowrap;color:var(--mute);width:48px}td:last-child{wid
 <tr><td>F12</td><td>Roles and approval</td><td class="st done">Works</td></tr>
 <tr><td>F13</td><td>Creating drafts through the API (for the SharePoint robot)</td><td class="st done">Works</td></tr>
 <tr><td>F14</td><td>Page caching</td><td class="st done">Works</td></tr>
-<tr><td>F15</td><td>Mobile, accessibility, share image, favicon</td><td class="st run">Started</td></tr>
+<tr><td>F15</td><td>Mobile, accessibility, share image, favicon</td><td class="st done">Works</td></tr>
 </table>
 
 <style>
@@ -81,6 +81,7 @@ ul.log{list-style:none;margin:0;padding:0}ul.log li{padding:10px 0;border-top:1p
 <style>.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.shots img{display:block;width:100%;height:auto}.shots figcaption{padding:8px 12px;font-size:14px;color:var(--mute)}</style>
 <h2>Screens</h2>
 <div class="shots">
+<figure><img src="shots/phone-ar.jpg" alt="The Arabic front page on a phone, with the header on one line and a menu bar at the bottom" loading="lazy"><figcaption>Arabic on a phone: header on one line, quick menu at the bottom.</figcaption></figure>
 <figure><img src="shots/search-en.jpg" alt="Search results for torture with type and year filters and highlighted words" loading="lazy"><figcaption>Search: 45 results for "torture" in 43 ms, with filters and counts.</figcaption></figure>
 <figure><img src="shots/search-fr.jpg" alt="French search results with machine translation labels" loading="lazy"><figcaption>The same page in French: French versions first, machine translations labelled.</figcaption></figure>
 <figure><img src="shots/citation-map.jpg" alt="Citation map: circles placed by year, one decision selected with its links drawn" loading="lazy"><figcaption>Citation map from live data. Selecting a circle draws its links.</figcaption></figure>
@@ -95,6 +96,7 @@ ul.log{list-style:none;margin:0;padding:0}ul.log li{padding:10px 0;border-top:1p
 
 <h2>Log</h2>
 <ul class="log" id="log">
+<li><time>13 Dec, 15:00 UTC</time>Step 9 done. Every page now has a share image and share tags (title and summary in the reader’s language), its own icons, a header that stays on one line on phones, a quick menu at the bottom of phone screens, a footer, and an accessibility statement in four languages. The standard accessibility checker found no errors on 12 pages, Arabic and French included. One slip: a check I wrote earlier counted the robot’s press release as an extra document and stopped the update, so the site was down for about four minutes until the check was fixed. Lesson noted for the real project: a failed check should block an update, not take the live site down.</li>
 <li><time>13 Dec, 14:40 UTC</time>Step 8 done. The updating robot now runs as its own small program on the server and talks to Drupal only through its interface for programs. It created the Commission’s press release of 25 November 2026 as a draft, added a French version, and sent both for review. Visitors could not see it, and the robot was refused when it tried to publish. A stand-in approver then published it, and it appeared at once in both languages and on the news page. Pages for visitors come from Drupal’s cache (12 ms). Three findings for the bid: adding a translation needs a small extra endpoint, the robot gets a safe text format, and the demo password must not reach Drupal. Phase 2 year changed to 2026 at Daniel’s suggestion.</li>
 <li><time>13 Dec, 13:25 UTC</time>Step 7 done. A search page powered by Meilisearch: full text with highlighted words, five filters (type, year, country, theme, session) with counts, in the reader's language, falling back to the original when there is no translation. Unfinished words and typos still find the right documents. On the server the slowest of five test queries took 59 ms. Finding for the bid: the Drupal module for Meilisearch keeps the index up to date but has no support for filters with counts, so the search page asks Meilisearch directly, as African Standards does. The year for phase 2 is 2026 (to date).</li>
 <li><time>13 Dec, 13:00 UTC</time>Step 6 done. The demo is live at drupal-demo.africanstandards.org behind a password, with its own HTTPS certificate. The server builds the whole site from the repository by itself: install, settings, sample import, translations; all 26 checks passed there too. Three problems found and fixed on the way, each one a lesson for the real project (database drivers in the saved settings, an install interrupted halfway, a password printed in a log, now changed). Work plan extended with phase 2.</li>
