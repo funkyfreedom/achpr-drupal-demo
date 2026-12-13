@@ -49,6 +49,8 @@ fi
 $DRUSH php:script ../tools/drupal/build_menu.php
 $DRUSH php:script ../tools/drupal/translate_ui.php
 $DRUSH php:script ../tools/drupal/check_import.php
+echo "== search index"
+$DRUSH php:script ../tools/drupal/check_search.php || echo "(search checks did not pass; the site still works)"
 $DRUSH cr
 [ "$(id -u)" = 0 ] && id www-data >/dev/null 2>&1 && chown -R www-data:www-data web/sites/default/files ../private-files
 date -u > "$MARKER"

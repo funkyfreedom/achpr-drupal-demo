@@ -47,6 +47,10 @@ if ($domain = $env('SITE_DOMAIN')) {
 // Meilisearch (step 7) reads these.
 $settings['achpr_meili_host'] = $env('MEILI_HOST', 'http://search:7700');
 $settings['achpr_meili_key'] = $env('MEILI_MASTER_KEY', '');
+// The Search API server reads the same host and key, never from configuration.
+$config['search_api.server.meili']['backend_config']['meilisearch_host_address'] = preg_replace('#:\d+$#', '', $env('MEILI_HOST', 'http://search:7700'));
+$config['search_api.server.meili']['backend_config']['meilisearch_host_port'] = (string) (parse_url($env('MEILI_HOST', 'http://search:7700'), PHP_URL_PORT) ?: 7700);
+$config['search_api.server.meili']['backend_config']['meilisearch_master_key'] = $env('MEILI_MASTER_KEY', '');
 
 // Errors stay out of pages on the server.
 $config['system.logging']['error_level'] = $env('DRUPAL_ERRORS', 'hide');

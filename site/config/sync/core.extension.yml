@@ -48,6 +48,7 @@ module:
   path: 0
   path_alias: 0
   search_api: 0
+  search_api_meilisearch: 0
   serialization: 0
   sqlite: 0
   system: 0

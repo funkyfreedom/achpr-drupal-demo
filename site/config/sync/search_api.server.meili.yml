@@ -1,0 +1,14 @@
+uuid: e0bf2a73-c063-4d42-bb0e-d9c852896aa8
+langcode: en
+status: true
+dependencies:
+  module:
+    - search_api_meilisearch
+id: meili
+name: Meilisearch
+description: 'Meilisearch in the "search" container. The key comes from the environment.'
+backend: search_api_meilisearch
+backend_config:
+  meilisearch_host_address: 'http://search'
+  meilisearch_host_port: '7700'
+  meilisearch_master_key: ''

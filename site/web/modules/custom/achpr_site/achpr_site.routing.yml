@@ -35,3 +35,10 @@ achpr_site.data_activity:
     _controller: '\Drupal\achpr_site\Controller\AnalysisController::activity'
   requirements:
     _permission: 'access content'
+achpr_site.search:
+  path: '/search'
+  defaults:
+    _controller: '\Drupal\achpr_site\Controller\SearchController::page'
+    _title: 'Search'
+  requirements:
+    _permission: 'access content'

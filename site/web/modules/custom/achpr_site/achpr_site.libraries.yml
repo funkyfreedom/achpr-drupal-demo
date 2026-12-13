@@ -18,3 +18,12 @@ analysis:
     - core/drupalSettings
     - core/once
     - achpr_site/site
+search:
+  css:
+    theme:
+      css/search.css: {}
+  js:
+    js/search.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

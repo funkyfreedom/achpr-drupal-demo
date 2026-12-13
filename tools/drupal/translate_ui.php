@@ -11,6 +11,23 @@
 
 $T = [
 
+  'Search' => ['fr' => 'Recherche', 'pt-pt' => 'Pesquisa', 'ar' => 'بحث'],
+  'Search the documents' => ['fr' => 'Rechercher dans les documents', 'pt-pt' => 'Pesquisar nos documentos', 'ar' => 'البحث في الوثائق'],
+  'For example: torture, fair trial, Kenya' => ['fr' => 'Par exemple : torture, procès équitable, Kenya', 'pt-pt' => 'Por exemplo: tortura, julgamento justo, Quénia', 'ar' => 'مثال: التعذيب، المحاكمة العادلة، كينيا'],
+  'Search is not configured on this copy of the site.' => ['fr' => "La recherche n'est pas configurée sur cette copie du site.", 'pt-pt' => 'A pesquisa não está configurada nesta cópia do site.', 'ar' => 'البحث غير مهيأ في هذه النسخة من الموقع.'],
+  'Search is not available right now. Please try again in a moment.' => ['fr' => "La recherche n'est pas disponible pour le moment. Réessayez dans un instant.", 'pt-pt' => 'A pesquisa não está disponível de momento. Tente novamente daqui a pouco.', 'ar' => 'البحث غير متاح حاليًا. يرجى المحاولة بعد قليل.'],
+  'remove' => ['fr' => 'retirer', 'pt-pt' => 'remover', 'ar' => 'إزالة'],
+  'Show all @n' => ['fr' => 'Tout afficher (@n)', 'pt-pt' => 'Mostrar todos (@n)', 'ar' => 'عرض الكل (@n)'],
+  'Machine translation' => ['fr' => 'Traduction automatique', 'pt-pt' => 'Tradução automática', 'ar' => 'ترجمة آلية'],
+  '@ms ms' => ['fr' => '@ms ms', 'pt-pt' => '@ms ms', 'ar' => '@ms مللي ثانية'],
+  'Pages' => ['fr' => 'Pages', 'pt-pt' => 'Páginas', 'ar' => 'الصفحات'],
+  'Previous' => ['fr' => 'Précédent', 'pt-pt' => 'Anterior', 'ar' => 'السابق'],
+  'Next' => ['fr' => 'Suivant', 'pt-pt' => 'Seguinte', 'ar' => 'التالي'],
+  'Page @p of @n' => ['fr' => 'Page @p sur @n', 'pt-pt' => 'Página @p de @n', 'ar' => 'الصفحة @p من @n'],
+  'Filters' => ['fr' => 'Filtres', 'pt-pt' => 'Filtros', 'ar' => 'المرشحات'],
+  'Nothing matches. Try fewer words or remove a filter.' => ['fr' => 'Aucun résultat. Essayez avec moins de mots ou retirez un filtre.', 'pt-pt' => 'Sem resultados. Tente menos palavras ou remova um filtro.', 'ar' => 'لا توجد نتائج. جرّب كلمات أقل أو أزل مرشحًا.'],
+  "1 result\x03@count results" => ['fr' => "1 résultat\x03@count résultats", 'pt-pt' => "1 resultado\x03@count resultados"],
+
   'Analysis' => ['fr' => 'Analyse', 'pt-pt' => 'Análise', 'ar' => 'التحليل'],
   'Two charts drawn from the live content of this site. When a decision or a citation is added and published, both update by themselves.' => [
     'fr' => "Deux graphiques tirés du contenu du site. Quand une décision ou une citation est ajoutée et publiée, ils se mettent à jour d'eux-mêmes.",

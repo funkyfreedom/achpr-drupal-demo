@@ -1,0 +1,109 @@
+uuid: df950b11-bb37-410d-a164-d5b9f170c393
+langcode: en
+status: true
+dependencies:
+  config:
+    - search_api.server.meili
+  module:
+    - achpr_site
+    - node
+    - search_api_meilisearch
+id: achpr_content
+name: 'Documents and decisions'
+description: 'Every document and decision, in every language it exists in.'
+read_only: false
+field_settings:
+  countries:
+    label: Countries
+    property_path: achpr_countries
+    type: string
+  date:
+    label: Date
+    property_path: achpr_date
+    type: string
+  is_default:
+    label: 'Original language'
+    property_path: achpr_is_default
+    type: boolean
+  kind:
+    label: Kind
+    property_path: achpr_kind
+    type: string
+  machine:
+    label: 'Machine translation'
+    property_path: achpr_machine
+    type: boolean
+  nid:
+    label: 'Record id'
+    property_path: achpr_nid
+    type: integer
+  sessions:
+    label: Sessions
+    property_path: achpr_sessions
+    type: string
+  text:
+    label: Text
+    property_path: achpr_text
+    type: text
+  themes:
+    label: Themes
+    property_path: achpr_themes
+    type: string
+  title:
+    label: Title
+    datasource_id: 'entity:node'
+    property_path: title
+    type: text
+    boost: 5.0
+    dependencies:
+      module:
+        - node
+  translations:
+    label: Languages
+    property_path: achpr_translations
+    type: string
+  type:
+    label: Type
+    property_path: achpr_type
+    type: string
+  url:
+    label: Path
+    property_path: achpr_url
+    type: string
+  year:
+    label: Year
+    property_path: achpr_year
+    type: integer
+datasource_settings:
+  'entity:node':
+    bundles:
+      default: false
+      selected:
+        - decision
+        - document
+    languages:
+      default: true
+      selected: {  }
+processor_settings:
+  achpr_search_fields:
+    weights:
+      add_properties: 0
+  add_url: {  }
+  aggregated_field: {  }
+  custom_value: {  }
+  entity_status:
+    weights:
+      preprocess_index: -10
+  entity_type: {  }
+  language_with_fallback: {  }
+  rendered_item: {  }
+  search_api_meilisearch_language_filter: {  }
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  cron_limit: 100
+  delete_on_fail: true
+  index_directly: true
+  track_changes_in_references: true
+server: meili
