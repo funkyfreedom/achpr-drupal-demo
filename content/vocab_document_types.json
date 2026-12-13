@@ -1,0 +1,146 @@
+[
+ {
+  "id": "type-press-releases",
+  "name": "Press Releases"
+ },
+ {
+  "id": "type-adopted-resolutions",
+  "name": "Adopted Resolutions"
+ },
+ {
+  "id": "type-intersession-activity-reports",
+  "name": "Intersession Activity Reports"
+ },
+ {
+  "id": "type-decisions-on-communications",
+  "name": "Decisions on Communications"
+ },
+ {
+  "id": "type-statements",
+  "name": "Statements"
+ },
+ {
+  "id": "type-state-reports",
+  "name": "State Reports"
+ },
+ {
+  "id": "type-final-communiqu-s",
+  "name": "Final Communiqués"
+ },
+ {
+  "id": "type-information",
+  "name": "Information"
+ },
+ {
+  "id": "type-mission-reports",
+  "name": "Mission Reports"
+ },
+ {
+  "id": "type-announcements",
+  "name": "Announcements"
+ },
+ {
+  "id": "type-special-mechanisms-reports",
+  "name": "Special Mechanisms Reports"
+ },
+ {
+  "id": "type-meetings",
+  "name": "Meetings"
+ },
+ {
+  "id": "type-agenda",
+  "name": "Agenda"
+ },
+ {
+  "id": "type-speeches",
+  "name": "Speeches"
+ },
+ {
+  "id": "type-soft-law",
+  "name": "Soft Law"
+ },
+ {
+  "id": "type-activity-reports",
+  "name": "Activity Reports"
+ },
+ {
+  "id": "type-concluding-observations",
+  "name": "Concluding Observations"
+ },
+ {
+  "id": "type-ngo-statements",
+  "name": "NGO Statements"
+ },
+ {
+  "id": "type-updates",
+  "name": "Updates"
+ },
+ {
+  "id": "type-reports",
+  "name": "Reports"
+ },
+ {
+  "id": "type-publications",
+  "name": "Publications"
+ },
+ {
+  "id": "type-working-documents",
+  "name": "Working Documents"
+ },
+ {
+  "id": "type-other-documents",
+  "name": "Other Documents"
+ },
+ {
+  "id": "type-communiqu-s",
+  "name": "Communiqués"
+ },
+ {
+  "id": "type-list-of-participants",
+  "name": "List of Participants"
+ },
+ {
+  "id": "type-protocol",
+  "name": "Protocol"
+ },
+ {
+  "id": "type-media-advisories",
+  "name": "Media Advisories"
+ },
+ {
+  "id": "type-opening-ceremonies",
+  "name": "Opening Ceremonies"
+ },
+ {
+  "id": "type-charter",
+  "name": "Charter"
+ },
+ {
+  "id": "type-treaty",
+  "name": "Treaty"
+ },
+ {
+  "id": "type-policies",
+  "name": "Policies"
+ },
+ {
+  "id": "type-messages",
+  "name": "Messages"
+ },
+ {
+  "id": "type-study",
+  "name": "Study"
+ },
+ {
+  "id": "type-convention",
+  "name": "Convention"
+ },
+ {
+  "id": "type-colloquium",
+  "name": "Colloquium"
+ },
+ {
+  "id": "type-conferences",
+  "name": "Conferences"
+ }
+]

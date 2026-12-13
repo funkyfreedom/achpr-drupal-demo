@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACHPR Drupal demo: progress</title>
+<meta name="claude:search" content="Progress page for a feasibility build of a Drupal website holding African Commission on Human and Peoples' Rights documents. It lists the build steps and fifteen functions to prove, each with a status, and a dated log of what was done. A plain status board with a checklist and a build log.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#17241c;--mute:#5d6b62;--line:#dcd9cf;--g:#0b5a2b;--ok:#0b6b34;--run:#9a6200;--wait:#6b7280;--bad:#a3261d}
+@media (prefers-color-scheme:dark){:root{--bg:#101512;--card:#18201b;--ink:#e9efe9;--mute:#a3b0a7;--line:#2b362f;--g:#6fd08f;--ok:#6fd08f;--run:#f0b454;--wait:#9aa3ad;--bad:#ff8f84}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}h1{font-size:28px;line-height:1.2;margin:0 0 6px}h2{font-size:19px;margin:34px 0 10px}
+p{margin:0 0 10px}.mute{color:var(--mute)}a{color:var(--g)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+.note{border:1px solid var(--line);border-left:4px solid var(--g);background:var(--card);padding:12px 14px;border-radius:8px;margin:16px 0}
+.now{font-size:18px;font-weight:600}
+</style>
+<h1>ACHPR Drupal demo: progress</h1>
+<p class="mute">A feasibility build: can the functions of africanstandards.org run on Drupal? Not an official page of the African Commission.</p>
+<div class="note"><p class="mute" style="margin:0">Last update: <span id="updated">13 December 2026, 09:50 UTC</span></p><p class="now" id="now" style="margin:4px 0 0">Now: paused after step 1. Next is the content model.</p></div>
+
+<style>
+ol.steps{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+ol.steps li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:11px 14px;border-top:1px solid var(--line)}ol.steps li:first-child{border-top:0}
+.st{font-size:13px;font-weight:700;white-space:nowrap}.done{color:var(--ok)}.run{color:var(--run)}.wait{color:var(--wait)}.bad{color:var(--bad)}
+ol.steps small{display:block;color:var(--mute)}
+</style>
+<h2>Steps</h2>
+<ol class="steps" id="steps">
+<li><span class="st done">Done</span><div>Sample content<small>116 documents, 14 decisions, 138 recommendations, all references checked</small></div></li>
+<li><span class="st done">Done</span><div>Work plan<small>WORKPLAN.md</small></div></li>
+<li><span class="st wait">Waiting</span><div>0. Repository<small>Daniel to create achpr-drupal-demo (private)</small></div></li>
+<li><span class="st done">Done</span><div>0. Server<small>Hostinger KVM 2, Paris, Ubuntu 24.04 with Docker: running, nothing deployed yet</small></div></li>
+<li><span class="st done">Done</span><div>1. Drupal skeleton in the workspace<small>Drupal 11.5 with the search, filter and import modules; English, French, Arabic and Portuguese switched on</small></div></li>
+<li><span class="st wait">To do</span><div>2. Content model<small>Document, Decision, Recommendation, Instrument, 8 vocabularies</small></div></li>
+<li><span class="st wait">To do</span><div>3. Import<small>From the sample files, English and French</small></div></li>
+<li><span class="st wait">To do</span><div>4. Pages and lists</div></li>
+<li><span class="st wait">To do</span><div>5. Charts</div></li>
+<li><span class="st wait">To do</span><div>6. Server deploy<small>drupal-demo.africanstandards.org, password protected</small></div></li>
+<li><span class="st wait">To do</span><div>7. Search and filters with Meilisearch</div></li>
+<li><span class="st wait">To do</span><div>8. Writing through the API, page caching</div></li>
+<li><span class="st wait">To do</span><div>9. Arabic layout and site basics</div></li>
+<li><span class="st wait">To do</span><div>10. Feasibility report</div></li>
+</ol>
+
+<style>
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);border-top:0}
+td:first-child{white-space:nowrap;color:var(--mute);width:48px}td:last-child{width:110px}
+</style>
+<h2>Functions to prove</h2>
+<table id="functions">
+<tr><th></th><th>Function</th><th>Status</th></tr>
+<tr><td>F1</td><td>Content model as configuration</td><td class="st wait">To do</td></tr>
+<tr><td>F2</td><td>Import, repeatable with no duplicates</td><td class="st wait">To do</td></tr>
+<tr><td>F3</td><td>English and French, with fallback and labels</td><td class="st wait">To do</td></tr>
+<tr><td>F4</td><td>Arabic, right-to-left layout</td><td class="st run">Started</td></tr>
+<tr><td>F5</td><td>Search with Meilisearch</td><td class="st wait">To do</td></tr>
+<tr><td>F6</td><td>Filters by type, country, theme, session, year, language</td><td class="st wait">To do</td></tr>
+<tr><td>F7</td><td>Reading page with side navigation</td><td class="st wait">To do</td></tr>
+<tr><td>F8</td><td>Recommendations browser</td><td class="st wait">To do</td></tr>
+<tr><td>F9</td><td>Case law analyser: click to see the cited paragraph</td><td class="st wait">To do</td></tr>
+<tr><td>F10</td><td>Citation bubble chart from live data</td><td class="st wait">To do</td></tr>
+<tr><td>F11</td><td>Performance graph from live data</td><td class="st wait">To do</td></tr>
+<tr><td>F12</td><td>Roles and approval</td><td class="st wait">To do</td></tr>
+<tr><td>F13</td><td>Creating drafts through the API (for the SharePoint robot)</td><td class="st wait">To do</td></tr>
+<tr><td>F14</td><td>Page caching</td><td class="st wait">To do</td></tr>
+<tr><td>F15</td><td>Mobile, accessibility, share image, favicon</td><td class="st wait">To do</td></tr>
+</table>
+
+<style>
+ul.log{list-style:none;margin:0;padding:0}ul.log li{padding:10px 0;border-top:1px solid var(--line)}ul.log li:first-child{border-top:0}ul.log time{font-size:13px;color:var(--mute);display:block}
+</style>
+<h2>Log</h2>
+<ul class="log" id="log">
+<li><time>13 Dec, 09:50 UTC</time>Step 1 done. Drupal 11.5 installed in the workspace with its modules and four languages. Arabic pages come out right-to-left. Two findings: this Drupal version installs bare, with no public theme or content types, so both were set by hand; and the French menu texts could not download here, so they will be fetched on the server.</li>
+<li><time>13 Dec, 09:46 UTC</time>Server is running in Paris.</li>
+<li><time>13 Dec, 09:38 UTC</time>Server setup requested: Paris data centre, Ubuntu 24.04 with Docker. Drupal 11 download started in the workspace.</li>
+<li><time>13 Dec, 09:30 UTC</time>Found that the Hostinger connector gives no command line, only Docker projects from ready-made images. The plan runs the whole install inside containers.</li>
+<li><time>13 Dec, 09:10 UTC</time>Sample content built from the African Standards data and checked: every reference resolves.</li>
+</ul>
+</div>
+</body>
+</html>

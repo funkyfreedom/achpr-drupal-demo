@@ -1,0 +1,43 @@
+# secrets and local database
+private/
+*.sqlite
+# built by Composer
+site/vendor/
+site/web/core/
+site/web/modules/contrib/
+site/web/themes/contrib/
+site/web/profiles/contrib/
+site/web/libraries/
+site/recipes/
+# Drupal's own runtime files
+site/web/sites/default/files/
+site/web/sites/default/settings.php
+site/web/sites/default/settings.local.php
+site/web/sites/simpletest/
+# scaffold files Composer recreates
+site/web/.csslintrc
+site/web/.eslintignore
+site/web/.eslintrc.json
+site/web/.ht.router.php
+site/web/.htaccess
+site/web/example.gitignore
+site/web/index.php
+site/web/INSTALL.txt
+site/web/README.md
+site/web/robots.txt
+site/web/update.php
+site/web/web.config
+site/web/autoload.php
+site/web/autoload_runtime.php
+site/web/sites/README.txt
+site/web/sites/development.services.yml
+site/web/sites/example.settings.local.php
+site/web/sites/example.sites.php
+site/web/sites/default/default.services.yml
+site/web/sites/default/default.settings.php
+site/web/modules/README.txt
+site/web/profiles/README.txt
+site/web/themes/README.txt
+# misc
+__pycache__/
+.DS_Store

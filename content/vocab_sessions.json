@@ -1,0 +1,1302 @@
+[
+ {
+  "id": "session-0",
+  "name": "30th Extraordinary Session",
+  "number": 30,
+  "kind": "Extraordinary",
+  "dates": "11–19 December 2020",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/392"
+ },
+ {
+  "id": "session-1",
+  "name": "29th Extraordinary Session",
+  "number": 29,
+  "kind": "Extraordinary",
+  "dates": "2–5 October 2020",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/394"
+ },
+ {
+  "id": "session-2",
+  "name": "1st Extraordinary Session",
+  "number": 1,
+  "kind": "Extraordinary",
+  "dates": "13–14 June 1989",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/390"
+ },
+ {
+  "id": "session-3",
+  "name": "1st Ordinary Session",
+  "number": 1,
+  "kind": "Ordinary",
+  "dates": "2 November 1987",
+  "place": "ET",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/389"
+ },
+ {
+  "id": "session-4",
+  "name": "27th Extraordinary Session",
+  "number": 27,
+  "kind": "Extraordinary",
+  "dates": "19 February – 4 March 2020",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/397"
+ },
+ {
+  "id": "session-5",
+  "name": "67th Ordinary Session",
+  "number": 67,
+  "kind": "Ordinary",
+  "dates": "13 November – 3 December 2020",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/393"
+ },
+ {
+  "id": "session-6",
+  "name": "26th Extraordinary Session",
+  "number": 26,
+  "kind": "Extraordinary",
+  "dates": "16–30 July 2019",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/399"
+ },
+ {
+  "id": "session-7",
+  "name": "65th Ordinary Session",
+  "number": 65,
+  "kind": "Ordinary",
+  "dates": "21 October – 10 November 2019",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/398"
+ },
+ {
+  "id": "session-8",
+  "name": "64th Ordinary Session",
+  "number": 64,
+  "kind": "Ordinary",
+  "dates": "24 April – 19 May 2019",
+  "place": "EG",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/400"
+ },
+ {
+  "id": "session-9",
+  "name": "66th Ordinary Session",
+  "number": 66,
+  "kind": "Ordinary",
+  "dates": "13 July – 7 August 2020",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/395"
+ },
+ {
+  "id": "session-10",
+  "name": "31st Extraordinary Session",
+  "number": 31,
+  "kind": "Extraordinary",
+  "dates": "19–25 February 2021",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/391"
+ },
+ {
+  "id": "session-11",
+  "name": "24th Extraordinary Session",
+  "number": 24,
+  "kind": "Extraordinary",
+  "dates": "30 July – 8 August 2018",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/403"
+ },
+ {
+  "id": "session-12",
+  "name": "60th Ordinary Session",
+  "number": 60,
+  "kind": "Ordinary",
+  "dates": "8–22 May 2017",
+  "place": "NE",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/408"
+ },
+ {
+  "id": "session-13",
+  "name": "23rd Extraordinary Session",
+  "number": 23,
+  "kind": "Extraordinary",
+  "dates": "13–22 February 2018",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/405"
+ },
+ {
+  "id": "session-14",
+  "name": "21st Extraordinary Session",
+  "number": 21,
+  "kind": "Extraordinary",
+  "dates": "23 February – 4 March 2017",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/409"
+ },
+ {
+  "id": "session-15",
+  "name": "63rd Ordinary Session",
+  "number": 63,
+  "kind": "Ordinary",
+  "dates": "24 October – 13 November 2018",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/402"
+ },
+ {
+  "id": "session-16",
+  "name": "22nd Extraordinary Session",
+  "number": 22,
+  "kind": "Extraordinary",
+  "dates": "29 July – 7 August 2017",
+  "place": "SN",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/407"
+ },
+ {
+  "id": "session-17",
+  "name": "61st Ordinary Session",
+  "number": 61,
+  "kind": "Ordinary",
+  "dates": "1–15 November 2017",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/406"
+ },
+ {
+  "id": "session-18",
+  "name": "20th Extraordinary Session",
+  "number": 20,
+  "kind": "Extraordinary",
+  "dates": "9–18 June 2016",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/411"
+ },
+ {
+  "id": "session-19",
+  "name": "19th Extraordinary Session",
+  "number": 19,
+  "kind": "Extraordinary",
+  "dates": "16–25 February 2016",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/413"
+ },
+ {
+  "id": "session-20",
+  "name": "62nd Ordinary Session",
+  "number": 62,
+  "kind": "Ordinary",
+  "dates": "25 April – 9 May 2018",
+  "place": "MR",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/404"
+ },
+ {
+  "id": "session-21",
+  "name": "16th Extraordinary Session",
+  "number": 16,
+  "kind": "Extraordinary",
+  "dates": "20–29 July 2014",
+  "place": "RW",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/418"
+ },
+ {
+  "id": "session-22",
+  "name": "58th Ordinary Session",
+  "number": 58,
+  "kind": "Ordinary",
+  "dates": "6–20 April 2016",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/412"
+ },
+ {
+  "id": "session-23",
+  "name": "57th Ordinary Session",
+  "number": 57,
+  "kind": "Ordinary",
+  "dates": "4–18 November 2015",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/414"
+ },
+ {
+  "id": "session-24",
+  "name": "14th Extra Ordinary Session",
+  "number": 14,
+  "kind": "Extraordinary",
+  "dates": "20–24 July 2013",
+  "place": "KE",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/422"
+ },
+ {
+  "id": "session-25",
+  "name": "17th Extraordinary Session",
+  "number": 17,
+  "kind": "Extraordinary",
+  "dates": "19–28 February 2015",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/417"
+ },
+ {
+  "id": "session-26",
+  "name": "12th Extraordinary Session",
+  "number": 12,
+  "kind": "Extraordinary",
+  "dates": "30 January – 4 August 2012",
+  "place": "DZ",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/426"
+ },
+ {
+  "id": "session-27",
+  "name": "56th Ordinary Session",
+  "number": 56,
+  "kind": "Ordinary",
+  "dates": "21 April – 7 May 2015",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/416"
+ },
+ {
+  "id": "session-28",
+  "name": "28th Extraordinary Session",
+  "number": 28,
+  "kind": "Extraordinary",
+  "dates": "29 June – 1 July 2020",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/396"
+ },
+ {
+  "id": "session-29",
+  "name": "52nd Ordinary Session",
+  "number": 52,
+  "kind": "Ordinary",
+  "dates": "9–22 October 2012",
+  "place": "CI",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/425"
+ },
+ {
+  "id": "session-30",
+  "name": "53rd Ordinary Session",
+  "number": 53,
+  "kind": "Ordinary",
+  "dates": "9–22 April 2013",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/423"
+ },
+ {
+  "id": "session-31",
+  "name": "59th Ordinary Session",
+  "number": 59,
+  "kind": "Ordinary",
+  "dates": "21 October – 4 November 2016",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/410"
+ },
+ {
+  "id": "session-32",
+  "name": "18th Extraordinary Session",
+  "number": 18,
+  "kind": "Extraordinary",
+  "dates": "29 July – 7 August 2015",
+  "place": "KE",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/415"
+ },
+ {
+  "id": "session-33",
+  "name": "49th Ordinary Session",
+  "number": 49,
+  "kind": "Ordinary",
+  "dates": "28 April – 12 May 2011",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/431"
+ },
+ {
+  "id": "session-34",
+  "name": "13th Extraordinary Session",
+  "number": 13,
+  "kind": "Extraordinary",
+  "dates": "18–25 February 2013",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/424"
+ },
+ {
+  "id": "session-35",
+  "name": "10th Extraordinary Session",
+  "number": 10,
+  "kind": "Extraordinary",
+  "dates": "12–16 December 2011",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/429"
+ },
+ {
+  "id": "session-36",
+  "name": "11th Extraordinary Session",
+  "number": 11,
+  "kind": "Extraordinary",
+  "dates": "21 February – 1 March 2012",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/428"
+ },
+ {
+  "id": "session-37",
+  "name": "51st Ordinary Session",
+  "number": 51,
+  "kind": "Ordinary",
+  "dates": "18 April – 2 May 2012",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/427"
+ },
+ {
+  "id": "session-38",
+  "name": "9th Extraordinary Session",
+  "number": 9,
+  "kind": "Extraordinary",
+  "dates": "23 February – 3 March 2011",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/432"
+ },
+ {
+  "id": "session-39",
+  "name": "25th Extraordinary Session",
+  "number": 25,
+  "kind": "Extraordinary",
+  "dates": "19 February – 5 March 2019",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/401"
+ },
+ {
+  "id": "session-40",
+  "name": "8th Extraordinary Session",
+  "number": 8,
+  "kind": "Extraordinary",
+  "dates": "22 February – 3 March 2010",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/435"
+ },
+ {
+  "id": "session-41",
+  "name": "7th Extraordinary Session",
+  "number": 7,
+  "kind": "Extraordinary",
+  "dates": "5–12 October 2009",
+  "place": "SN",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/437"
+ },
+ {
+  "id": "session-42",
+  "name": "48th Ordinary Session",
+  "number": 48,
+  "kind": "Ordinary",
+  "dates": "10–24 November 2010",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/433"
+ },
+ {
+  "id": "session-43",
+  "name": "6th Extraordinary Session",
+  "number": 6,
+  "kind": "Extraordinary",
+  "dates": "30 March – 3 April 2009",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/439"
+ },
+ {
+  "id": "session-44",
+  "name": "44th Ordinary Session",
+  "number": 44,
+  "kind": "Ordinary",
+  "dates": "10–24 November 2008",
+  "place": "NG",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/440"
+ },
+ {
+  "id": "session-45",
+  "name": "46th Ordinary Session",
+  "number": 46,
+  "kind": "Ordinary",
+  "dates": "11–25 November 2009",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/436"
+ },
+ {
+  "id": "session-46",
+  "name": "4th Extraordinary Session",
+  "number": 4,
+  "kind": "Extraordinary",
+  "dates": "17–23 February 2008",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/443"
+ },
+ {
+  "id": "session-47",
+  "name": "5th Extraordinary Session",
+  "number": 5,
+  "kind": "Extraordinary",
+  "dates": "21–29 July 2008",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/441"
+ },
+ {
+  "id": "session-48",
+  "name": "43rd Ordinary Session",
+  "number": 43,
+  "kind": "Ordinary",
+  "dates": "7–22 May 2008",
+  "place": "SZ",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/442"
+ },
+ {
+  "id": "session-49",
+  "name": "47th Ordinary Session",
+  "number": 47,
+  "kind": "Ordinary",
+  "dates": "12–26 May 2010",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/434"
+ },
+ {
+  "id": "session-50",
+  "name": "45th Ordinary Session",
+  "number": 45,
+  "kind": "Ordinary",
+  "dates": "13–27 May 2009",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/438"
+ },
+ {
+  "id": "session-51",
+  "name": "41st Ordinary Session",
+  "number": 41,
+  "kind": "Ordinary",
+  "dates": "16–30 May 2007",
+  "place": "GH",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/445"
+ },
+ {
+  "id": "session-52",
+  "name": "38th Ordinary Session",
+  "number": 38,
+  "kind": "Ordinary",
+  "dates": "21 November – 5 December 2005",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/448"
+ },
+ {
+  "id": "session-53",
+  "name": "39th Ordinary Session",
+  "number": 39,
+  "kind": "Ordinary",
+  "dates": "11–25 May 2006",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/447"
+ },
+ {
+  "id": "session-54",
+  "name": "37th Ordinary Session",
+  "number": 37,
+  "kind": "Ordinary",
+  "dates": "27 April – 11 May 2005",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/449"
+ },
+ {
+  "id": "session-55",
+  "name": "42nd Ordinary Session",
+  "number": 42,
+  "kind": "Ordinary",
+  "dates": "15–28 November 2007",
+  "place": "CG",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/444"
+ },
+ {
+  "id": "session-56",
+  "name": "54th Ordinary Session",
+  "number": 54,
+  "kind": "Ordinary",
+  "dates": "22 October – 5 November 2013",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/421"
+ },
+ {
+  "id": "session-57",
+  "name": "40th Ordinary Session",
+  "number": 40,
+  "kind": "Ordinary",
+  "dates": "15–29 November 2006",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/446"
+ },
+ {
+  "id": "session-58",
+  "name": "3rd Extraordinary Session",
+  "number": 3,
+  "kind": "Extraordinary",
+  "dates": "18–19 September 2004",
+  "place": "ZA",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/451"
+ },
+ {
+  "id": "session-59",
+  "name": "34th Ordinary Session",
+  "number": 34,
+  "kind": "Ordinary",
+  "dates": "6–20 November 2003",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/453"
+ },
+ {
+  "id": "session-60",
+  "name": "36th Ordinary Session",
+  "number": 36,
+  "kind": "Ordinary",
+  "dates": "23 November – 7 December 2004",
+  "place": "SN",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/450"
+ },
+ {
+  "id": "session-61",
+  "name": "33rd Ordinary Session",
+  "number": 33,
+  "kind": "Ordinary",
+  "dates": "15–29 May 2003",
+  "place": "NE",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/454"
+ },
+ {
+  "id": "session-62",
+  "name": "15th Extra Ordinary Session",
+  "number": 15,
+  "kind": "Extraordinary",
+  "dates": "7–14 March 2014",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/420"
+ },
+ {
+  "id": "session-63",
+  "name": "50th Ordinary Session",
+  "number": 50,
+  "kind": "Ordinary",
+  "dates": "24 October – 5 November 2011",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/430"
+ },
+ {
+  "id": "session-64",
+  "name": "32nd Ordinary Session",
+  "number": 32,
+  "kind": "Ordinary",
+  "dates": "17–23 October 2002",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/455"
+ },
+ {
+  "id": "session-65",
+  "name": "27th Ordinary Session",
+  "number": 27,
+  "kind": "Ordinary",
+  "dates": "27 April – 11 May 2000",
+  "place": "DZ",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/460"
+ },
+ {
+  "id": "session-66",
+  "name": "55th Ordinary Session",
+  "number": 55,
+  "kind": "Ordinary",
+  "dates": "28 April – 12 May 2014",
+  "place": "AO",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/419"
+ },
+ {
+  "id": "session-67",
+  "name": "31st Ordinary Session",
+  "number": 31,
+  "kind": "Ordinary",
+  "dates": "2–16 May 2002",
+  "place": "ZA",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/456"
+ },
+ {
+  "id": "session-68",
+  "name": "26th Ordinary Session",
+  "number": 26,
+  "kind": "Ordinary",
+  "dates": "1–15 November 1999",
+  "place": "RW",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/461"
+ },
+ {
+  "id": "session-69",
+  "name": "35th Ordinary Session",
+  "number": 35,
+  "kind": "Ordinary",
+  "dates": "21 May – 4 June 2004",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/452"
+ },
+ {
+  "id": "session-70",
+  "name": "28th Ordinary Session",
+  "number": 28,
+  "kind": "Ordinary",
+  "dates": "23 October – 6 November 2000",
+  "place": "BJ",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/459"
+ },
+ {
+  "id": "session-71",
+  "name": "25th Ordinary Session",
+  "number": 25,
+  "kind": "Ordinary",
+  "dates": "26 April – 5 May 1999",
+  "place": "BI",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/462"
+ },
+ {
+  "id": "session-72",
+  "name": "24th Ordinary Session",
+  "number": 24,
+  "kind": "Ordinary",
+  "dates": "22–31 October 1998",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/463"
+ },
+ {
+  "id": "session-73",
+  "name": "30th Ordinary Session",
+  "number": 30,
+  "kind": "Ordinary",
+  "dates": "13–27 October 2001",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/457"
+ },
+ {
+  "id": "session-74",
+  "name": "29th Ordinary Session",
+  "number": 29,
+  "kind": "Ordinary",
+  "dates": "23 April – 7 May 2001",
+  "place": "LY",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/458"
+ },
+ {
+  "id": "session-75",
+  "name": "2nd Extraordinary Session",
+  "number": 2,
+  "kind": "Extraordinary",
+  "dates": "18–19 December 1995",
+  "place": "UG",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/480"
+ },
+ {
+  "id": "session-76",
+  "name": "20th Ordinary Session",
+  "number": 20,
+  "kind": "Ordinary",
+  "dates": "21–31 October 1996",
+  "place": "MU",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/478"
+ },
+ {
+  "id": "session-77",
+  "name": "19th Ordinary Session",
+  "number": 19,
+  "kind": "Ordinary",
+  "dates": "16 March – 4 April 1996",
+  "place": "BF",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/479"
+ },
+ {
+  "id": "session-78",
+  "name": "18th Ordinary Session",
+  "number": 18,
+  "kind": "Ordinary",
+  "dates": "2–11 October 1995",
+  "place": "CV",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/481"
+ },
+ {
+  "id": "session-79",
+  "name": "22nd Ordinary Session",
+  "number": 22,
+  "kind": "Ordinary",
+  "dates": "2–11 November 1997",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/465"
+ },
+ {
+  "id": "session-80",
+  "name": "17th Ordinary Session",
+  "number": 17,
+  "kind": "Ordinary",
+  "dates": "13–22 March 1995",
+  "place": "TG",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/482"
+ },
+ {
+  "id": "session-81",
+  "name": "13th Ordinary Session",
+  "number": 13,
+  "kind": "Ordinary",
+  "dates": "29 March – 7 April 1993",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/486"
+ },
+ {
+  "id": "session-82",
+  "name": "11th Ordinary Session",
+  "number": 11,
+  "kind": "Ordinary",
+  "dates": "2–9 March 1992",
+  "place": "TN",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/488"
+ },
+ {
+  "id": "session-83",
+  "name": "15th Ordinary Session",
+  "number": 15,
+  "kind": "Ordinary",
+  "dates": "18–27 April 1994",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/484"
+ },
+ {
+  "id": "session-84",
+  "name": "14th Ordinary Session",
+  "number": 14,
+  "kind": "Ordinary",
+  "dates": "1–10 December 1993",
+  "place": "ET",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/485"
+ },
+ {
+  "id": "session-85",
+  "name": "23rd Ordinary Session",
+  "number": 23,
+  "kind": "Ordinary",
+  "dates": "20–29 April 1998",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/464"
+ },
+ {
+  "id": "session-86",
+  "name": "10th Ordinary Session",
+  "number": 10,
+  "kind": "Ordinary",
+  "dates": "8–15 October 1991",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/489"
+ },
+ {
+  "id": "session-87",
+  "name": "12th Ordinary Session",
+  "number": 12,
+  "kind": "Ordinary",
+  "dates": "12–21 October 1992",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/487"
+ },
+ {
+  "id": "session-88",
+  "name": "6th Ordinary Session",
+  "number": 6,
+  "kind": "Ordinary",
+  "dates": "23 October – 4 November 1989",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/493"
+ },
+ {
+  "id": "session-89",
+  "name": "8th Ordinary Session",
+  "number": 8,
+  "kind": "Ordinary",
+  "dates": "8–21 October 1990",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/491"
+ },
+ {
+  "id": "session-90",
+  "name": "4th Ordinary Session",
+  "number": 4,
+  "kind": "Ordinary",
+  "dates": "17–26 October 1989",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/495"
+ },
+ {
+  "id": "session-91",
+  "name": "21st Ordinary Session",
+  "number": 21,
+  "kind": "Ordinary",
+  "dates": "14–24 April 1997",
+  "place": "MR",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/477"
+ },
+ {
+  "id": "session-92",
+  "name": "7th Ordinary Session",
+  "number": 7,
+  "kind": "Ordinary",
+  "dates": "18–28 April 1990",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/492"
+ },
+ {
+  "id": "session-93",
+  "name": "2nd Ordinary Session",
+  "number": 2,
+  "kind": "Ordinary",
+  "dates": "8–13 February 1988",
+  "place": "SN",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/497"
+ },
+ {
+  "id": "session-94",
+  "name": "9th Ordinary Session",
+  "number": 9,
+  "kind": "Ordinary",
+  "dates": "18–25 March 1991",
+  "place": "NG",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/490"
+ },
+ {
+  "id": "session-95",
+  "name": "3rd Ordinary Session",
+  "number": 3,
+  "kind": "Ordinary",
+  "dates": "18–28 April 1988",
+  "place": "GA",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/496"
+ },
+ {
+  "id": "session-96",
+  "name": "5th Ordinary Session",
+  "number": 5,
+  "kind": "Ordinary",
+  "dates": "3–14 April 1989",
+  "place": "LY",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/494"
+ },
+ {
+  "id": "session-97",
+  "name": "16th Ordinary Session",
+  "number": 16,
+  "kind": "Ordinary",
+  "dates": "25 October – 3 November 1994",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/483"
+ },
+ {
+  "id": "session-98",
+  "name": "33rd Extra-Ordinary Session",
+  "number": 33,
+  "kind": "Extraordinary",
+  "dates": "12–19 July 2021",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/577"
+ },
+ {
+  "id": "session-99",
+  "name": "68th Ordinary Session",
+  "number": 68,
+  "kind": "Ordinary",
+  "dates": "14 April – 4 May 2021",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/569"
+ },
+ {
+  "id": "session-100",
+  "name": "32nd Extraordinary Session",
+  "number": 32,
+  "kind": "Extraordinary",
+  "dates": "12 May 2021",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/576"
+ },
+ {
+  "id": "session-101",
+  "name": "69th Ordinary Session",
+  "number": 69,
+  "kind": "Ordinary",
+  "dates": "15 November – 5 December 2021",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/582"
+ },
+ {
+  "id": "session-102",
+  "name": "70th Ordinary Session",
+  "number": 70,
+  "kind": "Ordinary",
+  "dates": "23 February – 9 March 2022",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/583"
+ },
+ {
+  "id": "session-103",
+  "name": "35th Extra-Ordinary Session",
+  "number": 35,
+  "kind": "Extraordinary",
+  "dates": "4 April 2022",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/588"
+ },
+ {
+  "id": "session-104",
+  "name": "34th Extra-Ordinary Session",
+  "number": 34,
+  "kind": "Extraordinary",
+  "dates": "24 August 2021",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/587"
+ },
+ {
+  "id": "session-105",
+  "name": "71st Ordinary Session",
+  "number": 71,
+  "kind": "Ordinary",
+  "dates": "21 April – 13 May 2022",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/584"
+ },
+ {
+  "id": "session-106",
+  "name": "72nd Ordinary Session",
+  "number": 72,
+  "kind": "Ordinary",
+  "dates": "19 July – 2 August 2022",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/585"
+ },
+ {
+  "id": "session-107",
+  "name": "73rd Public Ordinary Session",
+  "number": 73,
+  "kind": "Ordinary",
+  "dates": "21 October – 10 November 2022",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/586"
+ },
+ {
+  "id": "session-108",
+  "name": "36th Extra-Ordinary Session",
+  "number": 36,
+  "kind": "Extraordinary",
+  "dates": "9 January 2023",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1282"
+ },
+ {
+  "id": "session-109",
+  "name": "75th Ordinary Session [Public]",
+  "number": 75,
+  "kind": "Ordinary",
+  "dates": "3–23 May 2023",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1302"
+ },
+ {
+  "id": "session-110",
+  "name": "74th Ordinary Session",
+  "number": 74,
+  "kind": "Ordinary",
+  "dates": "21 February – 7 March 2023",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1278"
+ },
+ {
+  "id": "session-111",
+  "name": "76th Ordinary Session [Private]",
+  "number": 76,
+  "kind": "Ordinary",
+  "dates": "19 July – 2 August 2023",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1320"
+ },
+ {
+  "id": "session-112",
+  "name": "78th Private Ordinary Session",
+  "number": 78,
+  "kind": "Ordinary",
+  "dates": "23 February – 8 March 2024",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1347"
+ },
+ {
+  "id": "session-113",
+  "name": "80th Private Ordinary Session",
+  "number": 80,
+  "kind": "Ordinary",
+  "dates": "24 July – 2 August 2024",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1349"
+ },
+ {
+  "id": "session-114",
+  "name": "77th Ordinary Session [Public]",
+  "number": 77,
+  "kind": "Ordinary",
+  "dates": "20 October – 9 November 2023",
+  "place": "TZ",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1337"
+ },
+ {
+  "id": "session-115",
+  "name": "79th Ordinary Session [Public]",
+  "number": 79,
+  "kind": "Ordinary",
+  "dates": "14 May – 3 June 2024",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1348"
+ },
+ {
+  "id": "session-116",
+  "name": "81st Ordinary Session [Public]",
+  "number": 81,
+  "kind": "Ordinary",
+  "dates": "17 October – 6 November 2024",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1350"
+ },
+ {
+  "id": "session-117",
+  "name": "37th Extra-Ordinary Session",
+  "number": 37,
+  "kind": "Extraordinary",
+  "dates": "2–6 December 2024",
+  "place": "SN",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1365"
+ },
+ {
+  "id": "session-118",
+  "name": "82nd Private Ordinary Session",
+  "number": 82,
+  "kind": "Ordinary",
+  "dates": "25 February – 11 March 2025",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1366"
+ },
+ {
+  "id": "session-119",
+  "name": "83rd Ordinary Session [Public]",
+  "number": 83,
+  "kind": "Ordinary",
+  "dates": "2–22 May 2025",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1367"
+ },
+ {
+  "id": "session-120",
+  "name": "84th Private Ordinary Session",
+  "number": 84,
+  "kind": "Ordinary",
+  "dates": "21–30 July 2025",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1370"
+ },
+ {
+  "id": "session-121",
+  "name": "38th Extra-Ordinary Session (Private)",
+  "number": 38,
+  "kind": "Extraordinary",
+  "dates": "19 September 2025",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1398"
+ },
+ {
+  "id": "session-122",
+  "name": "88th Ordinary Session (Private)",
+  "number": 88,
+  "kind": "Ordinary",
+  "dates": "17–31 July 2026",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1401"
+ },
+ {
+  "id": "session-123",
+  "name": "39th Extra-Ordinary Session (Private)",
+  "number": 39,
+  "kind": "Extraordinary",
+  "dates": "8–13 December 2025",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1391"
+ },
+ {
+  "id": "session-124",
+  "name": "86th Ordinary Session (Private)",
+  "number": 86,
+  "kind": "Ordinary",
+  "dates": "23 February – 9 March 2026",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1396"
+ },
+ {
+  "id": "session-125",
+  "name": "89th Ordinary Session (PUBLIC)",
+  "number": 89,
+  "kind": "Ordinary",
+  "dates": "12–21 October 2026",
+  "place": "SN",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1402"
+ },
+ {
+  "id": "session-126",
+  "name": "85th Ordinary Session [Public]",
+  "number": 85,
+  "kind": "Ordinary",
+  "dates": "21–30 October 2025",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1372"
+ },
+ {
+  "id": "session-127",
+  "name": "87th Ordinary Session [Public]",
+  "number": 87,
+  "kind": "Ordinary",
+  "dates": "24 April – 20 May 2026",
+  "place": "GM",
+  "format": "In-person",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1397"
+ },
+ {
+  "id": "session-128",
+  "name": "40th Extra-ordinary Session",
+  "number": 40,
+  "kind": "Extraordinary",
+  "dates": "6 November 2026",
+  "place": null,
+  "format": "Virtual",
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1406"
+ },
+ {
+  "id": "session-129",
+  "name": "90th Ordinary Session [Private]",
+  "number": 90,
+  "kind": "Ordinary",
+  "dates": "15 February – 1 March 2027",
+  "place": "GM",
+  "format": null,
+  "achpr_url": "https://achpr.au.int/en/taxonomy/term/1474"
+ }
+]

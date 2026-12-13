@@ -1,0 +1,18 @@
+label: تحريري
+type_settings:
+  states:
+    archived:
+      label: أرشفة
+    draft:
+      label: مسودة
+    published:
+      label: منشور
+  transitions:
+    archive:
+      label: أرشفة
+    archived_published:
+      label: استعادة
+    create_new_draft:
+      label: 'إنشاء مسودة جديدة'
+    publish:
+      label: نشر

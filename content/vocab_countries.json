@@ -1,0 +1,277 @@
+[
+ {
+  "id": "country-dz",
+  "iso2": "DZ",
+  "name": "Algeria"
+ },
+ {
+  "id": "country-ao",
+  "iso2": "AO",
+  "name": "Angola"
+ },
+ {
+  "id": "country-bj",
+  "iso2": "BJ",
+  "name": "Benin"
+ },
+ {
+  "id": "country-bw",
+  "iso2": "BW",
+  "name": "Botswana"
+ },
+ {
+  "id": "country-bf",
+  "iso2": "BF",
+  "name": "Burkina Faso"
+ },
+ {
+  "id": "country-bi",
+  "iso2": "BI",
+  "name": "Burundi"
+ },
+ {
+  "id": "country-cv",
+  "iso2": "CV",
+  "name": "Cabo Verde"
+ },
+ {
+  "id": "country-cm",
+  "iso2": "CM",
+  "name": "Cameroon"
+ },
+ {
+  "id": "country-cf",
+  "iso2": "CF",
+  "name": "Central African Republic"
+ },
+ {
+  "id": "country-td",
+  "iso2": "TD",
+  "name": "Chad"
+ },
+ {
+  "id": "country-km",
+  "iso2": "KM",
+  "name": "Comoros"
+ },
+ {
+  "id": "country-cg",
+  "iso2": "CG",
+  "name": "Republic of the Congo"
+ },
+ {
+  "id": "country-cd",
+  "iso2": "CD",
+  "name": "Democratic Republic of the Congo"
+ },
+ {
+  "id": "country-ci",
+  "iso2": "CI",
+  "name": "Côte d'Ivoire"
+ },
+ {
+  "id": "country-dj",
+  "iso2": "DJ",
+  "name": "Djibouti"
+ },
+ {
+  "id": "country-eg",
+  "iso2": "EG",
+  "name": "Egypt"
+ },
+ {
+  "id": "country-gq",
+  "iso2": "GQ",
+  "name": "Equatorial Guinea"
+ },
+ {
+  "id": "country-er",
+  "iso2": "ER",
+  "name": "Eritrea"
+ },
+ {
+  "id": "country-sz",
+  "iso2": "SZ",
+  "name": "Eswatini"
+ },
+ {
+  "id": "country-et",
+  "iso2": "ET",
+  "name": "Ethiopia"
+ },
+ {
+  "id": "country-ga",
+  "iso2": "GA",
+  "name": "Gabon"
+ },
+ {
+  "id": "country-gm",
+  "iso2": "GM",
+  "name": "The Gambia"
+ },
+ {
+  "id": "country-gh",
+  "iso2": "GH",
+  "name": "Ghana"
+ },
+ {
+  "id": "country-gn",
+  "iso2": "GN",
+  "name": "Guinea"
+ },
+ {
+  "id": "country-gw",
+  "iso2": "GW",
+  "name": "Guinea-Bissau"
+ },
+ {
+  "id": "country-ke",
+  "iso2": "KE",
+  "name": "Kenya"
+ },
+ {
+  "id": "country-ls",
+  "iso2": "LS",
+  "name": "Lesotho"
+ },
+ {
+  "id": "country-lr",
+  "iso2": "LR",
+  "name": "Liberia"
+ },
+ {
+  "id": "country-ly",
+  "iso2": "LY",
+  "name": "Libya"
+ },
+ {
+  "id": "country-mg",
+  "iso2": "MG",
+  "name": "Madagascar"
+ },
+ {
+  "id": "country-mw",
+  "iso2": "MW",
+  "name": "Malawi"
+ },
+ {
+  "id": "country-ml",
+  "iso2": "ML",
+  "name": "Mali"
+ },
+ {
+  "id": "country-mr",
+  "iso2": "MR",
+  "name": "Mauritania"
+ },
+ {
+  "id": "country-mu",
+  "iso2": "MU",
+  "name": "Mauritius"
+ },
+ {
+  "id": "country-ma",
+  "iso2": "MA",
+  "name": "Morocco"
+ },
+ {
+  "id": "country-mz",
+  "iso2": "MZ",
+  "name": "Mozambique"
+ },
+ {
+  "id": "country-na",
+  "iso2": "NA",
+  "name": "Namibia"
+ },
+ {
+  "id": "country-ne",
+  "iso2": "NE",
+  "name": "Niger"
+ },
+ {
+  "id": "country-ng",
+  "iso2": "NG",
+  "name": "Nigeria"
+ },
+ {
+  "id": "country-rw",
+  "iso2": "RW",
+  "name": "Rwanda"
+ },
+ {
+  "id": "country-eh",
+  "iso2": "EH",
+  "name": "Sahrawi Arab Democratic Republic"
+ },
+ {
+  "id": "country-st",
+  "iso2": "ST",
+  "name": "São Tomé and Príncipe"
+ },
+ {
+  "id": "country-sn",
+  "iso2": "SN",
+  "name": "Senegal"
+ },
+ {
+  "id": "country-sc",
+  "iso2": "SC",
+  "name": "Seychelles"
+ },
+ {
+  "id": "country-sl",
+  "iso2": "SL",
+  "name": "Sierra Leone"
+ },
+ {
+  "id": "country-so",
+  "iso2": "SO",
+  "name": "Somalia"
+ },
+ {
+  "id": "country-za",
+  "iso2": "ZA",
+  "name": "South Africa"
+ },
+ {
+  "id": "country-ss",
+  "iso2": "SS",
+  "name": "South Sudan"
+ },
+ {
+  "id": "country-sd",
+  "iso2": "SD",
+  "name": "Sudan"
+ },
+ {
+  "id": "country-tz",
+  "iso2": "TZ",
+  "name": "Tanzania"
+ },
+ {
+  "id": "country-tg",
+  "iso2": "TG",
+  "name": "Togo"
+ },
+ {
+  "id": "country-tn",
+  "iso2": "TN",
+  "name": "Tunisia"
+ },
+ {
+  "id": "country-ug",
+  "iso2": "UG",
+  "name": "Uganda"
+ },
+ {
+  "id": "country-zm",
+  "iso2": "ZM",
+  "name": "Zambia"
+ },
+ {
+  "id": "country-zw",
+  "iso2": "ZW",
+  "name": "Zimbabwe"
+ }
+]

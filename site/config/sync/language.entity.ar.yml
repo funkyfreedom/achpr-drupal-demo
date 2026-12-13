@@ -1,0 +1,9 @@
+uuid: 04c10e23-f2b1-402a-8438-5be3aa0a6865
+langcode: en
+status: true
+dependencies: {  }
+id: ar
+label: Arabic
+direction: rtl
+weight: 0
+locked: false

@@ -1,0 +1,14 @@
+_core:
+  default_config_hash: 8Dt5RwcCjBWPI26uQwNdylRsMslnf_lXx8DlHKso6BQ
+langcode: en
+uuid: 4a21f827-831c-40af-85b2-0d815ca05e71
+name: 'ACHPR Drupal demo'
+mail: admin@example.com
+slogan: ''
+page:
+  403: ''
+  404: ''
+  front: /node
+weight_select_max: 100
+default_langcode: en
+mail_notification: null
