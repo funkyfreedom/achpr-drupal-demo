@@ -1,0 +1,133 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - achpr_migrate
+id: achpr_recommendation
+label: Recommendations
+migration_group: achpr
+migration_tags:
+- achpr
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+  - content:recommendations.json
+  item_selector: ''
+  fields:
+  - name: id
+    label: id
+    selector: id
+  - name: title
+    label: title
+    selector: title
+  - name: text
+    label: text
+    selector: text
+  - name: document
+    label: document
+    selector: document
+  - name: heading
+    label: heading
+    selector: heading
+  - name: source_kind
+    label: source_kind
+    selector: source_kind
+  - name: addressees
+    label: addressees
+    selector: addressees
+  - name: countries
+    label: countries
+    selector: countries
+  - name: standards
+    label: standards
+    selector: standards
+  - name: charter_articles
+    label: charter_articles
+    selector: charter_articles
+  - name: themes
+    label: themes
+    selector: themes
+  - name: topics
+    label: topics
+    selector: topics
+  - name: year
+    label: year
+    selector: year
+  ids:
+    id:
+      type: string
+process:
+  title: title
+  langcode:
+    plugin: default_value
+    default_value: en
+  field_source_id: id
+  field_body/value: text
+  field_body/format:
+    plugin: default_value
+    default_value: plain_text
+  field_document:
+    plugin: migration_lookup
+    migration: achpr_document
+    source: document
+    no_stub: true
+  field_heading: heading
+  field_source_kind: source_kind
+  field_addressees:
+  - plugin: skip_on_empty
+    method: process
+    source: addressees
+  - plugin: migration_lookup
+    migration: achpr_term_addressee
+    no_stub: true
+  field_countries:
+  - plugin: skip_on_empty
+    method: process
+    source: countries
+  - plugin: migration_lookup
+    migration: achpr_term_country
+    no_stub: true
+  field_standards:
+  - plugin: skip_on_empty
+    method: process
+    source: standards
+  - plugin: migration_lookup
+    migration: achpr_term_standard
+    no_stub: true
+  field_charter_articles: charter_articles
+  field_themes:
+  - plugin: skip_on_empty
+    method: process
+    source: themes
+  - plugin: migration_lookup
+    migration: achpr_term_theme
+    no_stub: true
+  field_topics:
+  - plugin: skip_on_empty
+    method: process
+    source: topics
+  - plugin: migration_lookup
+    migration: achpr_term_topic
+    no_stub: true
+  field_year: year
+  status:
+    plugin: default_value
+    default_value: 1
+  uid:
+    plugin: default_value
+    default_value: 1
+destination:
+  plugin: entity:node
+  default_bundle: recommendation
+migration_dependencies:
+  required:
+  - achpr_document
+  - achpr_term_addressee
+  - achpr_term_country
+  - achpr_term_standard
+  - achpr_term_theme
+  - achpr_term_topic
+  optional: []

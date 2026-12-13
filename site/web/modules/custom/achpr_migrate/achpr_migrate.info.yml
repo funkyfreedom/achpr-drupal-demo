@@ -1,0 +1,12 @@
+name: 'ACHPR import'
+type: module
+description: 'Imports the sample content (content/drupal/*.json) with Migrate. Rerun with drush migrate:import --group=achpr --update.'
+package: ACHPR
+core_version_requirement: ^11
+dependencies:
+  - drupal:migrate
+  - migrate_plus:migrate_plus
+  - migrate_tools:migrate_tools
+  - drupal:node
+  - drupal:taxonomy
+  - drupal:content_translation

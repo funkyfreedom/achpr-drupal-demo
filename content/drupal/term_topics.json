@@ -1,0 +1,286 @@
+[
+ {
+  "id": "topic-abortion-and-reproductive-health",
+  "name": "Abortion and reproductive health"
+ },
+ {
+  "id": "topic-access-to-information",
+  "name": "Access to information"
+ },
+ {
+  "id": "topic-agenda-2063",
+  "name": "Agenda 2063"
+ },
+ {
+  "id": "topic-albinism",
+  "name": "Albinism"
+ },
+ {
+  "id": "topic-anglophone-crisis-in-cameroon",
+  "name": "Anglophone crisis in Cameroon"
+ },
+ {
+  "id": "topic-artificial-intelligence",
+  "name": "Artificial intelligence"
+ },
+ {
+  "id": "topic-batwa",
+  "name": "Batwa"
+ },
+ {
+  "id": "topic-birth-registration",
+  "name": "Birth registration"
+ },
+ {
+  "id": "topic-boko-haram-and-the-lake-chad-region",
+  "name": "Boko Haram and the Lake Chad region"
+ },
+ {
+  "id": "topic-business-and-human-rights",
+  "name": "Business and human rights"
+ },
+ {
+  "id": "topic-covid-19",
+  "name": "COVID-19"
+ },
+ {
+  "id": "topic-cabo-delgado",
+  "name": "Cabo Delgado"
+ },
+ {
+  "id": "topic-child-marriage",
+  "name": "Child marriage"
+ },
+ {
+  "id": "topic-child-soldiers",
+  "name": "Child soldiers"
+ },
+ {
+  "id": "topic-climate-change",
+  "name": "Climate change"
+ },
+ {
+  "id": "topic-corruption",
+  "name": "Corruption"
+ },
+ {
+  "id": "topic-country-situations",
+  "name": "Country situations"
+ },
+ {
+  "id": "topic-coups-and-unconstitutional-changes-of-government",
+  "name": "Coups and unconstitutional changes of government"
+ },
+ {
+  "id": "topic-criminal-defamation",
+  "name": "Criminal defamation"
+ },
+ {
+  "id": "topic-darfur",
+  "name": "Darfur"
+ },
+ {
+  "id": "topic-death-penalty",
+  "name": "Death penalty"
+ },
+ {
+  "id": "topic-death-row",
+  "name": "Death row"
+ },
+ {
+  "id": "topic-digital-violence-against-women",
+  "name": "Digital violence against women"
+ },
+ {
+  "id": "topic-economic-social-and-cultural-rights",
+  "name": "Economic, social and cultural rights"
+ },
+ {
+  "id": "topic-elections",
+  "name": "Elections"
+ },
+ {
+  "id": "topic-endorois",
+  "name": "Endorois"
+ },
+ {
+  "id": "topic-enforced-disappearances",
+  "name": "Enforced disappearances"
+ },
+ {
+  "id": "topic-extractive-industries",
+  "name": "Extractive industries"
+ },
+ {
+  "id": "topic-female-genital-mutilation",
+  "name": "Female genital mutilation"
+ },
+ {
+  "id": "topic-forced-evictions",
+  "name": "Forced evictions"
+ },
+ {
+  "id": "topic-freedom-of-association-and-assembly",
+  "name": "Freedom of association and assembly"
+ },
+ {
+  "id": "topic-freedom-of-expression",
+  "name": "Freedom of expression"
+ },
+ {
+  "id": "topic-freedom-of-religion",
+  "name": "Freedom of religion"
+ },
+ {
+  "id": "topic-hiv-and-aids",
+  "name": "HIV and AIDS"
+ },
+ {
+  "id": "topic-human-rights-defenders",
+  "name": "Human rights defenders"
+ },
+ {
+  "id": "topic-indigenous-peoples-and-minorities",
+  "name": "Indigenous peoples and minorities"
+ },
+ {
+  "id": "topic-informal-economy-workers",
+  "name": "Informal economy workers"
+ },
+ {
+  "id": "topic-internally-displaced-persons",
+  "name": "Internally displaced persons"
+ },
+ {
+  "id": "topic-internet-shutdowns",
+  "name": "Internet shutdowns"
+ },
+ {
+  "id": "topic-land-rights-and-land-grabbing",
+  "name": "Land rights and land grabbing"
+ },
+ {
+  "id": "topic-migrants",
+  "name": "Migrants"
+ },
+ {
+  "id": "topic-mining-and-oil",
+  "name": "Mining and oil"
+ },
+ {
+  "id": "topic-ogiek",
+  "name": "Ogiek"
+ },
+ {
+  "id": "topic-older-persons",
+  "name": "Older persons"
+ },
+ {
+  "id": "topic-online-and-digital-rights",
+  "name": "Online and digital rights"
+ },
+ {
+  "id": "topic-persons-with-disabilities",
+  "name": "Persons with disabilities"
+ },
+ {
+  "id": "topic-petty-offences-and-vagrancy-laws",
+  "name": "Petty offences and vagrancy laws"
+ },
+ {
+  "id": "topic-police-use-of-force",
+  "name": "Police use of force"
+ },
+ {
+  "id": "topic-prison-overcrowding",
+  "name": "Prison overcrowding"
+ },
+ {
+  "id": "topic-refugees",
+  "name": "Refugees"
+ },
+ {
+  "id": "topic-reprisals",
+  "name": "Reprisals"
+ },
+ {
+  "id": "topic-right-to-education",
+  "name": "Right to education"
+ },
+ {
+  "id": "topic-right-to-food",
+  "name": "Right to food"
+ },
+ {
+  "id": "topic-right-to-health",
+  "name": "Right to health"
+ },
+ {
+  "id": "topic-safety-of-journalists",
+  "name": "Safety of journalists"
+ },
+ {
+  "id": "topic-sexual-orientation-and-gender-identity",
+  "name": "Sexual orientation and gender identity"
+ },
+ {
+  "id": "topic-sexual-violence",
+  "name": "Sexual violence"
+ },
+ {
+  "id": "topic-sexual-violence-in-conflict",
+  "name": "Sexual violence in conflict"
+ },
+ {
+  "id": "topic-slavery",
+  "name": "Slavery"
+ },
+ {
+  "id": "topic-statelessness-and-nationality",
+  "name": "Statelessness and nationality"
+ },
+ {
+  "id": "topic-the-sahel",
+  "name": "The Sahel"
+ },
+ {
+  "id": "topic-tigray-conflict",
+  "name": "Tigray conflict"
+ },
+ {
+  "id": "topic-torture",
+  "name": "Torture"
+ },
+ {
+  "id": "topic-trade-in-torture-tools",
+  "name": "Trade in torture tools"
+ },
+ {
+  "id": "topic-trafficking-in-persons",
+  "name": "Trafficking in persons"
+ },
+ {
+  "id": "topic-transitional-justice",
+  "name": "Transitional justice"
+ },
+ {
+  "id": "topic-water-and-sanitation",
+  "name": "Water and sanitation"
+ },
+ {
+  "id": "topic-western-sahara",
+  "name": "Western Sahara"
+ },
+ {
+  "id": "topic-witchcraft-and-ritual-attacks",
+  "name": "Witchcraft and ritual attacks"
+ },
+ {
+  "id": "topic-women-s-rights-days",
+  "name": "Women's rights days"
+ },
+ {
+  "id": "topic-xenophobia",
+  "name": "Xenophobia"
+ }
+]

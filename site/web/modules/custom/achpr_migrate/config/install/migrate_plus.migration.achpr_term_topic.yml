@@ -1,0 +1,40 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - achpr_migrate
+id: achpr_term_topic
+label: 'Terms: topic'
+migration_group: achpr
+migration_tags:
+- achpr
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+  - content:term_topics.json
+  item_selector: ''
+  fields:
+  - name: id
+    label: id
+    selector: id
+  - name: name
+    label: name
+    selector: name
+  ids:
+    id:
+      type: string
+process:
+  name: name
+  field_source_id: id
+  langcode:
+    plugin: default_value
+    default_value: en
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: topic
+migration_dependencies:
+  required: []
+  optional: []

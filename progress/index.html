@@ -22,7 +22,7 @@ p{margin:0 0 10px}.mute{color:var(--mute)}a{color:var(--g)}
 </style>
 <h1>ACHPR Drupal demo: progress</h1>
 <p class="mute">A feasibility build: can the functions of africanstandards.org run on Drupal? Not an official page of the African Commission.</p>
-<div class="note"><p class="mute" style="margin:0">Last update: <span id="updated">13 December 2026, 09:50 UTC</span></p><p class="now" id="now" style="margin:4px 0 0">Now: paused after step 1. Next is the content model.</p></div>
+<div class="note"><p class="mute" style="margin:0">Last update: <span id="updated">13 December 2026, 10:25 UTC</span></p><p class="now" id="now" style="margin:4px 0 0">Now: step 4, pages and lists.</p></div>
 
 <style>
 ol.steps{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
@@ -34,12 +34,12 @@ ol.steps small{display:block;color:var(--mute)}
 <ol class="steps" id="steps">
 <li><span class="st done">Done</span><div>Sample content<small>116 documents, 14 decisions, 138 recommendations, all references checked</small></div></li>
 <li><span class="st done">Done</span><div>Work plan<small>WORKPLAN.md</small></div></li>
-<li><span class="st wait">Waiting</span><div>0. Repository<small>Daniel to create achpr-drupal-demo (private)</small></div></li>
+<li><span class="st done">Done</span><div>0. Repository<small>funkyfreedom/achpr-drupal-demo, private, all work saved there</small></div></li>
 <li><span class="st done">Done</span><div>0. Server<small>Hostinger KVM 2, Paris, Ubuntu 24.04 with Docker: running, nothing deployed yet</small></div></li>
 <li><span class="st done">Done</span><div>1. Drupal skeleton in the workspace<small>Drupal 11.5 with the search, filter and import modules; English, French, Arabic and Portuguese switched on</small></div></li>
-<li><span class="st wait">To do</span><div>2. Content model<small>Document, Decision, Recommendation, Instrument, 8 vocabularies</small></div></li>
-<li><span class="st wait">To do</span><div>3. Import<small>From the sample files, English and French</small></div></li>
-<li><span class="st wait">To do</span><div>4. Pages and lists</div></li>
+<li><span class="st done">Done</span><div>2. Content model<small>6 content types and 8 vocabularies; documents, decisions and recommendations translatable</small></div></li>
+<li><span class="st done">Done</span><div>3. Import<small>1,391 records in 9 seconds, 26 of 26 checks passed, a second run creates nothing new</small></div></li>
+<li><span class="st run">Running</span><div>4. Pages and lists</div></li>
 <li><span class="st wait">To do</span><div>5. Charts</div></li>
 <li><span class="st wait">To do</span><div>6. Server deploy<small>drupal-demo.africanstandards.org, password protected</small></div></li>
 <li><span class="st wait">To do</span><div>7. Search and filters with Meilisearch</div></li>
@@ -56,9 +56,9 @@ td:first-child{white-space:nowrap;color:var(--mute);width:48px}td:last-child{wid
 <h2>Functions to prove</h2>
 <table id="functions">
 <tr><th></th><th>Function</th><th>Status</th></tr>
-<tr><td>F1</td><td>Content model as configuration</td><td class="st wait">To do</td></tr>
-<tr><td>F2</td><td>Import, repeatable with no duplicates</td><td class="st wait">To do</td></tr>
-<tr><td>F3</td><td>English and French, with fallback and labels</td><td class="st wait">To do</td></tr>
+<tr><td>F1</td><td>Content model as configuration</td><td class="st done">Works</td></tr>
+<tr><td>F2</td><td>Import, repeatable with no duplicates</td><td class="st done">Works</td></tr>
+<tr><td>F3</td><td>English and French, with fallback and labels</td><td class="st run">Started</td></tr>
 <tr><td>F4</td><td>Arabic, right-to-left layout</td><td class="st run">Started</td></tr>
 <tr><td>F5</td><td>Search with Meilisearch</td><td class="st wait">To do</td></tr>
 <tr><td>F6</td><td>Filters by type, country, theme, session, year, language</td><td class="st wait">To do</td></tr>
@@ -78,6 +78,9 @@ ul.log{list-style:none;margin:0;padding:0}ul.log li{padding:10px 0;border-top:1p
 </style>
 <h2>Log</h2>
 <ul class="log" id="log">
+<li><time>13 Dec, 10:25 UTC</time>Step 3 done. The sample imported with Drupal's own import tools: 116 documents (56 with a French version), 14 decisions, 295 citations, 821 references to Charter articles, 138 recommendations, 7 instruments and 396 terms. All 26 checks against the sample files passed, and a second run created nothing new. A French page shows French text and menus; an Arabic page mirrors the layout and falls back to English text where there is no Arabic version.</li>
+<li><time>13 Dec, 10:10 UTC</time>Step 2 done: the content model, saved as configuration files. French, Arabic and Portuguese interface texts downloaded (about 11,900, 7,100 and 10,100 strings).</li>
+<li><time>13 Dec, 10:00 UTC</time>Repository created by Daniel and the work so far saved to it. Work handed from Fable to Opus.</li>
 <li><time>13 Dec, 09:50 UTC</time>Step 1 done. Drupal 11.5 installed in the workspace with its modules and four languages. Arabic pages come out right-to-left. Two findings: this Drupal version installs bare, with no public theme or content types, so both were set by hand; and the French menu texts could not download here, so they will be fetched on the server.</li>
 <li><time>13 Dec, 09:46 UTC</time>Server is running in Paris.</li>
 <li><time>13 Dec, 09:38 UTC</time>Server setup requested: Paris data centre, Ubuntu 24.04 with Docker. Drupal 11 download started in the workspace.</li>

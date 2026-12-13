@@ -1,0 +1,51 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - achpr_migrate
+id: achpr_term_mechanism
+label: 'Terms: mechanism'
+migration_group: achpr
+migration_tags:
+- achpr
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+  - content:term_mechanisms.json
+  item_selector: ''
+  fields:
+  - name: id
+    label: id
+    selector: id
+  - name: name
+    label: name
+    selector: name
+  - name: short_name
+    label: short_name
+    selector: short_name
+  - name: about
+    label: about
+    selector: about
+  ids:
+    id:
+      type: string
+process:
+  name: name
+  field_source_id: id
+  langcode:
+    plugin: default_value
+    default_value: en
+  field_short_name: short_name
+  description/value: about
+  description/format:
+    plugin: default_value
+    default_value: plain_text
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: mechanism
+migration_dependencies:
+  required: []
+  optional: []

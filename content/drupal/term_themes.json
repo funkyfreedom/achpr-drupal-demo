@@ -1,0 +1,94 @@
+[
+ {
+  "id": "theme-women-s-rights",
+  "name": "Women's rights"
+ },
+ {
+  "id": "theme-children",
+  "name": "Children"
+ },
+ {
+  "id": "theme-death-penalty",
+  "name": "Death penalty"
+ },
+ {
+  "id": "theme-torture-and-ill-treatment",
+  "name": "Torture and ill-treatment"
+ },
+ {
+  "id": "theme-prisons-detention-and-policing",
+  "name": "Prisons, detention and policing"
+ },
+ {
+  "id": "theme-killings-and-enforced-disappearances",
+  "name": "Killings and enforced disappearances"
+ },
+ {
+  "id": "theme-freedom-of-expression-and-access-to-information",
+  "name": "Freedom of expression and access to information"
+ },
+ {
+  "id": "theme-human-rights-defenders-and-civic-space",
+  "name": "Human rights defenders and civic space"
+ },
+ {
+  "id": "theme-elections-democracy-and-governance",
+  "name": "Elections, democracy and governance"
+ },
+ {
+  "id": "theme-conflict-and-crisis-situations",
+  "name": "Conflict and crisis situations"
+ },
+ {
+  "id": "theme-refugees-displacement-and-migration",
+  "name": "Refugees, displacement and migration"
+ },
+ {
+  "id": "theme-indigenous-peoples-and-minorities",
+  "name": "Indigenous peoples and minorities"
+ },
+ {
+  "id": "theme-older-persons-disability-and-albinism",
+  "name": "Older persons, disability and albinism"
+ },
+ {
+  "id": "theme-health-hiv-and-pandemics",
+  "name": "Health, HIV and pandemics"
+ },
+ {
+  "id": "theme-economic-social-and-cultural-rights",
+  "name": "Economic, social and cultural rights"
+ },
+ {
+  "id": "theme-land-environment-climate-and-extractives",
+  "name": "Land, environment, climate and extractives"
+ },
+ {
+  "id": "theme-justice-fair-trial-and-accountability",
+  "name": "Justice, fair trial and accountability"
+ },
+ {
+  "id": "theme-terrorism-and-security",
+  "name": "Terrorism and security"
+ },
+ {
+  "id": "theme-sexual-orientation-and-gender-identity",
+  "name": "Sexual orientation and gender identity"
+ },
+ {
+  "id": "theme-slavery-and-trafficking",
+  "name": "Slavery and trafficking"
+ },
+ {
+  "id": "theme-corruption",
+  "name": "Corruption"
+ },
+ {
+  "id": "theme-peoples-rights-to-self-determination-and-development",
+  "name": "Peoples' rights to self-determination and development"
+ },
+ {
+  "id": "theme-the-commission-s-own-work",
+  "name": "The Commission's own work"
+ }
+]

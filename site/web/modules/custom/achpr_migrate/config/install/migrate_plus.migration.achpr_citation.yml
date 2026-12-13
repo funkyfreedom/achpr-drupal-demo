@@ -1,0 +1,81 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - achpr_migrate
+id: achpr_citation
+label: Citations
+migration_group: achpr
+migration_tags:
+- achpr
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+  - content:citations.json
+  item_selector: ''
+  fields:
+  - name: id
+    label: id
+    selector: id
+  - name: title
+    label: title
+    selector: title
+  - name: from_decision
+    label: from_decision
+    selector: from_decision
+  - name: from_paragraph
+    label: from_paragraph
+    selector: from_paragraph
+  - name: to_decision
+    label: to_decision
+    selector: to_decision
+  - name: to_communication
+    label: to_communication
+    selector: to_communication
+  - name: to_paragraph
+    label: to_paragraph
+    selector: to_paragraph
+  - name: quote
+    label: quote
+    selector: quote
+  ids:
+    id:
+      type: string
+process:
+  title: title
+  langcode:
+    plugin: default_value
+    default_value: en
+  field_source_id: id
+  field_from_decision:
+    plugin: migration_lookup
+    migration: achpr_decision
+    source: from_decision
+    no_stub: true
+  field_from_paragraph: from_paragraph
+  field_to_decision:
+  - plugin: skip_on_empty
+    method: process
+    source: to_decision
+  - plugin: migration_lookup
+    migration: achpr_decision
+    no_stub: true
+  field_to_communication: to_communication
+  field_to_paragraph: to_paragraph
+  field_quote: quote
+  status:
+    plugin: default_value
+    default_value: 1
+  uid:
+    plugin: default_value
+    default_value: 1
+destination:
+  plugin: entity:node
+  default_bundle: citation
+migration_dependencies:
+  required:
+  - achpr_decision
+  optional: []

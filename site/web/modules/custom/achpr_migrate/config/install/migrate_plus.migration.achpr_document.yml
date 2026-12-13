@@ -1,0 +1,155 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - achpr_migrate
+id: achpr_document
+label: Documents (original language)
+migration_group: achpr
+migration_tags:
+- achpr
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+  - content:documents.json
+  item_selector: ''
+  fields:
+  - name: id
+    label: id
+    selector: id
+  - name: langcode
+    label: langcode
+    selector: langcode
+  - name: title
+    label: title
+    selector: title
+  - name: body
+    label: body
+    selector: body
+  - name: date
+    label: date
+    selector: date
+  - name: date_precision
+    label: date_precision
+    selector: date_precision
+  - name: type
+    label: type
+    selector: type
+  - name: countries
+    label: countries
+    selector: countries
+  - name: themes
+    label: themes
+    selector: themes
+  - name: topics
+    label: topics
+    selector: topics
+  - name: sessions
+    label: sessions
+    selector: sessions
+  - name: mechanisms
+    label: mechanisms
+    selector: mechanisms
+  - name: achpr_url
+    label: achpr_url
+    selector: achpr_url
+  - name: achpr_node
+    label: achpr_node
+    selector: achpr_node
+  - name: files
+    label: files
+    selector: files
+  - name: langs_on_achpr
+    label: langs_on_achpr
+    selector: langs_on_achpr
+  - name: excerpt
+    label: excerpt
+    selector: excerpt
+  - name: kind
+    label: kind
+    selector: kind
+  ids:
+    id:
+      type: string
+process:
+  title: title
+  langcode: langcode
+  field_source_id: id
+  field_body/value: body
+  field_body/format:
+    plugin: default_value
+    default_value: full_html
+  field_date: date
+  field_date_precision: date_precision
+  field_doc_type:
+    plugin: migration_lookup
+    migration: achpr_term_doc_type
+    source: type
+    no_stub: true
+  field_countries:
+  - plugin: skip_on_empty
+    method: process
+    source: countries
+  - plugin: migration_lookup
+    migration: achpr_term_country
+    no_stub: true
+  field_themes:
+  - plugin: skip_on_empty
+    method: process
+    source: themes
+  - plugin: migration_lookup
+    migration: achpr_term_theme
+    no_stub: true
+  field_topics:
+  - plugin: skip_on_empty
+    method: process
+    source: topics
+  - plugin: migration_lookup
+    migration: achpr_term_topic
+    no_stub: true
+  field_sessions:
+  - plugin: skip_on_empty
+    method: process
+    source: sessions
+  - plugin: migration_lookup
+    migration: achpr_term_session
+    no_stub: true
+  field_mechanisms:
+  - plugin: skip_on_empty
+    method: process
+    source: mechanisms
+  - plugin: migration_lookup
+    migration: achpr_term_mechanism
+    no_stub: true
+  field_achpr_url/uri: achpr_url
+  field_achpr_node: achpr_node
+  field_files:
+    plugin: sub_process
+    source: files
+    process:
+      uri: uri
+      title: title
+  field_langs_on_achpr: langs_on_achpr
+  field_excerpt: excerpt
+  field_translation_kind: kind
+  status:
+    plugin: default_value
+    default_value: 1
+  uid:
+    plugin: default_value
+    default_value: 1
+destination:
+  plugin: entity:node
+  default_bundle: document
+migration_dependencies:
+  required:
+  - achpr_term_doc_type
+  - achpr_term_country
+  - achpr_term_theme
+  - achpr_term_topic
+  - achpr_term_session
+  - achpr_term_mechanism
+  optional: []

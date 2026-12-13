@@ -1,0 +1,46 @@
+[
+ {
+  "id": "addressee-respondent-state",
+  "name": "Respondent State"
+ },
+ {
+  "id": "addressee-all-states-parties",
+  "name": "All States Parties"
+ },
+ {
+  "id": "addressee-african-union-organs",
+  "name": "African Union organs"
+ },
+ {
+  "id": "addressee-united-nations-and-international-partners",
+  "name": "United Nations and international partners"
+ },
+ {
+  "id": "addressee-national-human-rights-institutions",
+  "name": "National human rights institutions"
+ },
+ {
+  "id": "addressee-civil-society-and-ngos",
+  "name": "Civil society and NGOs"
+ },
+ {
+  "id": "addressee-parties-to-conflict-and-armed-groups",
+  "name": "Parties to conflict and armed groups"
+ },
+ {
+  "id": "addressee-business-and-companies",
+  "name": "Business and companies"
+ },
+ {
+  "id": "addressee-media",
+  "name": "Media"
+ },
+ {
+  "id": "addressee-traditional-and-religious-leaders",
+  "name": "Traditional and religious leaders"
+ },
+ {
+  "id": "addressee-parliament-judiciary-and-security-forces",
+  "name": "Parliament, judiciary and security forces"
+ }
+]

@@ -1,0 +1,80 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - achpr_migrate
+id: achpr_provision
+label: Provision references
+migration_group: achpr
+migration_tags:
+- achpr
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+  - content:provisions.json
+  item_selector: ''
+  fields:
+  - name: id
+    label: id
+    selector: id
+  - name: title
+    label: title
+    selector: title
+  - name: from_decision
+    label: from_decision
+    selector: from_decision
+  - name: from_paragraph
+    label: from_paragraph
+    selector: from_paragraph
+  - name: instrument
+    label: instrument
+    selector: instrument
+  - name: article
+    label: article
+    selector: article
+  - name: sub
+    label: sub
+    selector: sub
+  - name: quote
+    label: quote
+    selector: quote
+  ids:
+    id:
+      type: string
+process:
+  title: title
+  langcode:
+    plugin: default_value
+    default_value: en
+  field_source_id: id
+  field_from_decision:
+    plugin: migration_lookup
+    migration: achpr_decision
+    source: from_decision
+    no_stub: true
+  field_from_paragraph: from_paragraph
+  field_instrument:
+    plugin: migration_lookup
+    migration: achpr_instrument
+    source: instrument
+    no_stub: true
+  field_article: article
+  field_sub: sub
+  field_quote: quote
+  status:
+    plugin: default_value
+    default_value: 1
+  uid:
+    plugin: default_value
+    default_value: 1
+destination:
+  plugin: entity:node
+  default_bundle: provision_ref
+migration_dependencies:
+  required:
+  - achpr_decision
+  - achpr_instrument
+  optional: []

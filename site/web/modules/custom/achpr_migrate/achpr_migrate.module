@@ -1,0 +1,28 @@
+<?php
+
+/**
+ * @file
+ * Points the import at the content folder, wherever the site is installed.
+ *
+ * Migrations name their files as content:NAME.json. The folder defaults to
+ * the repository's content/drupal (two levels above the web root) and can be
+ * changed with $settings['achpr_content_dir'] in settings.php.
+ */
+
+use Drupal\Core\Site\Settings;
+
+/**
+ * Implements hook_migration_plugins_alter().
+ */
+function achpr_migrate_migration_plugins_alter(array &$migrations) {
+  $dir = Settings::get('achpr_content_dir', DRUPAL_ROOT . '/../../content/drupal');
+  foreach ($migrations as &$m) {
+    if (!empty($m['source']['urls'])) {
+      foreach ((array) $m['source']['urls'] as $k => $u) {
+        if (str_starts_with($u, 'content:')) {
+          $m['source']['urls'][$k] = rtrim($dir, '/') . '/' . substr($u, 8);
+        }
+      }
+    }
+  }
+}

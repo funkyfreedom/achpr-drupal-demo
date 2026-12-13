@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - achpr_migrate
+id: achpr
+label: ACHPR sample content
+description: Sample content from African Standards
+source_type: JSON files in content/drupal
+module: null
+shared_configuration: null
