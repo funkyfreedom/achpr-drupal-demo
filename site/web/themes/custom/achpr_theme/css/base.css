@@ -1,0 +1,3 @@
+/* Base: consistent box model and media, loaded before the theme. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+svg,img,video{max-width:100%}

@@ -1,4 +1,4 @@
-/* ACHPR demo theme.
+/* ACHPR demo theme (v2, 15 Dec 2026).
    Colours from achpr.au.int: green #0D5919, gold #BD9F53. Gold carries
    accents and large shapes; text stays dark or white for contrast. */
 :root{
@@ -242,3 +242,6 @@ main td[headers*=countries],main td.views-field-field-countries{min-width:140px}
 .act-svg .base{stroke:#c9d2cc;stroke-width:1}
 .act-svg .val{font:600 12px Inter,system-ui,sans-serif;fill:#14211a}
 .act-svg .yr{font:500 12px Inter,system-ui,sans-serif;fill:#5b665f}
+/* Core helpers, repeated here so the page holds up without the core base file. */
+.hidden{display:none}
+.invisible{visibility:hidden}

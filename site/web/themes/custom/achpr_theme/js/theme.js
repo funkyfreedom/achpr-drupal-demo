@@ -1,3 +1,4 @@
+/* ACHPR demo theme script (v2, 15 Dec 2026). */
 (function (Drupal, once) {
   Drupal.behaviors.achprMenu = {
     attach(context) {

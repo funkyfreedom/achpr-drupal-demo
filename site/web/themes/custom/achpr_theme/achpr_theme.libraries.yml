@@ -1,6 +1,7 @@
 global:
   css:
     base:
+      css/base.css: {}
       css/fonts.css: {}
     theme:
       css/theme.css: {}
