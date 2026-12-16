@@ -43,7 +43,7 @@ function achpr_site_page_attachments(array &$attachments) {
   $head[] = [['#tag' => 'link', '#attributes' => ['rel' => 'icon', 'type' => 'image/svg+xml', 'href' => $mod . 'favicon.svg']], 'achpr_icon_svg'];
   $head[] = [['#tag' => 'link', '#attributes' => ['rel' => 'icon', 'type' => 'image/png', 'sizes' => '32x32', 'href' => $mod . 'favicon-32.png']], 'achpr_icon_png'];
   $head[] = [['#tag' => 'link', '#attributes' => ['rel' => 'apple-touch-icon', 'href' => $mod . 'apple-touch-icon.png']], 'achpr_icon_apple'];
-  $head[] = [['#tag' => 'meta', '#attributes' => ['name' => 'theme-color', 'content' => '#0D5919']], 'achpr_theme_color'];
+  $head[] = [['#tag' => 'meta', '#attributes' => ['name' => 'theme-color', 'content' => '#106337']], 'achpr_theme_color'];
 
   // Share tags for X, WhatsApp, LinkedIn and others.
   $request = \Drupal::request();

@@ -2,12 +2,12 @@
 
 /* Document and decision pages */
 .achpr-doc{max-width:1080px;margin:0 auto;font-size:1.0625rem}
-.achpr-kicker{text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;font-weight:700;color:#0D5919;margin:0 0 .4rem}
+.achpr-kicker{text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;font-weight:700;color:#106337;margin:0 0 .4rem}
 .achpr-head h1{margin:0 0 1rem;line-height:1.15}
 .achpr-meta{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin:0 0 1rem}.achpr-meta div{display:flex;gap:.4rem}.achpr-meta dt{font-weight:700}.achpr-meta dd{margin:0}
 .achpr-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
-.achpr-btn{display:inline-flex;align-items:center;min-height:40px;padding:.4rem .9rem;border-radius:999px;background:#0D5919;color:#fff!important;text-decoration:none;font-weight:600;border:1px solid #0D5919;cursor:pointer;font-size:.95rem}
-.achpr-btn.ghost{background:transparent;color:#0D5919!important}
+.achpr-btn{display:inline-flex;align-items:center;min-height:40px;padding:.4rem .9rem;border-radius:999px;background:#106337;color:#fff!important;text-decoration:none;font-weight:600;border:1px solid #106337;cursor:pointer;font-size:.95rem}
+.achpr-btn.ghost{background:transparent;color:#106337!important}
 .achpr-langnote{padding:.7rem 1rem;border-radius:6px;border:1px solid #c9d7cd;background:#eef5f0;margin:0 0 1.2rem}
 .achpr-langnote.fallback{background:#fff7e6;border-color:#f0d39a}
 .achpr-body.with-toc{display:grid;grid-template-columns:240px minmax(0,1fr);gap:2rem;align-items:start}
@@ -17,7 +17,7 @@
 .achpr-text :target{background:#fff2b3;outline:3px solid #fff2b3;border-radius:3px}
 .achpr-paras p{margin:0 0 .9rem}.achpr-paras .pnum{display:inline-block;min-width:2.2em;color:#667;font-variant-numeric:tabular-nums;font-size:.9em}
 .refs{display:flex;flex-wrap:wrap;gap:.35rem;margin:-.4rem 0 1rem 2.2em}
-.cite{font-size:.8rem;line-height:1.3;padding:.2rem .55rem;border-radius:999px;background:#e7f1ea;color:#0D5919;text-decoration:none;border:1px solid #c9dfd0}
+.cite{font-size:.8rem;line-height:1.3;padding:.2rem .55rem;border-radius:999px;background:#e7f1ea;color:#106337;text-decoration:none;border:1px solid #c9dfd0}
 .cite.art{background:#eef0f7;color:#2c3a7a;border-color:#d3d8ec}.cite.out{background:#f3f3f3;color:#555;border-color:#ddd}
 .achpr-recs,.achpr-citedby{margin-top:2.5rem;border-top:1px solid #ddd;padding-top:1rem}.achpr-recs li{margin:0 0 1rem}.achpr-recs .to{font-size:.9rem;color:#556;margin:.2rem 0 0}
 .achpr-preview{max-width:640px;width:calc(100% - 2rem);border:1px solid #ccc;border-radius:10px;padding:1.2rem}
@@ -31,8 +31,8 @@
 .achpr-cards ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;list-style:none;padding:0;margin:1.5rem 0 2rem}
 .achpr-cards li{margin:0}
 .achpr-card{display:flex;flex-direction:column;gap:.3rem;height:100%;padding:1.1rem;border:1px solid #d5ded8;border-radius:10px;text-decoration:none;color:inherit;background:#fbfdfb}
-.achpr-card:hover,.achpr-card:focus{border-color:#0D5919;box-shadow:0 2px 10px rgba(11,90,43,.12)}
-.achpr-card .n{font-size:2rem;font-weight:700;color:#0D5919;line-height:1}.achpr-card .t{font-weight:700;font-size:1.1rem}.achpr-card .d{font-size:.92rem;color:#445}
+.achpr-card:hover,.achpr-card:focus{border-color:#106337;box-shadow:0 2px 10px rgba(11,90,43,.12)}
+.achpr-card .n{font-size:2rem;font-weight:700;color:#106337;line-height:1}.achpr-card .t{font-weight:700;font-size:1.1rem}.achpr-card .d{font-size:.92rem;color:#445}
 .achpr-latest li{margin:.5rem 0}.achpr-latest small{color:#667}
 .achpr-cards>ul>li::marker{content:none}
 .view table{width:100%;font-size:.95rem}.view table td,.view table th{padding:.55rem .6rem;vertical-align:top}
@@ -56,6 +56,6 @@ ul.achpr-cards>li{margin:0;list-style:none}ul.achpr-cards>li::marker{content:non
   .achpr-bottomnav{display:flex;position:fixed;inset:auto 0 0 0;z-index:500;background:#fff;border-top:1px solid #d9d9d9;box-shadow:0 -2px 10px rgba(0,0,0,.06);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
   .achpr-bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;font-size:11px;color:#3a3a3a;text-decoration:none}
   .achpr-bottomnav svg{width:22px;height:22px;fill:currentColor}
-  .achpr-bottomnav a[aria-current=page]{color:#0D5919;font-weight:700}
+  .achpr-bottomnav a[aria-current=page]{color:#106337;font-weight:700}
   body{padding-bottom:72px}
 }

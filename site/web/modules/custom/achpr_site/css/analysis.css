@@ -1,5 +1,5 @@
 /* Analysis charts. Colours: categorical slot 1 for the sample, a neutral grey for outside. */
-.viz-root{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e6e6e6;--series-1:#13702a;--outside:#9aa39c;--edge:#191919}
+.viz-root{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e6e6e6;--series-1:#127C45;--outside:#9aa39c;--edge:#191919}
 .achpr-viz{margin:2rem 0 3rem}
 .achpr-viz h2{margin-bottom:.4rem}
 .viz-legend{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.9rem;color:var(--text-secondary);margin:.6rem 0}
@@ -47,5 +47,5 @@
 .viz-table{font-size:.9rem}
 @media (forced-colors:active){.viz-svg .n .dot{forced-color-adjust:none}.viz-svg .n.out .dot{fill:transparent;stroke:CanvasText}}
 .viz-svg .labels text{font:600 13px Inter,system-ui,sans-serif;fill:#14211a;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-.viz-svg .n[aria-pressed=true] .dot{stroke:#BD9F53!important;stroke-width:3.5!important}
-.sw.in{background:#13702a}
+.viz-svg .n[aria-pressed=true] .dot{stroke:#F2BC13!important;stroke-width:3.5!important}
+.sw.in{background:#127C45}

@@ -1,8 +1,8 @@
-/* ACHPR demo theme (v2, 15 Dec 2026).
-   Colours from achpr.au.int: green #0D5919, gold #BD9F53. Gold carries
-   accents and large shapes; text stays dark or white for contrast. */
+/* ACHPR demo theme (v3, 16 Dec 2026).
+   Colours sampled from the Commission's 89th Session banner: green #106337,
+   gold yellow #F2BC13. Gold carries accents and buttons with dark text. */
 :root{
-  --deep:#072e12;--g:#0D5919;--g2:#13702a;--g3:#2b8a45;--gold:#BD9F53;--gold2:#d9bd73;--goldink:#6e5718;--goldbg:#f8f1de;
+  --deep:#0C321D;--g:#106337;--g2:#127C45;--g3:#2E9960;--gold:#F2BC13;--gold2:#F7D25A;--goldink:#6B5200;--goldbg:#FDF4D3;
   --ink:#14211a;--mute:#56645b;--line:#dfe5df;--paper:#f5f7f3;--bg:#fff;
   --r:14px;--sh:0 1px 2px rgba(7,46,18,.06),0 14px 34px -20px rgba(7,46,18,.35);
   --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--head:"Plus Jakarta Sans",Inter,system-ui,sans-serif;
@@ -237,8 +237,8 @@ main td[headers*=countries],main td.views-field-field-countries{min-width:140px}
 .act-h{margin:0;font-weight:600;font-size:14.5px;color:#14301c}
 .act-h span{color:#5b665f;font-weight:500;margin-inline-start:6px}
 .act-svg{display:block;width:100%;height:auto}
-.act-svg .bar{fill:#13702a}
-.act-svg .bar:hover{fill:#0D5919}
+.act-svg .bar{fill:#127C45}
+.act-svg .bar:hover{fill:#106337}
 .act-svg .base{stroke:#c9d2cc;stroke-width:1}
 .act-svg .val{font:600 12px Inter,system-ui,sans-serif;fill:#14211a}
 .act-svg .yr{font:500 12px Inter,system-ui,sans-serif;fill:#5b665f}
